@@ -75,3 +75,25 @@ if ($bump) {
         Write-Host "Тег $newTag создан" -ForegroundColor Green
     } else { Write-Host "Тег $newTag уже есть" -ForegroundColor Yellow }
 } else { Write-Host "Без тега" -ForegroundColor Yellow }
+
+# ============================================================
+# 8. СБОРКА + ПУБЛИКАЦИЯ НА GITHUB RELEASES
+# ============================================================
+if (-not $env:GH_TOKEN) {
+    Write-Host ""
+    Write-Host "⚠️  GH_TOKEN не установлен!" -ForegroundColor Yellow
+    Write-Host "Чтобы сборка опубликовалась на GitHub Releases:" -ForegroundColor Yellow
+    Write-Host "  1. Создай токен: https://github.com/settings/tokens (scope: repo)" -ForegroundColor Yellow
+    Write-Host "  2. В этом окне выполни: `$env:GH_TOKEN='ghp_xxx...'" -ForegroundColor Yellow
+    Write-Host "  3. Запусти .\deploy.ps1 снова" -ForegroundColor Yellow
+    Write-Host ""
+} else {
+    Write-Host ""
+    Write-Host "Собираю и публикую на GitHub Releases..." -ForegroundColor Cyan
+    npx electron-builder --publish always
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "❌ electron-builder завершился с ошибкой (код $LASTEXITCODE)" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "✅ Публикация завершена" -ForegroundColor Green
+}
