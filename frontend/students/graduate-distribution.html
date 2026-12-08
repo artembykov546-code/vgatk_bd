@@ -610,6 +610,49 @@ async function saveAndGraduate() {
             }
         }
 
+        // === ПЕРЕД АРХИВАЦИЕЙ: закрепить кураторов/мастеров за группой в employees.groups ===
+        try {
+            var staffToBind = [];
+            if (currentGroup) {
+                if (Array.isArray(currentGroup.curator_names)) {
+                    currentGroup.curator_names.forEach(function(n) { if (n && String(n).trim()) staffToBind.push(String(n).trim()); });
+                }
+                if (currentGroup.curator && String(currentGroup.curator).trim()) {
+                    staffToBind.push(String(currentGroup.curator).trim());
+                }
+                if (Array.isArray(currentGroup.masters_names)) {
+                    currentGroup.masters_names.forEach(function(n) { if (n && String(n).trim()) staffToBind.push(String(n).trim()); });
+                }
+                if (Array.isArray(currentGroup.masters)) {
+                    currentGroup.masters.forEach(function(m) { if (m && String(m).trim()) staffToBind.push(String(m).trim()); });
+                }
+            }
+            var empQuery = sb.from('employees').select('id, full_name, groups');
+            if (staffToBind.length > 0) {
+                var orParts = staffToBind.map(function(n){ return 'full_name.eq."' + n.replace(/"/g, '') + '"'; });
+                orParts.push('groups.cs.["' + groupId + '"]');
+                empQuery = empQuery.or(orParts.join(','));
+            } else {
+                empQuery = empQuery.contains('groups', [groupId]);
+            }
+            var empResult = await empQuery;
+            var staffRows = (empResult && empResult.data) ? empResult.data : [];
+            for (var k = 0; k < staffRows.length; k++) {
+                var e = staffRows[k];
+                var current = Array.isArray(e.groups) ? e.groups.slice() : [];
+                if (current.indexOf(groupId) === -1) {
+                    current.push(groupId);
+                    var updRes = await sb.from('employees').update({ groups: current }).eq('id', e.id);
+                    if (updRes.error) {
+                        console.warn('⚠️ Не удалось закрепить группу за сотрудником', e.full_name, updRes.error);
+                    } else {
+                        console.log('✅ Закреплена архивная группа за', e.full_name);
+                    }
+                }
+            }
+        } catch (bindErr) {
+            console.warn('⚠️ Ошибка привязки кураторов/мастеров:', bindErr);
+        }
         var groupError = await sb
             .from('groups')
             .update({ 

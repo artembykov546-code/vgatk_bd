@@ -1105,7 +1105,7 @@ document.getElementById('modalSaveBtn').onclick = async function() {
     var selectedOptions = Array.from(document.getElementById('empGroups')?.selectedOptions || []);
     var selectedGroups = selectedOptions
         .map(function(o) { return o.value; })
-        .filter(function(val) { return val !== "" && !archivedGroupIds.includes(val); });
+        .filter(function(val) { return val !== ""; });
 
     if (!full_name) {
         showToast('❌ Введите ФИО', 'error');

@@ -215,7 +215,214 @@
             .table { font-size: 11px; }
             .table th, .table td { padding: 2px 3px; }
         }
-    </style>
+    
+        /* === Стили редактирования распределения === */
+        .table .dist-edit {
+            width: 100%;
+            min-width: 80px;
+            box-sizing: border-box;
+            padding: 4px 6px;
+            font-size: 12px;
+            font-family: inherit;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: #fff;
+            resize: none;
+            overflow: hidden;
+            line-height: 1.35;
+        }
+        .table .dist-edit:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+        .table .dist-chk-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .table .dist-edu-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+        .table .dist-edu-fields { display: flex; flex-direction: column; gap: 4px; }
+        .table td.col-num { width: 40px; }
+        .table td.col-name { width: 1%; white-space: nowrap; }
+        .table td.col-org { min-width: 140px; }
+        .table td.col-addr { min-width: 140px; }
+        .table td.col-free { min-width: 140px; white-space: nowrap; }
+        .table td.col-edu { min-width: 200px; }
+        .table td.col-notes { min-width: 100px; }
+        /* === Фикс ширины таблицы: всё в экран === */
+        .table-container { overflow-x: hidden; }
+        .table { table-layout: fixed; width: 100%; }
+        .table th, .table td { overflow: hidden; }
+
+        /* %-ширины колонок (сумма = 100) */
+        .table th:nth-child(1), .table td.col-num   { width: 3%;  min-width: 0; }
+        .table th:nth-child(2), .table td.col-name  { width: 16%; min-width: 0; white-space: normal; word-break: break-word; }
+        .table th:nth-child(3), .table td.col-org   { width: 20%; min-width: 0; }
+        .table th:nth-child(4), .table td.col-addr  { width: 20%; min-width: 0; }
+        .table th:nth-child(5), .table td.col-free  { width: 11%; min-width: 0; white-space: normal; }
+        .table th:nth-child(6), .table td.col-edu   { width: 20%; min-width: 0; }
+        .table th:nth-child(7), .table td.col-notes { width: 10%; min-width: 0; }
+
+        .table .dist-edit {
+            width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box;
+        }
+        .table .dist-chk-label {
+            white-space: normal;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+        .table .dist-edu-wrap { min-width: 0 !important; width: 100%; }
+        .table .dist-edu-fields textarea { font-size: 11px; }
+        /* === Скролл по всей странице, а не внутри таблицы === */
+        .table-container { overflow: visible !important; max-height: none !important; }
+        .table-wrapper { overflow: visible !important; max-height: none !important; }
+        .table { table-layout: fixed; width: 100%; }
+        .table thead { position: sticky; top: 0; z-index: 5; }
+        .table th {
+            position: sticky !important;
+            top: 0;
+            background: var(--bg-main);
+            z-index: 6;
+        }
+        body { overflow-y: auto; }
+        /* === Финальная таблица === */
+        .table-container { overflow: visible !important; max-height: none !important; }
+        .table { table-layout: fixed; width: 100%; border-collapse: collapse; }
+        .table th {
+            position: sticky; top: 0; z-index: 5;
+            background: var(--bg-main);
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+            padding: 10px 8px;
+        }
+        .table td { padding: 8px; vertical-align: top; }
+        .table .col-num    { width: 3%;  text-align: center; }
+        .table .col-name   { width: 17%; word-break: break-word; }
+        .table .col-org    { width: 15%; }
+        .table .col-addr   { width: 15%; }
+        .table .col-notes  { width: 12%; }
+        .table .col-free   { width: 7%;  }
+        .table .col-mil    { width: 6%;  }
+        .table .col-edu    { width: 17%; }
+        .table .col-work   { width: 8%;  }
+
+        .table .dist-edit {
+            width: 100% !important; min-width: 0 !important;
+            box-sizing: border-box;
+            padding: 4px 6px; font-size: 12px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 4px; background: #fff;
+            resize: none; overflow: hidden; line-height: 1.35;
+        }
+        .table .dist-edit:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+        .chk-line {
+            display: inline-flex; align-items: center; gap: 4px;
+            cursor: pointer; user-select: none; font-size: 11px;
+            white-space: nowrap; line-height: 1.2;
+        }
+        .chk-line input { margin: 0; }
+
+        .edu-fields { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+
+        .work-fields { display: flex; flex-direction: column; gap: 4px; }
+        .work-fields .work-num { font-size: 11px; padding: 3px 5px; }
+
+        .yes { color: var(--success-dark); font-weight: 600; }
+        .sub-info { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+        .sub-info.italic { font-style: italic; color: var(--text-muted); }
+        /* === Горизонтальный скролл + читаемые колонки === */
+        .table-container {
+            overflow-x: auto !important;
+            overflow-y: visible !important;
+            max-height: none !important;
+        }
+        .table-wrapper {
+            overflow-x: auto !important;
+            overflow-y: visible !important;
+            max-height: none !important;
+        }
+        .table {
+            table-layout: auto !important;
+            width: max-content !important;
+            min-width: 100%;
+            border-collapse: collapse;
+        }
+        .table th {
+            position: sticky; top: 0; z-index: 5;
+            background: var(--bg-main);
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+            padding: 10px 8px;
+            white-space: nowrap;
+        }
+        .table td { padding: 8px; vertical-align: top; }
+
+        /* Минимальные ширины — чтобы ничего не сплющивалось */
+        .table .col-num    { min-width: 50px; }
+        .table .col-name   { min-width: 200px; }
+        .table .col-org    { min-width: 220px; }
+        .table .col-addr   { min-width: 220px; }
+        .table .col-notes  { min-width: 180px; }
+        .table .col-free   { min-width: 110px; white-space: nowrap; }
+        .table .col-mil    { min-width: 100px; white-space: nowrap; }
+        .table .col-edu    { min-width: 260px; }
+        .table .col-work   { min-width: 160px; }
+
+        .table .dist-edit {
+            width: 100% !important; min-width: 0 !important;
+            box-sizing: border-box;
+            padding: 4px 6px; font-size: 12px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 4px; background: #fff;
+            resize: none; overflow: hidden; line-height: 1.35;
+        }
+        .table .dist-edit:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+        .chk-line {
+            display: inline-flex; align-items: center; gap: 4px;
+            cursor: pointer; user-select: none; font-size: 11px;
+            white-space: nowrap; line-height: 1.2;
+        }
+        .chk-line input { margin: 0; }
+        .edu-fields { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+        .work-fields { display: flex; gap: 4px; }
+        .work-fields .work-num { font-size: 11px; padding: 3px 5px; }
+        .work-fields .work-num:first-child { width: 70px; flex: none; }
+        .work-fields .work-num:last-child { flex: 1; min-width: 0; }
+        .yes { color: var(--success-dark); font-weight: 600; }
+        .sub-info { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+        .sub-info.italic { font-style: italic; color: var(--text-muted); }
+        /* === ШИРОКИЕ поля и колонки === */
+        .table .col-num    { min-width: 60px; }
+        .table .col-name   { min-width: 240px; }
+        .table .col-org    { min-width: 280px; }
+        .table .col-addr   { min-width: 280px; }
+        .table .col-notes  { min-width: 240px; }
+        .table .col-free   { min-width: 140px; white-space: nowrap; }
+        .table .col-mil    { min-width: 120px; white-space: nowrap; }
+        .table .col-edu    { min-width: 340px; }
+        .table .col-work   { min-width: 220px; }
+
+        .table .dist-edit {
+            width: 100% !important; min-width: 0 !important;
+            box-sizing: border-box;
+            padding: 6px 8px; font-size: 12px; font-family: inherit;
+            border: 1px solid var(--border); border-radius: 4px; background: #fff;
+            resize: none; overflow: hidden; line-height: 1.35;
+            min-height: 32px;
+        }
+        .table .dist-edit:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+        .chk-line { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+
+        .edu-fields { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+        .edu-fields .dist-edit { min-height: 32px; }
+
+        .work-fields { display: flex; flex-direction: column; gap: 6px; }
+        .work-fields .work-num {
+            width: 100% !important; min-width: 0 !important;
+            font-size: 12px; padding: 6px 8px;
+        }</style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
 </head>
@@ -625,6 +832,7 @@ async function loadDistribution() {
             distributionsData = [];
         }
 
+        await checkGroupEditRights(currentGroupData ? currentGroupData.id : null);
         renderInfo(currentGroupData);
         renderTable(distributionsData);
         renderSignatures(currentGroupData);
@@ -695,7 +903,7 @@ function renderTable(distributions) {
                 '<td>' + (address || '—') + '</td>' +
                 '<td>' + (d.notes || '—') + '</td>' +
                 '<td>' +
-                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ '' + (d.gender === ''Женский'' ? ''Распределена'' : ''Распределён'') + ''</span>' : '<span style="color:var(--text-muted);">⏳ '' + (d.gender === ''Женский'' ? ''Не распределена'' : ''Не распределён'') + ''</span>') +
+                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>') +
                 '</td>' +
             '</tr>';
     });
@@ -974,6 +1182,678 @@ function boot() {
 }
 
 boot();
+
+// ============================================================
+// ПЕРЕОПРЕДЕЛЕНИЕ: renderSignatures / renderTable / bindPageHandlers
+// + права на редактирование распределения
+// ============================================================
+
+var canEditThisGroup = false;
+
+function canEditDistribution() {
+    var u = currentUser;
+    if (!u) {
+        try { var raw = localStorage.getItem('currentUser'); if (raw) u = JSON.parse(raw); } catch (e) {}
+    }
+    if (!u) return false;
+    if (u.role === 'super_admin' || u.role === 'admin') return true;
+    if (u.role === 'teacher' || u.role === 'master') return canEditThisGroup === true;
+    return false;
+}
+
+async function checkGroupEditRights(groupId) {
+    canEditThisGroup = false;
+    if (!currentUser || !sb || !groupId) return;
+    if (currentUser.role === 'super_admin' || currentUser.role === 'admin') { canEditThisGroup = true; return; }
+    if (currentUser.role !== 'teacher' && currentUser.role !== 'master') return;
+    try {
+        var empId = currentUser.employee_id || currentUser.id;
+        if (!empId) return;
+        var r = await sb.from('employees').select('id, groups, is_hidden').eq('id', empId).single();
+        if (r.data && r.data.is_hidden !== true && Array.isArray(r.data.groups) && r.data.groups.indexOf(groupId) !== -1) canEditThisGroup = true;
+    } catch (e) { console.warn('⚠️ checkGroupEditRights:', e); }
+}
+
+async function renderSignatures(group) {
+    var block = document.getElementById('signatureBlock');
+    if (!block) return;
+    var groupType = group ? group.type : 'sso';
+    var title = groupType === 'sso' ? '👨‍🏫 Кураторы' : '🔧 Мастера ПО';
+    var html = '';
+
+    if (!sb) {
+        block.innerHTML = '<div class="signature-group"><div class="signature-title">' + title + ':</div><div class="signature-row"><span class="name">__________________</span><span class="line"></span><span class="label">подпись</span></div></div>';
+        return;
+    }
+
+    var people = [];
+    if (group) {
+        if (groupType === 'sso') {
+            if (group.curator && String(group.curator).trim()) people.push(String(group.curator).trim());
+            if (Array.isArray(group.curator_names)) {
+                group.curator_names.forEach(function(n) { if (n && String(n).trim()) people.push(String(n).trim()); });
+            }
+        } else {
+            if (Array.isArray(group.masters)) {
+                group.masters.forEach(function(m) { if (m && String(m).trim()) people.push(String(m).trim()); });
+            }
+            if (Array.isArray(group.masters_names)) {
+                group.masters_names.forEach(function(n) { if (n && String(n).trim()) people.push(String(n).trim()); });
+            }
+        }
+        people = people.filter(function(v, i, a) { return a.indexOf(v) === i; });
+    }
+
+    if (people.length === 0) {
+        try {
+            var employeesResult = await sb
+                .from('employees')
+                .select('full_name, category, groups')
+                .eq('is_hidden', false)
+                .contains('groups', [group.id]);
+            var category = groupType === 'sso' ? 'teachers' : 'masters';
+            if (employeesResult.data) {
+                people = employeesResult.data
+                    .filter(function(e) { return e.category === category; })
+                    .map(function(e) { return e.full_name; });
+            }
+        } catch (e) {
+            console.warn('⚠️ fallback employees не сработал:', e);
+        }
+    }
+
+    if (people.length > 0) {
+        html += '<div class="signature-group"><div class="signature-title">' + title + ':</div>';
+        people.forEach(function(p) {
+            html += '<div class="signature-row"><span class="name">' + p + '</span><span class="line"></span><span class="label">подпись</span></div>';
+        });
+        html += '</div>';
+    } else {
+        html += '<div class="signature-group"><div class="signature-title">' + title + ':</div><div class="signature-row"><span class="name">__________________</span><span class="line"></span><span class="label">подпись</span></div></div>';
+    }
+    block.innerHTML = html;
+}
+
+function renderTable(distributions) {
+    var tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+    var searchInput = document.getElementById('searchInput');
+    var searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var filtered = distributions;
+    if (searchQuery) {
+        filtered = distributions.filter(function(d) {
+            var fullName = (d.full_name || '').toLowerCase();
+            var orgName = (d.organization_name || '').toLowerCase();
+            var address = (d.address || '').toLowerCase();
+            var notes = (d.notes || '').toLowerCase();
+            return fullName.indexOf(searchQuery) !== -1 || orgName.indexOf(searchQuery) !== -1 || address.indexOf(searchQuery) !== -1 || notes.indexOf(searchQuery) !== -1;
+        });
+    }
+    var fCount = document.getElementById('filteredCount');
+    if (fCount) fCount.textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
+    if (!filtered || filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><p>' + (searchQuery ? 'Ничего не найдено' : 'Нет данных о распределении') + '</p></div></td></tr>';
+        return;
+    }
+    var editable = canEditDistribution();
+    var html = '';
+    filtered.forEach(function(d, i) {
+        var hasOrg = d.organization_name && d.organization_name.trim() !== '';
+        var fullName = searchQuery ? highlightText(d.full_name, searchQuery) : d.full_name;
+        var address = searchQuery ? highlightText(d.address || '', searchQuery) : (d.address || '');
+        var orgCell, addrCell, notesCell, actCell;
+        if (editable) {
+            orgCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="organization_name" value="' + (d.organization_name || '').replace(/"/g, '&quot;') + '" placeholder="Организация">';
+            addrCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="address" value="' + (d.address || '').replace(/"/g, '&quot;') + '" placeholder="Адрес">';
+            notesCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="notes" value="' + (d.notes || '').replace(/"/g, '&quot;') + '" placeholder="Примечание">';
+            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + (d.student_id || '') + '">💾</button>';
+        } else {
+            orgCell = hasOrg ? '<span class="org-name">' + d.organization_name + '</span>' : '<span class="empty-org">' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>';
+            addrCell = (address || '—');
+            notesCell = (d.notes || '—');
+            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>');
+        }
+        html += '<tr>' +
+            '<td>' + (i + 1) + '.</td>' +
+            '<td><span class="student-name">' + fullName + '</span></td>' +
+            '<td>' + orgCell + '</td>' +
+            '<td>' + addrCell + '</td>' +
+            '<td>' + notesCell + '</td>' +
+            '<td>' + actCell + '</td>' +
+        '</tr>';
+    });
+    tbody.innerHTML = html;
+    if (editable) {
+        tbody.querySelectorAll('.dist-save').forEach(function(btn) {
+            btn.onclick = function() { saveDistributionRow(btn.getAttribute('data-sid')); };
+        });
+    }
+}
+
+async function saveDistributionRow(studentId) {
+    if (!canEditDistribution()) { showToast('❌ Нет прав', 'error'); return; }
+    if (!studentId) { showToast('❌ Нет student_id', 'error'); return; }
+    var row = document.querySelectorAll('.dist-edit[data-sid="' + studentId + '"]');
+    var payload = { student_id: studentId, updated_at: new Date().toISOString() };
+    row.forEach(function(inp) { payload[inp.getAttribute('data-field')] = inp.value.trim() || null; });
+    try {
+        var existing = await sb.from('graduate_distributions').select('id').eq('student_id', studentId).maybeSingle();
+        var res;
+        if (existing.data && existing.data.id) res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
+        else { payload.created_at = new Date().toISOString(); res = await sb.from('graduate_distributions').insert([payload]); }
+        if (res.error) throw res.error;
+        showToast('✅ Сохранено', 'success');
+        var gs = document.getElementById('groupSelect');
+        if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
+        await loadDistribution();
+    } catch (e) { console.error('saveDistributionRow:', e); showToast('❌ Ошибка: ' + e.message, 'error'); }
+}
+
+
+
+// ============================================================
+// РАСШИРЕНИЕ ТАБЛИЦЫ: свободная отработка + продолжение обучения
+// ============================================================
+
+function renderTable(distributions) {
+    var tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+    var searchInput = document.getElementById('searchInput');
+    var searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var filtered = distributions;
+    if (searchQuery) {
+        filtered = distributions.filter(function(d) {
+            var fullName = (d.full_name || '').toLowerCase();
+            var orgName = (d.organization_name || '').toLowerCase();
+            var address = (d.address || '').toLowerCase();
+            var notes = (d.notes || '').toLowerCase();
+            var inst = (d.edu_institution || '').toLowerCase();
+            var spec = (d.edu_specialty || '').toLowerCase();
+            return fullName.indexOf(searchQuery) !== -1 || orgName.indexOf(searchQuery) !== -1 ||
+                   address.indexOf(searchQuery) !== -1 || notes.indexOf(searchQuery) !== -1 ||
+                   inst.indexOf(searchQuery) !== -1 || spec.indexOf(searchQuery) !== -1;
+        });
+    }
+    var fCount = document.getElementById('filteredCount');
+    if (fCount) fCount.textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
+    if (!filtered || filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state"><span class="icon">📭</span><p>' + (searchQuery ? 'Ничего не найдено' : 'Нет данных о распределении') + '</p></div></td></tr>';
+        return;
+    }
+    var editable = canEditDistribution();
+    var html = '';
+    filtered.forEach(function(d, i) {
+        var sid = d.student_id || '';
+        var hasOrg = d.organization_name && d.organization_name.trim() !== '';
+        var fullName = searchQuery ? highlightText(d.full_name, searchQuery) : d.full_name;
+        var address = searchQuery ? highlightText(d.address || '', searchQuery) : (d.address || '');
+
+        var orgCell, addrCell, notesCell, actCell;
+        var freeCell, eduCell;
+
+        if (editable) {
+            orgCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="organization_name" value="' + (d.organization_name || '').replace(/"/g, '&quot;') + '" placeholder="Организация">';
+            addrCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="address" value="' + (d.address || '').replace(/"/g, '&quot;') + '" placeholder="Адрес">';
+            notesCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="notes" value="' + (d.notes || '').replace(/"/g, '&quot;') + '" placeholder="Примечание">';
+            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + sid + '">💾</button>';
+
+            var freeChecked = d.free_work ? ' checked' : '';
+            freeCell = '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;"><input type="checkbox" class="dist-edit-check" data-sid="' + sid + '" data-field="free_work"' + freeChecked + '> Свободная</label>';
+
+            var eduChecked = d.continued_education ? ' checked' : '';
+            eduCell =
+                '<div style="display:flex;flex-direction:column;gap:4px;">' +
+                    '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;"><input type="checkbox" class="dist-edu-check" data-sid="' + sid + '"' + eduChecked + '> Продолжил</label>' +
+                    '<div class="dist-edu-fields" data-sid="' + sid + '" style="display:' + (eduChecked ? 'flex' : 'none') + ';flex-direction:column;gap:4px;">' +
+                        '<input class="dist-edit" data-sid="' + sid + '" data-field="edu_institution" value="' + (d.edu_institution || '').replace(/"/g, '&quot;') + '" placeholder="Учебное заведение" style="font-size:11px;">' +
+                        '<input class="dist-edit" data-sid="' + sid + '" data-field="edu_specialty" value="' + (d.edu_specialty || '').replace(/"/g, '&quot;') + '" placeholder="Специальность" style="font-size:11px;">' +
+                    '</div>' +
+                '</div>';
+        } else {
+            orgCell = hasOrg ? '<span class="org-name">' + d.organization_name + '</span>' : '<span class="empty-org">—</span>';
+            addrCell = (address || '—');
+            notesCell = (d.notes || '—');
+            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅</span>' : '<span style="color:var(--text-muted);">⏳</span>');
+
+            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✅ да</span>' : '—';
+
+            if (d.continued_education) {
+                var eduInfo = '';
+                if (d.edu_institution) eduInfo += '<div style="font-size:11px;color:var(--text-secondary);">' + d.edu_institution + '</div>';
+                if (d.edu_specialty) eduInfo += '<div style="font-size:11px;color:var(--text-muted);font-style:italic;">' + d.edu_specialty + '</div>';
+                eduCell = '<span style="color:var(--primary);font-weight:600;">📚 да</span>' + eduInfo;
+            } else {
+                eduCell = '—';
+            }
+        }
+
+        html += '<tr>' +
+            '<td>' + (i + 1) + '.</td>' +
+            '<td><span class="student-name">' + fullName + '</span></td>' +
+            '<td>' + orgCell + '</td>' +
+            '<td>' + addrCell + '</td>' +
+            '<td>' + freeCell + '</td>' +
+            '<td>' + eduCell + '</td>' +
+            '<td>' + notesCell + '</td>' +
+            '<td>' + actCell + '</td>' +
+        '</tr>';
+    });
+    tbody.innerHTML = html;
+
+    if (editable) {
+        // Раскрытие/скрытие полей при клике на «Продолжил»
+        tbody.querySelectorAll('.dist-edu-check').forEach(function(cb) {
+            cb.onchange = function() {
+                var sid = cb.getAttribute('data-sid');
+                var fields = tbody.querySelector('.dist-edu-fields[data-sid="' + sid + '"]');
+                if (fields) fields.style.display = cb.checked ? 'flex' : 'none';
+            };
+        });
+        tbody.querySelectorAll('.dist-save').forEach(function(btn) {
+            btn.onclick = function() { saveDistributionRow(btn.getAttribute('data-sid')); };
+        });
+    }
+}
+
+async function saveDistributionRow(studentId) {
+    if (!canEditDistribution()) { showToast('❌ Нет прав', 'error'); return; }
+    if (!studentId) { showToast('❌ Нет student_id', 'error'); return; }
+
+    var payload = { student_id: studentId, updated_at: new Date().toISOString() };
+    document.querySelectorAll('.dist-edit[data-sid="' + studentId + '"]').forEach(function(inp) {
+        payload[inp.getAttribute('data-field')] = inp.value.trim() || null;
+    });
+    document.querySelectorAll('.dist-edit-check[data-sid="' + studentId + '"]').forEach(function(cb) {
+        payload[cb.getAttribute('data-field')] = cb.checked === true;
+    });
+    var eduCb = document.querySelector('.dist-edu-check[data-sid="' + studentId + '"]');
+    payload.continued_education = eduCb ? eduCb.checked === true : false;
+    if (!payload.continued_education) {
+        payload.edu_institution = null;
+        payload.edu_specialty = null;
+    }
+
+    try {
+        var existing = await sb.from('graduate_distributions').select('id').eq('student_id', studentId).maybeSingle();
+        var res;
+        if (existing.data && existing.data.id) res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
+        else { payload.created_at = new Date().toISOString(); res = await sb.from('graduate_distributions').insert([payload]); }
+        if (res.error) throw res.error;
+        showToast('✅ Сохранено', 'success');
+        var gs = document.getElementById('groupSelect');
+        if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
+        await loadDistribution();
+    } catch (e) { console.error('saveDistributionRow:', e); showToast('❌ Ошибка: ' + e.message, 'error'); }
+}
+
+// ============================================================
+// ФИНАЛЬНЫЙ renderTable: ширина по тексту + автосохранение
+// ============================================================
+
+function renderTable(distributions) {
+    var tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+    var searchInput = document.getElementById('searchInput');
+    var searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var filtered = distributions;
+    if (searchQuery) {
+        filtered = distributions.filter(function(d) {
+            var f1 = (d.full_name || '').toLowerCase();
+            var f2 = (d.organization_name || '').toLowerCase();
+            var f3 = (d.address || '').toLowerCase();
+            var f4 = (d.notes || '').toLowerCase();
+            var f5 = (d.edu_institution || '').toLowerCase();
+            var f6 = (d.edu_specialty || '').toLowerCase();
+            return f1.indexOf(searchQuery) !== -1 || f2.indexOf(searchQuery) !== -1 ||
+                   f3.indexOf(searchQuery) !== -1 || f4.indexOf(searchQuery) !== -1 ||
+                   f5.indexOf(searchQuery) !== -1 || f6.indexOf(searchQuery) !== -1;
+        });
+    }
+    var fCount = document.getElementById('filteredCount');
+    if (fCount) fCount.textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
+    if (!filtered || filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><span class="icon">📭</span><p>' + (searchQuery ? 'Ничего не найдено' : 'Нет данных о распределении') + '</p></div></td></tr>';
+        return;
+    }
+    var editable = canEditDistribution();
+    var html = '';
+    filtered.forEach(function(d, i) {
+        var sid = d.student_id || '';
+        var hasOrg = d.organization_name && d.organization_name.trim() !== '';
+        var fullName = searchQuery ? highlightText(d.full_name, searchQuery) : d.full_name;
+        var address = searchQuery ? highlightText(d.address || '', searchQuery) : (d.address || '');
+
+        var orgCell, addrCell, notesCell, freeCell, eduCell;
+
+        if (editable) {
+            orgCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="organization_name" placeholder="Организация">' + escapeHtml(d.organization_name || '') + '</textarea>';
+            addrCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="address" placeholder="Адрес">' + escapeHtml(d.address || '') + '</textarea>';
+            notesCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="notes" placeholder="Примечание">' + escapeHtml(d.notes || '') + '</textarea>';
+
+            var freeChecked = d.free_work ? ' checked' : '';
+            freeCell = '<label class="dist-chk-label"><input type="checkbox" class="dist-edit-check" data-sid="' + sid + '" data-field="free_work"' + freeChecked + '> Свободная отработка</label>';
+
+            var eduChecked = d.continued_education ? ' checked' : '';
+            eduCell =
+                '<div class="dist-edu-wrap">' +
+                    '<label class="dist-chk-label"><input type="checkbox" class="dist-edu-check" data-sid="' + sid + '"' + eduChecked + '> Продолжил</label>' +
+                    '<div class="dist-edu-fields" data-sid="' + sid + '" style="display:' + (eduChecked ? 'flex' : 'none') + ';flex-direction:column;gap:4px;margin-top:4px;">' +
+                        '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_institution" placeholder="Учебное заведение (полное)">' + escapeHtml(d.edu_institution || '') + '</textarea>' +
+                        '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_specialty" placeholder="Специальность">' + escapeHtml(d.edu_specialty || '') + '</textarea>' +
+                    '</div>' +
+                '</div>';
+        } else {
+            orgCell = hasOrg ? escapeHtml(d.organization_name) : '<span class="empty-org">—</span>';
+            addrCell = address ? escapeHtml(address) : '—';
+            notesCell = d.notes ? escapeHtml(d.notes) : '—';
+
+            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✅ да</span>' : '—';
+
+            if (d.continued_education) {
+                var eduInfo = '<span style="color:var(--primary);font-weight:600;">📚 да</span>';
+                if (d.edu_institution) eduInfo += '<div style="font-size:11px;color:var(--text-secondary);">' + escapeHtml(d.edu_institution) + '</div>';
+                if (d.edu_specialty) eduInfo += '<div style="font-size:11px;color:var(--text-muted);font-style:italic;">' + escapeHtml(d.edu_specialty) + '</div>';
+                eduCell = eduInfo;
+            } else {
+                eduCell = '—';
+            }
+        }
+
+        html += '<tr>' +
+            '<td class="col-num">' + (i + 1) + '.</td>' +
+            '<td class="col-name"><span class="student-name">' + fullName + '</span></td>' +
+            '<td class="col-org">' + orgCell + '</td>' +
+            '<td class="col-addr">' + addrCell + '</td>' +
+            '<td class="col-free">' + freeCell + '</td>' +
+            '<td class="col-edu">' + eduCell + '</td>' +
+            '<td class="col-notes">' + notesCell + '</td>' +
+        '</tr>';
+    });
+    tbody.innerHTML = html;
+
+    // Авторазмер textarea + автосохранение
+    tbody.querySelectorAll('textarea.dist-edit').forEach(function(t) {
+        autoResize(t);
+        t.addEventListener('input', function() { autoResize(t); });
+        t.addEventListener('blur', function() { autoSaveCell(t); });
+    });
+    tbody.querySelectorAll('.dist-edit-check').forEach(function(cb) {
+        cb.addEventListener('change', function() { autoSaveCell(cb); });
+    });
+    tbody.querySelectorAll('.dist-edu-check').forEach(function(cb) {
+        cb.addEventListener('change', function() {
+            var sid = cb.getAttribute('data-sid');
+            var fields = tbody.querySelector('.dist-edu-fields[data-sid="' + sid + '"]');
+            if (fields) fields.style.display = cb.checked ? 'flex' : 'none';
+            autoSaveCell(cb);
+        });
+    });
+}
+
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = (el.scrollHeight) + 'px';
+}
+
+async function autoSaveCell(el) {
+    if (!canEditDistribution()) return;
+    var sid = el.getAttribute('data-sid');
+    if (!sid) return;
+    var payload = { student_id: sid, updated_at: new Date().toISOString() };
+
+    document.querySelectorAll('textarea.dist-edit[data-sid="' + sid + '"]').forEach(function(inp) {
+        payload[inp.getAttribute('data-field')] = inp.value.trim() || null;
+    });
+    document.querySelectorAll('.dist-edit-check[data-sid="' + sid + '"]').forEach(function(cb) {
+        payload[cb.getAttribute('data-field')] = cb.checked === true;
+    });
+    var eduCb = document.querySelector('.dist-edu-check[data-sid="' + sid + '"]');
+    payload.continued_education = eduCb ? eduCb.checked === true : false;
+    if (!payload.continued_education) {
+        payload.edu_institution = null;
+        payload.edu_specialty = null;
+    }
+
+    try {
+        var existing = await sb.from('graduate_distributions').select('id').eq('student_id', sid).maybeSingle();
+        var res;
+        if (existing.data && existing.data.id) {
+            res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
+        } else {
+            // Для INSERT нужен group_id и full_name (NOT NULL в БД)
+            payload.created_at = new Date().toISOString();
+            if (currentGroupData && currentGroupData.id) payload.group_id = currentGroupData.id;
+            var row = null;
+            for (var r = 0; r < distributionsData.length; r++) {
+                if (distributionsData[r].student_id === sid) { row = distributionsData[r]; break; }
+            }
+            if (row && row.full_name) payload.full_name = row.full_name;
+            res = await sb.from('graduate_distributions').insert([payload]);
+        }
+        if (res.error) throw res.error;
+        showToast('✅ Сохранено', 'success');
+
+        var gs = document.getElementById('groupSelect');
+        if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
+        // обновим локальный массив
+        for (var i = 0; i < distributionsData.length; i++) {
+            if (distributionsData[i].student_id === sid) {
+                distributionsData[i].organization_name = payload.organization_name;
+                distributionsData[i].address = payload.address;
+                distributionsData[i].notes = payload.notes;
+                distributionsData[i].free_work = payload.free_work;
+                distributionsData[i].continued_education = payload.continued_education;
+                distributionsData[i].edu_institution = payload.edu_institution;
+                distributionsData[i].edu_specialty = payload.edu_specialty;
+                break;
+            }
+        }
+    } catch (e) {
+        console.error('autoSaveCell:', e);
+        showToast('❌ Ошибка: ' + e.message, 'error');
+    }
+}
+
+// ============================================================
+// ФИНАЛЬНАЯ ТАБЛИЦА: армия / очное / отработка / примечания
+// ============================================================
+
+function renderTable(distributions) {
+    var tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+    var searchInput = document.getElementById('searchInput');
+    var searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var filtered = distributions;
+    if (searchQuery) {
+        filtered = distributions.filter(function(d) {
+            var f1 = (d.full_name || '').toLowerCase();
+            var f2 = (d.organization_name || '').toLowerCase();
+            var f3 = (d.address || '').toLowerCase();
+            var f4 = (d.notes || '').toLowerCase();
+            var f5 = (d.edu_institution || '').toLowerCase();
+            var f6 = (d.edu_specialty || '').toLowerCase();
+            return f1.indexOf(searchQuery) !== -1 || f2.indexOf(searchQuery) !== -1 ||
+                   f3.indexOf(searchQuery) !== -1 || f4.indexOf(searchQuery) !== -1 ||
+                   f5.indexOf(searchQuery) !== -1 || f6.indexOf(searchQuery) !== -1;
+        });
+    }
+    var fCount = document.getElementById('filteredCount');
+    if (fCount) fCount.textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
+    if (!filtered || filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state"><span class="icon">📭</span><p>' + (searchQuery ? 'Ничего не найдено' : 'Нет данных о распределении') + '</p></div></td></tr>';
+        return;
+    }
+    var editable = canEditDistribution();
+    var html = '';
+    filtered.forEach(function(d, i) {
+        var sid = d.student_id || '';
+        var hasOrg = d.organization_name && d.organization_name.trim() !== '';
+        var fullName = searchQuery ? highlightText(d.full_name, searchQuery) : d.full_name;
+        var address = searchQuery ? highlightText(d.address || '', searchQuery) : (d.address || '');
+
+        var orgCell, addrCell, notesCell, freeCell, milCell, eduCell, workCell;
+
+        if (editable) {
+            orgCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="organization_name" placeholder="Организация">' + escapeHtml(d.organization_name || '') + '</textarea>';
+            addrCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="address" placeholder="Адрес">' + escapeHtml(d.address || '') + '</textarea>';
+            notesCell = '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="notes" placeholder="Примечание">' + escapeHtml(d.notes || '') + '</textarea>';
+
+            var freeChecked = d.free_work ? ' checked' : '';
+            freeCell = '<label class="chk-line"><input type="checkbox" class="dist-edit-check" data-sid="' + sid + '" data-field="free_work"' + freeChecked + '><span>Свободная</span></label>';
+
+            var milChecked = d.military_service ? ' checked' : '';
+            milCell = '<label class="chk-line"><input type="checkbox" class="dist-edit-check" data-sid="' + sid + '" data-field="military_service"' + milChecked + '><span>🎖 Армия</span></label>';
+
+            var eduChecked = d.continued_education ? ' checked' : '';
+            eduCell =
+                '<label class="chk-line"><input type="checkbox" class="dist-edu-check" data-sid="' + sid + '"' + eduChecked + '><span>🎓 Очное</span></label>' +
+                '<div class="edu-fields" data-sid="' + sid + '" style="display:' + (eduChecked ? 'flex' : 'none') + ';">' +
+                    '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_institution" placeholder="УО (полное)">' + escapeHtml(d.edu_institution || '') + '</textarea>' +
+                    '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_specialty" placeholder="Специальность">' + escapeHtml(d.edu_specialty || '') + '</textarea>' +
+                '</div>';
+
+            workCell =
+                '<div class="work-fields">' +
+                    '<input type="number" class="dist-edit work-num" data-sid="' + sid + '" data-field="work_years" placeholder="Сколько лет отработки" value="' + (d.work_years != null ? d.work_years : '') + '" min="0" step="0.5" title="Сколько лет отрабатывать">' +
+                    '<input type="date" class="dist-edit work-num" data-sid="' + sid + '" data-field="work_start_date" value="' + (d.work_start_date || '') + '" title="Когда приступил">' +
+                '</div>';
+        } else {
+            orgCell = hasOrg ? escapeHtml(d.organization_name) : '<span class="empty-org">—</span>';
+            addrCell = address ? escapeHtml(address) : '—';
+            notesCell = d.notes ? escapeHtml(d.notes) : '—';
+            freeCell = d.free_work ? '<span class="yes">✅ да</span>' : '—';
+            milCell = d.military_service ? '<span class="yes">🎖 да</span>' : '—';
+            if (d.continued_education) {
+                var eduInfo = '<span class="yes">🎓 да</span>';
+                if (d.edu_institution) eduInfo += '<div class="sub-info">' + escapeHtml(d.edu_institution) + '</div>';
+                if (d.edu_specialty) eduInfo += '<div class="sub-info italic">' + escapeHtml(d.edu_specialty) + '</div>';
+                eduCell = eduInfo;
+            } else {
+                eduCell = '—';
+            }
+            if (d.work_years || d.work_start_date) {
+                var wparts = [];
+                if (d.work_years != null) wparts.push('лет: ' + d.work_years);
+                if (d.work_start_date) wparts.push('с ' + d.work_start_date);
+                workCell = wparts.join(' · ');
+            } else {
+                workCell = '—';
+            }
+        }
+
+        html += '<tr>' +
+            '<td class="col-num">' + (i + 1) + '.</td>' +
+            '<td class="col-name"><span class="student-name">' + fullName + '</span></td>' +
+            '<td class="col-org">' + orgCell + '</td>' +
+            '<td class="col-addr">' + addrCell + '</td>' +
+            '<td class="col-notes">' + notesCell + '</td>' +
+            '<td class="col-free">' + freeCell + '</td>' +
+            '<td class="col-mil">' + milCell + '</td>' +
+            '<td class="col-edu">' + eduCell + '</td>' +
+            '<td class="col-work">' + workCell + '</td>' +
+        '</tr>';
+    });
+    tbody.innerHTML = html;
+
+    tbody.querySelectorAll('textarea.dist-edit').forEach(function(t) {
+        autoResize(t);
+        t.addEventListener('input', function() { autoResize(t); });
+        t.addEventListener('blur', function() { autoSaveCell(t); });
+    });
+    tbody.querySelectorAll('input.dist-edit').forEach(function(t) {
+        t.addEventListener('change', function() { autoSaveCell(t); });
+        t.addEventListener('blur', function() { autoSaveCell(t); });
+    });
+    tbody.querySelectorAll('.dist-edit-check').forEach(function(cb) {
+        cb.addEventListener('change', function() { autoSaveCell(cb); });
+    });
+    tbody.querySelectorAll('.dist-edu-check').forEach(function(cb) {
+        cb.addEventListener('change', function() {
+            var sid = cb.getAttribute('data-sid');
+            var fields = tbody.querySelector('.edu-fields[data-sid="' + sid + '"]');
+            if (fields) fields.style.display = cb.checked ? 'flex' : 'none';
+            autoSaveCell(cb);
+        });
+    });
+}
+
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = (el.scrollHeight) + 'px';
+}
+
+async function autoSaveCell(el) {
+    if (!canEditDistribution()) return;
+    var sid = el.getAttribute('data-sid');
+    if (!sid) return;
+    var payload = { student_id: sid, updated_at: new Date().toISOString() };
+
+    document.querySelectorAll('textarea.dist-edit[data-sid="' + sid + '"], input.dist-edit[data-sid="' + sid + '"]').forEach(function(inp) {
+        var f = inp.getAttribute('data-field');
+        var v = inp.value.trim();
+        if (f === 'work_years') payload[f] = v === '' ? null : parseFloat(v);
+        else if (f === 'work_start_date') payload[f] = v || null;
+        else payload[f] = v || null;
+    });
+    document.querySelectorAll('.dist-edit-check[data-sid="' + sid + '"]').forEach(function(cb) {
+        payload[cb.getAttribute('data-field')] = cb.checked === true;
+    });
+    var eduCb = document.querySelector('.dist-edu-check[data-sid="' + sid + '"]');
+    payload.continued_education = eduCb ? eduCb.checked === true : false;
+    if (!payload.continued_education) {
+        payload.edu_institution = null;
+        payload.edu_specialty = null;
+    }
+
+    try {
+        var existing = await sb.from('graduate_distributions').select('id').eq('student_id', sid).maybeSingle();
+        var res;
+        if (existing.data && existing.data.id) {
+            res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
+        } else {
+            payload.created_at = new Date().toISOString();
+            if (currentGroupData && currentGroupData.id) payload.group_id = currentGroupData.id;
+            for (var r = 0; r < distributionsData.length; r++) {
+                if (distributionsData[r].student_id === sid) { payload.full_name = distributionsData[r].full_name; break; }
+            }
+            res = await sb.from('graduate_distributions').insert([payload]);
+        }
+        if (res.error) throw res.error;
+        showToast('✅ Сохранено', 'success');
+
+        var gs = document.getElementById('groupSelect');
+        if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
+
+        for (var i = 0; i < distributionsData.length; i++) {
+            if (distributionsData[i].student_id === sid) {
+                distributionsData[i].organization_name = payload.organization_name;
+                distributionsData[i].address = payload.address;
+                distributionsData[i].notes = payload.notes;
+                distributionsData[i].free_work = payload.free_work;
+                distributionsData[i].military_service = payload.military_service;
+                distributionsData[i].continued_education = payload.continued_education;
+                distributionsData[i].edu_institution = payload.edu_institution;
+                distributionsData[i].edu_specialty = payload.edu_specialty;
+                distributionsData[i].work_years = payload.work_years;
+                distributionsData[i].work_start_date = payload.work_start_date;
+                break;
+            }
+        }
+    } catch (e) {
+        console.error('autoSaveCell:', e);
+        showToast('❌ Ошибка: ' + e.message, 'error');
+    }
+}
 </script>
 
 '</body>
