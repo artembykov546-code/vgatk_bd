@@ -92,7 +92,18 @@ function setupAutoUpdater() {
       noLink: true
     }).then((result) => {
       if (result.response === 0) {
-        autoUpdater.quitAndInstall();
+        // Закрываем все окна перед установкой, чтобы NSIS мог заменить файлы
+BrowserWindow.getAllWindows().forEach(w => w.close());
+// Небольшая задержка, чтобы окна точно закрылись
+setTimeout(() => {
+  // Вызов с параметрами для принудительной установки (если версия electron-updater позволяет)
+  try {
+    autoUpdater.quitAndInstall(false, true);
+  } catch (e) {
+    // Fallback для новых версий
+    autoUpdater.quitAndInstall({ isSilent: false, isForceRunAfter: true });
+  }
+}, 500);
       }
     });
   });
