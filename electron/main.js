@@ -34,10 +34,15 @@ function setupAutoUpdater() {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
 
+  // Токен для приватного репозитория. Хранится в env GH_TOKEN на машине,
+  // при сборке подставляется; в .exe НЕ встраивается (безопасность).
+  const ghToken = process.env.GH_TOKEN || '';
   autoUpdater.setFeedURL({
     provider: 'github',
     owner: 'artembykov546-code',
-    repo: 'vgatk_bd'
+    repo: 'vgatk_bd',
+    private: true,
+    ...(ghToken ? { token: ghToken } : {})
   });
 
   autoUpdater.on('checking-for-update', () => {
@@ -94,6 +99,14 @@ function setupAutoUpdater() {
 
   autoUpdater.on('error', (err) => {
     console.error('[updater] Ошибка:', err);
+    if (err && err.message) {
+      if (/404|not found/i.test(err.message)) {
+        console.error('[updater] 404 — скорее всего приватный репозиторий, а токен не передан или неверный.');
+      }
+      if (/403|forbidden/i.test(err.message)) {
+        console.error('[updater] 403 — токен есть, но без прав Contents:Read или scope repo.');
+      }
+    }
   });
 
   setTimeout(() => {
