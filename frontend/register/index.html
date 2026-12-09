@@ -99,14 +99,27 @@
         .step-content { display: none; }
         .step-content.active { display: block; animation: fadeIn 0.4s ease; }
 
-        @media (max-width: 480px) {
-            .register-card { padding: 24px 20px; }
-            .register-header h1 { font-size: 18px; }
-            .register-steps .step { font-size: 11px; padding: 4px 10px; }
-            .register-steps .step .num { width: 18px; height: 18px; font-size: 10px; }
-            .form-control-invite { font-size: 16px; }
-        }
+        
     </style>
+    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
 </head>
 <body>
 

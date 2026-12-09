@@ -137,32 +137,30 @@
             #pdfContent { padding: 0; }
         }
 
-        @media (max-width: 768px) {
-            .page-header { flex-direction: column; align-items: flex-start; }
-            .header-actions { width: 100%; }
-            .header-actions .btn { flex: 1; }
-            .info-grid { grid-template-columns: 1fr; }
-            .info-card .leaders { flex-direction: column; gap: 8px; }
-            .toast-notification { left: 20px; right: 20px; top: 80px; }
-            .table { font-size: 12px; }
-            .table th, .table td { padding: 4px 4px; }
-            .form-actions { flex-direction: column; }
-            .form-actions .btn { width: 100%; justify-content: center; }
-            .page-title { font-size: 20px; }
-            .modal { padding: 20px; }
-            .graduate-card .info-grid { grid-template-columns: 1fr; }
-            .graduate-card .info-item .label { width: 100px; }
-        }
-        @media (max-width: 480px) {
-            .header-actions .btn { font-size: 11px; padding: 6px 10px; }
-            .page-title { font-size: 18px; }
-            .table-container { overflow-x: auto; }
-            .table { font-size: 11px; }
-            .table th, .table td { padding: 2px 3px; }
-        }
+        
+        
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
+    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
 </head>
 <body>
 
@@ -1073,7 +1071,26 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
                 '.address-label { font-weight: 600; min-width: 110px; display: inline-block; }' +
                 '.footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #000; text-align: center; font-size: 11pt; }' +
             '</style>' +
-        '</head>' +
+        '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
+</head>' +
         '<body>' +
             '<div class="header">' +
                 '<div class="title">Карточка выпускника</div>' +

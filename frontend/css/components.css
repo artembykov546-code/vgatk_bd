@@ -1297,3 +1297,85 @@ a {
         padding: 6px 10px;
     }
 }
+
+/* ============================================================
+   TWEMOJI: стили для картинок-эмодзи
+   ============================================================ */
+img.emoji {
+  height: 1.2em;
+  width: 1.2em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.2em;
+  display: inline-block;
+}
+
+/* ============================================================
+   ЕДИНЫЙ СТИЛЬ ДЛЯ ВСЕХ СТРАНИЦ (общие карточки)
+   ============================================================ */
+
+/* Все карточки (stat-card, student-card, menu-card и т.д.) */
+.stat-card, .student-card, .menu-card, .info-card, .banner-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.stat-card:hover, .student-card:hover, .menu-card:hover, .banner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-light);
+}
+
+/* Заголовки страниц — одинаковые везде */
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.page-title small {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Кнопки — одинаковые везде */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: var(--success-dark); }
+.btn-secondary { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--bg-hover); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-info { background: var(--primary-light); color: white; }
+.btn-warning { background: var(--warning); color: white; }
+
+/* Таблицы — одинаковые везде */
+.table-container {
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table thead { background: var(--bg-main); }
+.table th { padding: 10px 12px; text-align: left; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--border); font-size: 12px; }
+.table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.table tbody tr:hover { background: var(--bg-hover); }

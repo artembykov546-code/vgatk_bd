@@ -222,27 +222,8 @@
             font-size: 11pt;
         }
 
-        @media (max-width: 768px) {
-            .page-header { flex-direction: column; align-items: flex-start; }
-            .filters-bar { flex-direction: column; }
-            .filters-bar input { width: 100%; }
-            .filters-bar select { width: 100%; }
-            .stats-row { grid-template-columns: 1fr 1fr; }
-            .header-actions { width: 100%; }
-            .header-actions .btn { flex: 1; font-size: 12px; padding: 6px 10px; }
-            .year-groups { grid-template-columns: 1fr; }
-            .page-title { font-size: 20px; }
-            .toast-notification { left: 20px; right: 20px; top: 80px; }
-            .group-card .group-footer { flex-direction: column; align-items: stretch; }
-            .group-card .group-actions { justify-content: center; }
-        }
-        @media (max-width: 480px) {
-            .stats-row { grid-template-columns: 1fr; }
-            .year-groups { grid-template-columns: 1fr; }
-            .page-title { font-size: 18px; }
-            .header-actions .btn { font-size: 10px; padding: 4px 8px; }
-            .group-card { padding: 12px; }
-        }
+        
+        
         @media print {
             .no-print { display: none !important; }
             body { background: white; }
@@ -252,6 +233,25 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
+    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
 </head>
 <body>
 
@@ -880,7 +880,26 @@ function bindExportDOC() {
                     '.footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #000; text-align: center; font-size: 11pt; }' +
                     '.total { font-weight: 700; margin-top: 8px; }' +
                 '</style>' +
-            '</head>' +
+            '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
+</head>' +
             '<body>';
 
         var yearMapDoc = {};

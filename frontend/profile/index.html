@@ -64,21 +64,30 @@
         .toast-notification .toast-close { float: right; margin-left: 16px; cursor: pointer; font-size: 18px; opacity: 0.8; }
         .toast-notification .toast-close:hover { opacity: 1; }
 
-        @media (max-width: 768px) {
-            .profile-card { padding: 20px; }
-            .profile-info { grid-template-columns: 1fr; }
-            .profile-info .item .label { width: 120px; }
-            .page-title { font-size: 20px; }
-            .toast-notification { left: 20px; right: 20px; top: 80px; }
-        }
-        @media (max-width: 480px) {
-            .profile-card .profile-name { font-size: 20px; }
-            .page-title { font-size: 18px; }
-            .profile-info .item .label { width: 100px; }
-        }
+        
+        
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
+    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof twemoji !== 'undefined') {
+          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+          // Подмена динамически добавляемых эмодзи
+          if (window.MutationObserver) {
+            new MutationObserver(function(mutations) {
+              mutations.forEach(function(m) {
+                m.addedNodes.forEach(function(node) {
+                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+                });
+              });
+            }).observe(document.body, { childList: true, subtree: true });
+          }
+        }
+      });
+    </script>
 </head>
 <body>
 
