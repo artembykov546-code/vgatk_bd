@@ -1380,3 +1380,19 @@ img.emoji {
   padding-top: 0;
   margin-top: 0;
 }
+
+/* ============================================================
+   FOOTER: в потоке, не налезает
+   ============================================================ */
+.footer, footer {
+  position: static !important;
+  margin-top: 40px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  width: 100%;
+}
+
+/* Основной контент — не под футером */
+.main-content {
+  padding-bottom: 20px;
+}
