@@ -1,0 +1,80 @@
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# ===== Сборка Vite =====
+dist/
+.vite/
+
+# ===== Окружение (СЕКРЕТЫ) =====
+.env
+.env.local
+.env.*.local
+
+# ===== Система =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+
+# ===== Прочее =====
+*.tmp
+*.bak
+.cache/
+# ===== Установщики Electron =====
+release/
+release2/
+build/win-unpacked/
+release3/
+release4/
+release5/
+frontend/downloads/
+build-log*.txt
+build-*.txt
+build-final*.txt
+build-license.txt
+build-size*.txt
+build/installer*.bmp
+# Electron-мусор
+node_modules/
+release*/
+dist/
+*.exe
+*.blockmap
+*.zip
+backup_*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Electron-мусор и большие файлы
+node_modules/
+release*/
+dist/
+*.exe
+*.blockmap
+*.zip
+backup_*.zip
+distribution_script_dump.txt
+new_script.html
+migrate_auth.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+node_modules/
+release*/
+dist/
+*.exe
+*.zip
+*.blockmap
+backup_*.zip
