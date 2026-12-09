@@ -1071,7 +1071,7 @@ function exportToWord() {
                 'Отчёт сформировал(а): ' + userName + ' | ' + dateStr +
             '</div>' +
 
-</body>' +
+'</body>' +
         '</html>';
 
     var blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
@@ -1851,9 +1851,6 @@ async function autoSaveCell(el) {
         }
     } catch (e) {
         console.error('autoSaveCell:', e);
-        showToast('❌ Ошибка: ' + e.message, 'error');
-    }
-}
-</script><script src="/js/footer.js?v=3"></script>
+        showToast('❌ Ошибка: ' + e.message, 'error<script src="/js/footer.js?v=3"></script>
 </body>
 </html>

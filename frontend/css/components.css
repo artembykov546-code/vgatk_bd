@@ -1403,3 +1403,29 @@ img.emoji {
 .sidebar::-webkit-scrollbar { width: 6px; }
 .sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== sidebar-scroll-v2: прокрутка бокового меню ===== */
+.sidebar {
+    max-height: calc(100vh - 70px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 16px !important;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+}
+.sidebar nav,
+.sidebar .sidebar-inner,
+.sidebar .menu,
+.sidebar ul {
+    max-height: none !important;
+    overflow: visible !important;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* контент главной тоже не должен залезать под нижнюю панель */
+.main-content {
+    padding-bottom: 24px;
+    min-height: calc(100vh - 70px);
+}

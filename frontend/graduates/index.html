@@ -940,7 +940,7 @@ function bindExportDOC() {
                     '<div style="margin-top:4px;">Дата: ' + dateStr + ' | Экспортировал(а): ' + userName + '</div>' +
                 '</div>' +
 
-</body>' +
+'</body>' +
             '</html>';
 
         var blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
@@ -1005,10 +1005,6 @@ function boot() {
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
-    }
-}
-
-boot();
-</script><script src="/js/footer.js?v=3"></script>
+    }<script src="/js/footer.js?v=3"></script>
 </body>
 </html>
