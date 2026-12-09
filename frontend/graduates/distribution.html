@@ -194,8 +194,27 @@
             .signature-block .signature-row .line { border-bottom: 1px solid #000; }
         }
 
-        
-        
+        @media (max-width: 768px) {
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .header-actions { width: 100%; }
+            .header-actions .btn { flex: 1; font-size: 12px; padding: 6px 10px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .toast-notification { left: 20px; right: 20px; top: 80px; }
+            .table { font-size: 12px; }
+            .table th, .table td { padding: 4px 4px; }
+            .form-actions { flex-direction: column; }
+            .form-actions .btn { width: 100%; justify-content: center; }
+            .signature-block { flex-direction: column; }
+            .group-select-container { flex-direction: column; align-items: stretch; }
+            .search-wrapper { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .header-actions .btn { font-size: 10px; padding: 4px 8px; }
+            .page-title { font-size: 18px; }
+            .table-container { overflow-x: auto; }
+            .table { font-size: 11px; }
+            .table th, .table td { padding: 2px 3px; }
+        }
     
         /* === Стили редактирования распределения === */
         .table .dist-edit {
@@ -421,12 +440,12 @@
 
         <div class="page-header no-print">
             <div>
-                <h1 class="page-title">▸ Распределение выпускников <small>просмотр</small></h1>
+                <h1 class="page-title">🎓 Распределение выпускников <small>просмотр</small></h1>
             </div>
             <div class="header-actions" id="headerActions">
                 <a href="/graduates/" class="btn btn-secondary">← Назад к архиву</a>
-                <button class="btn btn-export-word" id="exportWordBtn">E Экспорт в Word</button>
-                <button class="btn btn-primary" id="exportPdfBtn">P Экспорт в PDF</button>
+                <button class="btn btn-export-word" id="exportWordBtn">📝 Экспорт в Word</button>
+                <button class="btn btn-primary" id="exportPdfBtn">📄 Экспорт в PDF</button>
             </div>
         </div>
 
@@ -438,9 +457,9 @@
             </select>
             
             <div class="search-wrapper">
-                <span class="search-icon">Q</span>
+                <span class="search-icon">🔍</span>
                 <input type="text" id="searchInput" placeholder="Поиск по ФИО, организации, адресу...">
-                <button class="clear-search" id="clearSearchBtn"></button>
+                <button class="clear-search" id="clearSearchBtn">✕</button>
             </div>
         </div>
 
@@ -457,7 +476,7 @@
 
             <div class="table-container" style="border: 1px solid #ddd; display:none;" id="tableContainer">
                 <div style="padding:8px 12px;background:var(--bg-main);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;" class="no-print">
-                    <span>C Распределение выпускников по организациям</span>
+                    <span>📋 Распределение выпускников по организациям</span>
                     <span id="filteredCount" style="font-weight:600;color:var(--primary);"></span>
                 </div>
                 <div class="table-wrapper">
@@ -473,7 +492,7 @@
                             </tr>
                         </thead>
                         <tbody id="tableBody">
-                            <tr><td colspan="6"><div class="empty-state"><span class="icon"></span><p>Выберите группу для просмотра распределения</p></div></td></tr>
+                            <tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><p>Выберите группу для просмотра распределения</p></div></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -484,8 +503,8 @@
 
         <div class="form-actions no-print">
             <a href="/graduates/" class="btn btn-secondary">← Назад к архиву</a>
-            <button class="btn btn-export-word" id="exportWordBtnBottom">E Экспорт в Word</button>
-            <button class="btn btn-primary" id="exportPdfBtnBottom">P Экспорт в PDF</button>
+            <button class="btn btn-export-word" id="exportWordBtnBottom">📝 Экспорт в Word</button>
+            <button class="btn btn-primary" id="exportPdfBtnBottom">📄 Экспорт в PDF</button>
         </div>
 
     </div>
@@ -518,7 +537,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -643,7 +662,7 @@ async function loadGroups() {
     
     if (!sb) {
         select.innerHTML = '<option value="">— Ошибка подключения —</option>';
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 
@@ -716,9 +735,9 @@ async function loadGroups() {
         }
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки групп:', error);
+        console.error('❌ Ошибка загрузки групп:', error);
         select.innerHTML = '<option value="">— Ошибка загрузки —</option>';
-        showToast('✗ Ошибка загрузки групп: ' + error.message, 'error');
+        showToast('❌ Ошибка загрузки групп: ' + error.message, 'error');
     }
 }
 
@@ -729,7 +748,7 @@ async function loadDistribution() {
     var groupId = document.getElementById('groupSelect').value;
 
     if (!sb) {
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 
@@ -787,7 +806,7 @@ async function loadDistribution() {
                         distributions = distResult.data;
                     }
                 } catch (e) {
-                    console.warn('! Таблица graduate_distributions не найдена или недоступна');
+                    console.warn('⚠️ Таблица graduate_distributions не найдена или недоступна');
                 }
             }
 
@@ -823,15 +842,15 @@ async function loadDistribution() {
         document.getElementById('signatureBlock').style.display = 'block';
 
         if (!isFirstLoad) {
-            showToast('✓ Загружено ' + distributionsData.length + ' записей', 'success');
+            showToast('✅ Загружено ' + distributionsData.length + ' записей', 'success');
         } else {
-            console.log('▤ Автозагрузка: ' + distributionsData.length + ' записей');
+            console.log('📊 Автозагрузка: ' + distributionsData.length + ' записей');
             isFirstLoad = false;
         }
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки:', error);
-        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
+        console.error('❌ Ошибка загрузки:', error);
+        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -884,7 +903,7 @@ function renderTable(distributions) {
                 '<td>' + (address || '—') + '</td>' +
                 '<td>' + (d.notes || '—') + '</td>' +
                 '<td>' +
-                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✓ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">... ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>') +
+                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>') +
                 '</td>' +
             '</tr>';
     });
@@ -963,7 +982,7 @@ function bindSearch() {
 // ============================================================
 function exportToWord() {
     if (!currentGroupData || distributionsData.length === 0) {
-        showToast('✗ Нет данных для экспорта', 'error');
+        showToast('❌ Нет данных для экспорта', 'error');
         return;
     }
 
@@ -1061,7 +1080,7 @@ function exportToWord() {
     link.download = 'Распределение_' + currentGroupData.name + '_' + dateStr.replace(/\./g, '-') + '.doc';
     link.click();
     URL.revokeObjectURL(link.href);
-    showToast('✓ Word документ создан');
+    showToast('✅ Word документ создан');
 }
 
 // ============================================================
@@ -1069,11 +1088,11 @@ function exportToWord() {
 // ============================================================
 function exportToPDF() {
     if (!currentGroupData || distributionsData.length === 0) {
-        showToast('✗ Нет данных для экспорта', 'error');
+        showToast('❌ Нет данных для экспорта', 'error');
         return;
     }
     var btn = document.getElementById('exportPdfBtn');
-    btn.innerHTML = '... ...';
+    btn.innerHTML = '⏳ ...';
     btn.disabled = true;
     var el = document.getElementById('pdfContent');
     
@@ -1090,16 +1109,16 @@ function exportToPDF() {
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
     }).from(el).save().then(function() {
-        btn.innerHTML = 'P Экспорт в PDF';
+        btn.innerHTML = '📄 Экспорт в PDF';
         btn.disabled = false;
         document.head.removeChild(printStyles);
-        showToast('✓ PDF готов');
+        showToast('✅ PDF готов');
     }).catch(function(err) { 
         console.error(err);
-        btn.innerHTML = 'P Экспорт в PDF'; 
+        btn.innerHTML = '📄 Экспорт в PDF'; 
         btn.disabled = false;
         document.head.removeChild(printStyles);
-        showToast('✗ Ошибка PDF', 'error');
+        showToast('❌ Ошибка PDF', 'error');
     });
 }
 
@@ -1132,14 +1151,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 
@@ -1192,7 +1211,7 @@ async function checkGroupEditRights(groupId) {
         if (!empId) return;
         var r = await sb.from('employees').select('id, groups, is_hidden').eq('id', empId).single();
         if (r.data && r.data.is_hidden !== true && Array.isArray(r.data.groups) && r.data.groups.indexOf(groupId) !== -1) canEditThisGroup = true;
-    } catch (e) { console.warn('! checkGroupEditRights:', e); }
+    } catch (e) { console.warn('⚠️ checkGroupEditRights:', e); }
 }
 
 async function renderSignatures(group) {
@@ -1239,7 +1258,7 @@ async function renderSignatures(group) {
                     .map(function(e) { return e.full_name; });
             }
         } catch (e) {
-            console.warn('! fallback employees не сработал:', e);
+            console.warn('⚠️ fallback employees не сработал:', e);
         }
     }
 
@@ -1287,12 +1306,12 @@ function renderTable(distributions) {
             orgCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="organization_name" value="' + (d.organization_name || '').replace(/"/g, '&quot;') + '" placeholder="Организация">';
             addrCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="address" value="' + (d.address || '').replace(/"/g, '&quot;') + '" placeholder="Адрес">';
             notesCell = '<input class="dist-edit" data-sid="' + (d.student_id || '') + '" data-field="notes" value="' + (d.notes || '').replace(/"/g, '&quot;') + '" placeholder="Примечание">';
-            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + (d.student_id || '') + '">S</button>';
+            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + (d.student_id || '') + '">💾</button>';
         } else {
             orgCell = hasOrg ? '<span class="org-name">' + d.organization_name + '</span>' : '<span class="empty-org">' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>';
             addrCell = (address || '—');
             notesCell = (d.notes || '—');
-            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✓ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">... ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>');
+            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>');
         }
         html += '<tr>' +
             '<td>' + (i + 1) + '.</td>' +
@@ -1312,8 +1331,8 @@ function renderTable(distributions) {
 }
 
 async function saveDistributionRow(studentId) {
-    if (!canEditDistribution()) { showToast('✗ Нет прав', 'error'); return; }
-    if (!studentId) { showToast('✗ Нет student_id', 'error'); return; }
+    if (!canEditDistribution()) { showToast('❌ Нет прав', 'error'); return; }
+    if (!studentId) { showToast('❌ Нет student_id', 'error'); return; }
     var row = document.querySelectorAll('.dist-edit[data-sid="' + studentId + '"]');
     var payload = { student_id: studentId, updated_at: new Date().toISOString() };
     row.forEach(function(inp) { payload[inp.getAttribute('data-field')] = inp.value.trim() || null; });
@@ -1323,11 +1342,11 @@ async function saveDistributionRow(studentId) {
         if (existing.data && existing.data.id) res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
         else { payload.created_at = new Date().toISOString(); res = await sb.from('graduate_distributions').insert([payload]); }
         if (res.error) throw res.error;
-        showToast('✓ Сохранено', 'success');
+        showToast('✅ Сохранено', 'success');
         var gs = document.getElementById('groupSelect');
         if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
         await loadDistribution();
-    } catch (e) { console.error('saveDistributionRow:', e); showToast('✗ Ошибка: ' + e.message, 'error'); }
+    } catch (e) { console.error('saveDistributionRow:', e); showToast('❌ Ошибка: ' + e.message, 'error'); }
 }
 
 
@@ -1376,7 +1395,7 @@ function renderTable(distributions) {
             orgCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="organization_name" value="' + (d.organization_name || '').replace(/"/g, '&quot;') + '" placeholder="Организация">';
             addrCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="address" value="' + (d.address || '').replace(/"/g, '&quot;') + '" placeholder="Адрес">';
             notesCell = '<input class="dist-edit" data-sid="' + sid + '" data-field="notes" value="' + (d.notes || '').replace(/"/g, '&quot;') + '" placeholder="Примечание">';
-            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + sid + '">S</button>';
+            actCell = '<button class="btn btn-success btn-sm dist-save" data-sid="' + sid + '">💾</button>';
 
             var freeChecked = d.free_work ? ' checked' : '';
             freeCell = '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;"><input type="checkbox" class="dist-edit-check" data-sid="' + sid + '" data-field="free_work"' + freeChecked + '> Свободная</label>';
@@ -1394,9 +1413,9 @@ function renderTable(distributions) {
             orgCell = hasOrg ? '<span class="org-name">' + d.organization_name + '</span>' : '<span class="empty-org">—</span>';
             addrCell = (address || '—');
             notesCell = (d.notes || '—');
-            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✓</span>' : '<span style="color:var(--text-muted);">...</span>');
+            actCell = (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅</span>' : '<span style="color:var(--text-muted);">⏳</span>');
 
-            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✓ да</span>' : '—';
+            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✅ да</span>' : '—';
 
             if (d.continued_education) {
                 var eduInfo = '';
@@ -1437,8 +1456,8 @@ function renderTable(distributions) {
 }
 
 async function saveDistributionRow(studentId) {
-    if (!canEditDistribution()) { showToast('✗ Нет прав', 'error'); return; }
-    if (!studentId) { showToast('✗ Нет student_id', 'error'); return; }
+    if (!canEditDistribution()) { showToast('❌ Нет прав', 'error'); return; }
+    if (!studentId) { showToast('❌ Нет student_id', 'error'); return; }
 
     var payload = { student_id: studentId, updated_at: new Date().toISOString() };
     document.querySelectorAll('.dist-edit[data-sid="' + studentId + '"]').forEach(function(inp) {
@@ -1460,11 +1479,11 @@ async function saveDistributionRow(studentId) {
         if (existing.data && existing.data.id) res = await sb.from('graduate_distributions').update(payload).eq('id', existing.data.id);
         else { payload.created_at = new Date().toISOString(); res = await sb.from('graduate_distributions').insert([payload]); }
         if (res.error) throw res.error;
-        showToast('✓ Сохранено', 'success');
+        showToast('✅ Сохранено', 'success');
         var gs = document.getElementById('groupSelect');
         if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
         await loadDistribution();
-    } catch (e) { console.error('saveDistributionRow:', e); showToast('✗ Ошибка: ' + e.message, 'error'); }
+    } catch (e) { console.error('saveDistributionRow:', e); showToast('❌ Ошибка: ' + e.message, 'error'); }
 }
 
 // ============================================================
@@ -1528,7 +1547,7 @@ function renderTable(distributions) {
             addrCell = address ? escapeHtml(address) : '—';
             notesCell = d.notes ? escapeHtml(d.notes) : '—';
 
-            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✓ да</span>' : '—';
+            freeCell = d.free_work ? '<span style="color:var(--success-dark);font-weight:600;">✅ да</span>' : '—';
 
             if (d.continued_education) {
                 var eduInfo = '<span style="color:var(--primary);font-weight:600;">📚 да</span>';
@@ -1617,7 +1636,7 @@ async function autoSaveCell(el) {
             res = await sb.from('graduate_distributions').insert([payload]);
         }
         if (res.error) throw res.error;
-        showToast('✓ Сохранено', 'success');
+        showToast('✅ Сохранено', 'success');
 
         var gs = document.getElementById('groupSelect');
         if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
@@ -1636,7 +1655,7 @@ async function autoSaveCell(el) {
         }
     } catch (e) {
         console.error('autoSaveCell:', e);
-        showToast('✗ Ошибка: ' + e.message, 'error');
+        showToast('❌ Ошибка: ' + e.message, 'error');
     }
 }
 
@@ -1692,7 +1711,7 @@ function renderTable(distributions) {
 
             var eduChecked = d.continued_education ? ' checked' : '';
             eduCell =
-                '<label class="chk-line"><input type="checkbox" class="dist-edu-check" data-sid="' + sid + '"' + eduChecked + '><span>▸ Очное</span></label>' +
+                '<label class="chk-line"><input type="checkbox" class="dist-edu-check" data-sid="' + sid + '"' + eduChecked + '><span>🎓 Очное</span></label>' +
                 '<div class="edu-fields" data-sid="' + sid + '" style="display:' + (eduChecked ? 'flex' : 'none') + ';">' +
                     '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_institution" placeholder="УО (полное)">' + escapeHtml(d.edu_institution || '') + '</textarea>' +
                     '<textarea class="dist-edit" rows="1" data-sid="' + sid + '" data-field="edu_specialty" placeholder="Специальность">' + escapeHtml(d.edu_specialty || '') + '</textarea>' +
@@ -1707,10 +1726,10 @@ function renderTable(distributions) {
             orgCell = hasOrg ? escapeHtml(d.organization_name) : '<span class="empty-org">—</span>';
             addrCell = address ? escapeHtml(address) : '—';
             notesCell = d.notes ? escapeHtml(d.notes) : '—';
-            freeCell = d.free_work ? '<span class="yes">✓ да</span>' : '—';
+            freeCell = d.free_work ? '<span class="yes">✅ да</span>' : '—';
             milCell = d.military_service ? '<span class="yes">🎖 да</span>' : '—';
             if (d.continued_education) {
-                var eduInfo = '<span class="yes">▸ да</span>';
+                var eduInfo = '<span class="yes">🎓 да</span>';
                 if (d.edu_institution) eduInfo += '<div class="sub-info">' + escapeHtml(d.edu_institution) + '</div>';
                 if (d.edu_specialty) eduInfo += '<div class="sub-info italic">' + escapeHtml(d.edu_specialty) + '</div>';
                 eduCell = eduInfo;
@@ -1810,7 +1829,7 @@ async function autoSaveCell(el) {
             res = await sb.from('graduate_distributions').insert([payload]);
         }
         if (res.error) throw res.error;
-        showToast('✓ Сохранено', 'success');
+        showToast('✅ Сохранено', 'success');
 
         var gs = document.getElementById('groupSelect');
         if (gs) sessionStorage.removeItem('dist_cache_' + gs.value);
@@ -1832,7 +1851,7 @@ async function autoSaveCell(el) {
         }
     } catch (e) {
         console.error('autoSaveCell:', e);
-        showToast('✗ Ошибка: ' + e.message, 'error');
+        showToast('❌ Ошибка: ' + e.message, 'error');
     }
 }
 </script>

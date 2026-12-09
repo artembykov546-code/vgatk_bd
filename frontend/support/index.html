@@ -30,8 +30,13 @@
             grid-template-columns: 320px 1fr 320px;
             gap: 20px;
         }
-        
-        
+        @media (max-width: 1200px) {
+            .support-grid { grid-template-columns: 280px 1fr; }
+            .support-grid > .support-card:nth-child(3) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 800px) {
+            .support-grid { grid-template-columns: 1fr; }
+        }
 
         .support-card {
             background: var(--bg-card);
@@ -275,7 +280,7 @@
         <div class="page-container">
             <div class="page-header">
                 <div>
-                    <h1 class="page-title"><i class="fas fa-envelope"></i> Обратная связь <small>обращения и ответы</small></h1>
+                    <h1 class="page-title">✉️ Обратная связь <small>обращения и ответы</small></h1>
                 </div>
             </div>
 
@@ -292,7 +297,7 @@
                         <label class="support-field" for="body">Сообщение</label>
                         <textarea id="body" maxlength="10000" placeholder="Подробно опишите проблему или вопрос..."></textarea>
 
-                        <button class="support-btn" id="send"><i class="fas fa-upload"></i> Отправить обращение</button>
+                        <button class="support-btn" id="send">📤 Отправить обращение</button>
                     </div>
 
                     <div class="support-card" style="margin-top:16px;">
@@ -304,7 +309,7 @@
                 <!-- СРЕДНЯЯ КОЛОНКА: Список обращений -->
                 <div class="support-card">
                     <h2>
-                        <span>C Обращения</span>
+                        <span>📋 Обращения</span>
                         <span id="adminTools" class="support-hidden">
                             <select id="filter" style="width:auto;font-size:12px;padding:4px 8px;">
                                 <option value="all">Все статусы</option>
@@ -322,23 +327,23 @@
 
                 <!-- ПРАВАЯ КОЛОНКА: Переписка -->
                 <div class="support-card">
-                    <h2>... Переписка</h2>
+                    <h2>💬 Переписка</h2>
                     <div id="thread" class="support-thread support-muted">Выберите обращение из списка слева.</div>
 
                     <form id="replyForm" class="support-hidden">
                         <textarea id="replyText" maxlength="10000" placeholder="Введите ответ..."></textarea>
-                        <button class="support-btn" type="submit"> Отправить ответ</button>
+                        <button class="support-btn" type="submit">📨 Отправить ответ</button>
                     </form>
 
                     <div id="statusControl" class="support-hidden" style="margin-top:12px;">
                         <label class="support-field">Статус обращения</label>
                         <select id="statusSelect">
-                            <option value="open"> Новое</option>
-                            <option value="in_progress">R В работе</option>
-                            <option value="postponed">️ Отложено</option>
-                            <option value="answered">... Есть ответ</option>
-                            <option value="resolved"> Исполнено</option>
-                            <option value="closed">[X] Закрыто</option>
+                            <option value="open">🆕 Новое</option>
+                            <option value="in_progress">🔄 В работе</option>
+                            <option value="postponed">⏸️ Отложено</option>
+                            <option value="answered">💬 Есть ответ</option>
+                            <option value="resolved">✅ Исполнено</option>
+                            <option value="closed">🔒 Закрыто</option>
                         </select>
                     </div>
                 </div>
@@ -396,11 +401,11 @@ function showToast(message, type = 'success') {
 // ============================================================
 const STATUS_LABELS = {
     'open': '🆕 Новое',
-    'in_progress': 'R В работе',
+    'in_progress': '🔄 В работе',
     'postponed': '⏸️ Отложено',
-    'answered': '... Есть ответ',
-    'resolved': '✓ Исполнено',
-    'closed': '[X] Закрыто'
+    'answered': '💬 Есть ответ',
+    'resolved': '✅ Исполнено',
+    'closed': '🔒 Закрыто'
 };
 
 function statusName(s) { return STATUS_LABELS[s] || s; }
@@ -420,7 +425,7 @@ async function init() {
 
     // 2. Если Session не сработал, создаем клиент вручную
     if (!db) {
-        console.warn('! Supabase клиент не получен из Session, создаем локально');
+        console.warn('⚠️ Supabase клиент не получен из Session, создаем локально');
         db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         try {
             currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
@@ -574,7 +579,7 @@ $('send').onclick = async () => {
 
     const btn = $('send');
     btn.disabled = true;
-    btn.innerHTML = '... Отправка...';
+    btn.innerHTML = '⏳ Отправка...';
 
     try {
         const r = await db.from('support_messages').insert({
@@ -587,7 +592,7 @@ $('send').onclick = async () => {
 
         $('subject').value = '';
         $('body').value = '';
-        showToast('✓ Обращение отправлено!', 'success');
+        showToast('✅ Обращение отправлено!', 'success');
 
         await load();
         await openMessage(r.data.id);
@@ -645,7 +650,7 @@ $('replyForm').onsubmit = async (e) => {
         $('replyText').value = '';
         await load();
         await openMessage(selected);
-        showToast('✓ Ответ отправлен!', 'success');
+        showToast('✅ Ответ отправлен!', 'success');
     } catch (e) {
         console.error('Ошибка отправки ответа:', e);
         note('Ошибка: ' + (e.message || e), 'error');
@@ -683,7 +688,7 @@ $('statusSelect').onchange = async () => {
         }
 
         await load();
-        showToast('✓ Статус обновлён', 'success');
+        showToast('✅ Статус обновлён', 'success');
     } catch (e) {
         console.error('Ошибка смены статуса:', e);
         note('Ошибка: ' + (e.message || e), 'error');

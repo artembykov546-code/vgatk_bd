@@ -241,24 +241,24 @@
 
         <div class="page-header">
             <div>
-                <h1 class="page-title">‍▸ Карточка учащегося <small id="studentSubtitle">загрузка...</small></h1>
+                <h1 class="page-title">👨‍🎓 Карточка учащегося <small id="studentSubtitle">загрузка...</small></h1>
             </div>
             <div class="header-actions" id="headerActions">
                 <button class="btn btn-secondary" id="backBtn">← Назад</button>
-                <button class="btn btn-success btn-export-pdf" id="exportPDFBtn">P PDF</button>
-                <button class="btn btn-export-doc" id="exportDOCBtn">E DOC</button>
-                <button class="btn btn-warning" id="editStudentBtn" style="display:none;"><i class="fas fa-pen"></i> Редактировать</button>
-                <button class="btn btn-danger" id="expelStudentBtn" style="display:none;">P Отчислить</button>
-                <button class="btn btn-info" id="academicLeaveBtn" style="display:none;"><i class="fas fa-book"></i> Академ. отпуск</button>
-                <button class="btn btn-success" id="restoreStudentBtn" style="display:none;">R Восстановить</button>
-                <button class="btn btn-delete-student" id="deleteStudentBtn" style="display:none;">X Удалить</button>
+                <button class="btn btn-success btn-export-pdf" id="exportPDFBtn">📄 PDF</button>
+                <button class="btn btn-export-doc" id="exportDOCBtn">📝 DOC</button>
+                <button class="btn btn-warning" id="editStudentBtn" style="display:none;">✏️ Редактировать</button>
+                <button class="btn btn-danger" id="expelStudentBtn" style="display:none;">📄 Отчислить</button>
+                <button class="btn btn-info" id="academicLeaveBtn" style="display:none;">📚 Академ. отпуск</button>
+                <button class="btn btn-success" id="restoreStudentBtn" style="display:none;">🔄 Восстановить</button>
+                <button class="btn btn-delete-student" id="deleteStudentBtn" style="display:none;">🗑️ Удалить</button>
             </div>
         </div>
 
         <div class="profile-card" id="profileCard"></div>
 
         <div class="section-title">
-            ‍‍ Родители
+            👨‍👩‍👦 Родители
             <span class="badge-count" id="parentsCount">0</span>
         </div>
         <div id="parentsContainer">
@@ -268,7 +268,7 @@
         </div>
 
         <div class="section-title">
-            ‍‍ Братья и сёстры
+            👨‍👧‍👦 Братья и сёстры
             <span class="badge-count" id="siblingsCount">0</span>
         </div>
         <div id="siblingsContainer">
@@ -290,7 +290,7 @@
         <div class="modal-body" id="modalBody"></div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="modalCancelBtn">Отмена</button>
-            <button class="btn btn-success" id="modalSaveBtn"> Сохранить</button>
+            <button class="btn btn-success" id="modalSaveBtn">✅ Сохранить</button>
         </div>
     </div>
 </div>
@@ -341,7 +341,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -540,10 +540,10 @@ function getStatusBadge(status) {
 }
 
 function getStatusText(status) {
-    if (status === 'active') return '✓ Активен';
-    if (status === 'expelled') return '✗ Отчислен';
+    if (status === 'active') return '✅ Активен';
+    if (status === 'expelled') return '❌ Отчислен';
     if (status === 'academic') return '📚 Академ. отпуск';
-    return '▸ Выпущен';
+    return '🎓 Выпущен';
 }
 
 function getGenderBadge(gender) {
@@ -605,7 +605,7 @@ function renderGrades(student) {
 
     var html = 
         '<div class="item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;gap:4px;">' +
-            '<span class="label" style="width:100%;">▤ Средний балл по курсам</span>' +
+            '<span class="label" style="width:100%;">📊 Средний балл по курсам</span>' +
             '<span class="value" style="width:100%;">';
 
     var courses = [
@@ -683,10 +683,10 @@ function renderDormitory(student) {
 
     if (livesInDorm && dormCheckIn) {
         if (dormCheckOut) {
-            statusHtml = '<span class="dorm-status-inactive">✗ Не проживает</span>';
+            statusHtml = '<span class="dorm-status-inactive">❌ Не проживает</span>';
             dormStatusText = 'не проживает';
         } else {
-            statusHtml = '<span class="dorm-status-active">✓ Проживает</span>';
+            statusHtml = '<span class="dorm-status-active">✅ Проживает</span>';
             dormStatusText = 'проживает';
         }
     } else {
@@ -763,12 +763,12 @@ function closeModal() {
 function bindExpelButton() {
     document.getElementById('expelStudentBtn').onclick = async function() {
         if (!canUpdate) {
-            showToast('✗ У вас нет прав на это действие', 'error');
+            showToast('❌ У вас нет прав на это действие', 'error');
             return;
         }
 
         if (!canManageGroup(studentGroupId)) {
-            showToast('✗ Вы не можете управлять этой группой', 'error');
+            showToast('❌ Вы не можете управлять этой группой', 'error');
             return;
         }
 
@@ -779,14 +779,14 @@ function bindExpelButton() {
             .single();
 
         if (result.error || !result.data) {
-            showToast('✗ Учащийся не найден', 'error');
+            showToast('❌ Учащийся не найден', 'error');
             return;
         }
 
         var student = result.data;
 
         if (student.status !== 'active') {
-            showToast('✗ Учащийся не активен', 'error');
+            showToast('❌ Учащийся не активен', 'error');
             return;
         }
 
@@ -807,14 +807,14 @@ function bindExpelButton() {
                 '<input type="text" class="form-control" id="expelArticle" placeholder="Статья по Кодексу об образовании">' +
             '</div>';
 
-        openModal('P Отчисление учащегося', html, 'expel', async function() {
+        openModal('📄 Отчисление учащегося', html, 'expel', async function() {
             var date = document.getElementById('expelDate').value;
             var order = document.getElementById('expelOrder').value.trim();
             var article = document.getElementById('expelArticle').value.trim();
 
-            if (!date) { showToast('✗ Укажите дату отчисления', 'error'); return; }
-            if (!order) { showToast('✗ Введите номер приказа', 'error'); return; }
-            if (!article) { showToast('✗ Введите статью отчисления', 'error'); return; }
+            if (!date) { showToast('❌ Укажите дату отчисления', 'error'); return; }
+            if (!order) { showToast('❌ Введите номер приказа', 'error'); return; }
+            if (!article) { showToast('❌ Введите статью отчисления', 'error'); return; }
 
             try {
                 var fullStudentResult = await sb
@@ -824,7 +824,7 @@ function bindExpelButton() {
                     .single();
 
                 if (!fullStudentResult.data) {
-                    showToast('✗ Учащийся не найден', 'error');
+                    showToast('❌ Учащийся не найден', 'error');
                     return;
                 }
 
@@ -897,7 +897,7 @@ function bindExpelButton() {
 
                 if (insertResult.error) {
                     if (insertResult.error.code === '42501') {
-                        showToast('✗ Ошибка RLS: нет прав на запись в таблицу expelled_students. Обратитесь к администратору.', 'error');
+                        showToast('❌ Ошибка RLS: нет прав на запись в таблицу expelled_students. Обратитесь к администратору.', 'error');
                     } else {
                         throw insertResult.error;
                     }
@@ -907,12 +907,12 @@ function bindExpelButton() {
                 await sb.from('students').delete().eq('id', studentId);
 
                 closeModal();
-                showToast('✓ Учащийся ' + fullStudent.full_name + ' отчислен и перемещён в архив', 'success');
+                showToast('✅ Учащийся ' + fullStudent.full_name + ' отчислен и перемещён в архив', 'success');
                 window.location.href = '/students/group?id=' + fullStudent.group_id;
 
             } catch (error) {
-                console.error('✗ Ошибка отчисления:', error);
-                showToast('✗ Ошибка: ' + error.message, 'error');
+                console.error('❌ Ошибка отчисления:', error);
+                showToast('❌ Ошибка: ' + error.message, 'error');
             }
         });
     };
@@ -925,12 +925,12 @@ function bindExpelButton() {
 function bindAcademicButton() {
     document.getElementById('academicLeaveBtn').onclick = async function() {
         if (!canUpdate) {
-            showToast('✗ У вас нет прав на это действие', 'error');
+            showToast('❌ У вас нет прав на это действие', 'error');
             return;
         }
 
         if (!canManageGroup(studentGroupId)) {
-            showToast('✗ Вы не можете управлять этой группой', 'error');
+            showToast('❌ Вы не можете управлять этой группой', 'error');
             return;
         }
 
@@ -941,14 +941,14 @@ function bindAcademicButton() {
             .single();
 
         if (result.error || !result.data) {
-            showToast('✗ Учащийся не найден', 'error');
+            showToast('❌ Учащийся не найден', 'error');
             return;
         }
 
         var student = result.data;
 
         if (student.status !== 'active') {
-            showToast('✗ Учащийся не активен', 'error');
+            showToast('❌ Учащийся не активен', 'error');
             return;
         }
 
@@ -974,9 +974,9 @@ function bindAcademicButton() {
             var order = document.getElementById('academicOrder').value.trim();
             var reason = document.getElementById('academicReason').value.trim();
 
-            if (!date) { showToast('✗ Укажите дату начала отпуска', 'error'); return; }
-            if (!order) { showToast('✗ Введите номер приказа', 'error'); return; }
-            if (!reason) { showToast('✗ Введите причину', 'error'); return; }
+            if (!date) { showToast('❌ Укажите дату начала отпуска', 'error'); return; }
+            if (!order) { showToast('❌ Введите номер приказа', 'error'); return; }
+            if (!reason) { showToast('❌ Введите причину', 'error'); return; }
 
             try {
                 var fullStudentResult = await sb
@@ -986,7 +986,7 @@ function bindAcademicButton() {
                     .single();
 
                 if (!fullStudentResult.data) {
-                    showToast('✗ Учащийся не найден', 'error');
+                    showToast('❌ Учащийся не найден', 'error');
                     return;
                 }
 
@@ -1059,7 +1059,7 @@ function bindAcademicButton() {
 
                 if (insertResult.error) {
                     if (insertResult.error.code === '42501') {
-                        showToast('✗ Ошибка RLS: нет прав на запись в таблицу academic_leave_students. Обратитесь к администратору.', 'error');
+                        showToast('❌ Ошибка RLS: нет прав на запись в таблицу academic_leave_students. Обратитесь к администратору.', 'error');
                     } else {
                         throw insertResult.error;
                     }
@@ -1069,12 +1069,12 @@ function bindAcademicButton() {
                 await sb.from('students').delete().eq('id', studentId);
 
                 closeModal();
-                showToast('✓ Учащийся ' + fullStudent.full_name + ' отправлен в академический отпуск', 'success');
+                showToast('✅ Учащийся ' + fullStudent.full_name + ' отправлен в академический отпуск', 'success');
                 window.location.href = '/students/group?id=' + fullStudent.group_id;
 
             } catch (error) {
-                console.error('✗ Ошибка отправки в академ. отпуск:', error);
-                showToast('✗ Ошибка: ' + error.message, 'error');
+                console.error('❌ Ошибка отправки в академ. отпуск:', error);
+                showToast('❌ Ошибка: ' + error.message, 'error');
             }
         });
     };
@@ -1087,7 +1087,7 @@ function bindAcademicButton() {
 function bindRestoreButton() {
     document.getElementById('restoreStudentBtn').onclick = async function() {
         if (!isSuperAdmin && !isAdmin) {
-            showToast('✗ Восстановление доступно только администраторам', 'error');
+            showToast('❌ Восстановление доступно только администраторам', 'error');
             return;
         }
 
@@ -1107,13 +1107,13 @@ function bindRestoreButton() {
         var academicStudent = academicResult.data;
 
         if (!expelledStudent && !academicStudent) {
-            showToast('✗ Учащийся не найден в архиве отчисленных или академ. отпуска', 'error');
+            showToast('❌ Учащийся не найден в архиве отчисленных или академ. отпуска', 'error');
             return;
         }
 
         var student = expelledStudent || academicStudent;
         var restoreType = expelledStudent ? 'отчисления' : 'академического отпуска';
-        var title = expelledStudent ? 'R Восстановление после отчисления' : 'R Восстановление после академического отпуска';
+        var title = expelledStudent ? '🔄 Восстановление после отчисления' : '🔄 Восстановление после академического отпуска';
 
         var groupsResult = await sb
             .from('groups')
@@ -1154,9 +1154,9 @@ function bindRestoreButton() {
             var order = document.getElementById('restoreOrder').value.trim();
             var newGroupId = document.getElementById('restoreGroup').value;
 
-            if (!date) { showToast('✗ Укажите дату восстановления', 'error'); return; }
-            if (!order) { showToast('✗ Введите номер приказа', 'error'); return; }
-            if (!newGroupId) { showToast('✗ Выберите группу', 'error'); return; }
+            if (!date) { showToast('❌ Укажите дату восстановления', 'error'); return; }
+            if (!order) { showToast('❌ Введите номер приказа', 'error'); return; }
+            if (!newGroupId) { showToast('❌ Выберите группу', 'error'); return; }
 
             try {
                 var studentData = {
@@ -1212,12 +1212,12 @@ function bindRestoreButton() {
                 }
 
                 closeModal();
-                showToast('✓ Учащийся ' + student.full_name + ' восстановлен в группу!', 'success');
+                showToast('✅ Учащийся ' + student.full_name + ' восстановлен в группу!', 'success');
                 window.location.href = '/students/profile?id=' + insertResult.data.id;
 
             } catch (error) {
-                console.error('✗ Ошибка восстановления:', error);
-                showToast('✗ Ошибка: ' + error.message, 'error');
+                console.error('❌ Ошибка восстановления:', error);
+                showToast('❌ Ошибка: ' + error.message, 'error');
             }
         });
     };
@@ -1230,12 +1230,12 @@ function bindRestoreButton() {
 function bindDeleteButton() {
     document.getElementById('deleteStudentBtn').onclick = async function() {
         if (!canDelete) {
-            showToast('✗ У вас нет прав на это действие', 'error');
+            showToast('❌ У вас нет прав на это действие', 'error');
             return;
         }
 
         if (!canManageGroup(studentGroupId)) {
-            showToast('✗ Вы не можете управлять этой группой', 'error');
+            showToast('❌ Вы не можете управлять этой группой', 'error');
             return;
         }
 
@@ -1245,16 +1245,16 @@ function bindDeleteButton() {
             .eq('id', studentId)
             .single();
 
-        if (!result.data) { showToast('✗ Учащийся не найден', 'error'); return; }
+        if (!result.data) { showToast('❌ Учащийся не найден', 'error'); return; }
 
         var student = result.data;
 
         if (student.status === 'graduated') {
-            showToast('✗ Нельзя удалить выпускника', 'error');
+            showToast('❌ Нельзя удалить выпускника', 'error');
             return;
         }
 
-        if (!confirm('! ВНИМАНИЕ! Вы собираетесь полностью удалить учащегося "' + student.full_name + '" из базы данных. Это действие НЕЛЬЗЯ будет отменить.\n\nВы уверены?')) return;
+        if (!confirm('⚠️ ВНИМАНИЕ! Вы собираетесь полностью удалить учащегося "' + student.full_name + '" из базы данных. Это действие НЕЛЬЗЯ будет отменить.\n\nВы уверены?')) return;
         if (!confirm('🔴 Последнее предупреждение! Удалить "' + student.full_name + '" НАВСЕГДА?')) return;
 
         try {
@@ -1264,7 +1264,7 @@ function bindDeleteButton() {
             var deleteResult = await sb.from('students').delete().eq('id', studentId);
             if (deleteResult.error) throw deleteResult.error;
 
-            showToast('✓ Учащийся "' + student.full_name + '" полностью удалён из базы данных', 'success');
+            showToast('✅ Учащийся "' + student.full_name + '" полностью удалён из базы данных', 'success');
             setTimeout(function() {
                 if (student.group_id) {
                     window.location.href = '/students/group?id=' + student.group_id;
@@ -1274,8 +1274,8 @@ function bindDeleteButton() {
             }, 1500);
 
         } catch (error) {
-            console.error('✗ Ошибка удаления:', error);
-            showToast('✗ Ошибка: ' + error.message, 'error');
+            console.error('❌ Ошибка удаления:', error);
+            showToast('❌ Ошибка: ' + error.message, 'error');
         }
     };
 }
@@ -1292,7 +1292,7 @@ async function loadStudent() {
         subtitle.textContent = 'ID не указан';
         profileCard.innerHTML = 
             '<div class="empty-state">' +
-                '<span class="icon">✗</span>' +
+                '<span class="icon">❌</span>' +
                 '<h3>ID учащегося не указан</h3>' +
                 '<p style="color:var(--text-muted);">Перейдите из списка учащихся</p>' +
                 '<a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a>' +
@@ -1315,7 +1315,7 @@ async function loadStudent() {
             subtitle.textContent = 'не найден';
             profileCard.innerHTML = 
                 '<div class="empty-state">' +
-                    '<span class="icon">✗</span>' +
+                    '<span class="icon">❌</span>' +
                     '<h3>Учащийся не найден</h3>' +
                     '<p style="color:var(--text-muted);">Учащийся с ID ' + studentId + ' не существует</p>' +
                     '<a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a>' +
@@ -1391,7 +1391,7 @@ async function loadStudent() {
         if (student.expulsion_date) {
             statusBlocksHtml += 
                 '<div class="status-block" style="border-left-color: var(--danger);">' +
-                    '<div class="status-title" style="color: var(--danger-dark);">✗ Отчислен</div>' +
+                    '<div class="status-title" style="color: var(--danger-dark);">❌ Отчислен</div>' +
                     '<div class="status-details">' +
                         '<span><strong>Дата:</strong> ' + formatDate(student.expulsion_date) + '</span>' +
                         '<span><strong>Приказ:</strong> ' + (student.expulsion_order || '—') + '</span>' +
@@ -1445,7 +1445,7 @@ async function loadStudent() {
             var addressLines = '';
 
             addresses.forEach(function(addr) {
-                var typeLabel = addr.type === 'регистрации' ? '▣ Регистрация' :
+                var typeLabel = addr.type === 'регистрации' ? '📌 Регистрация' :
                     addr.type === 'проживания' ? '🏠 Проживание' :
                     '📍 Другой адрес';
 
@@ -1470,7 +1470,7 @@ async function loadStudent() {
 
                 var geoParts = [];
                 if (addr.region) geoParts.push('🗺️ ' + addr.region);
-                if (addr.district) geoParts.push('▣ ' + addr.district);
+                if (addr.district) geoParts.push('📌 ' + addr.district);
                 if (addr.locality) geoParts.push('🏘️ ' + addr.locality);
 
                 if (geoParts.length > 0) {
@@ -1502,7 +1502,7 @@ async function loadStudent() {
                 if (student.address_reg) {
                     oldAddressLines += 
                         '<div class="address-line">' +
-                            '<span class="address-label">▣ Регистрация:</span>' +
+                            '<span class="address-label">📌 Регистрация:</span>' +
                             '<span class="address-value">' + student.address_reg + '</span>' +
                         '</div>';
                 }
@@ -1523,7 +1523,7 @@ async function loadStudent() {
 
                 var geoParts2 = [];
                 if (student.address_region) geoParts2.push('🗺️ ' + student.address_region);
-                if (student.address_district) geoParts2.push('▣ ' + student.address_district);
+                if (student.address_district) geoParts2.push('📌 ' + student.address_district);
                 if (student.address_locality) geoParts2.push('🏘️ ' + student.address_locality);
 
                 if (geoParts2.length > 0) {
@@ -1557,7 +1557,7 @@ async function loadStudent() {
         if (accountingLinesHtml) {
             accountingDisplayHtml = 
                 '<div class="item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;gap:4px;">' +
-                    '<span class="label" style="width:100%;">C Учёт</span>' +
+                    '<span class="label" style="width:100%;">📋 Учёт</span>' +
                     '<span class="value" style="width:100%;">' +
                         '<div class="accounting-display">' +
                             accountingLinesHtml +
@@ -1569,7 +1569,7 @@ async function loadStudent() {
         var gradesHtml = renderGrades(student);
 
         profileCard.innerHTML = 
-            '<span class="avatar">👨‍▸</span>' +
+            '<span class="avatar">👨‍🎓</span>' +
             '<div class="name">' +
                 student.full_name +
                 ' ' + genderBadge +
@@ -1600,13 +1600,13 @@ async function loadStudent() {
                     '<span class="value">' + (student.school || '—') + ' ' + (student.school_year ? '(' + student.school_year + ' г.)' : '') + '</span>' +
                 '</div>' +
                 '<div class="item">' +
-                    '<span class="label">▤ Средний балл аттестата</span>' +
+                    '<span class="label">📊 Средний балл аттестата</span>' +
                     '<span class="value">' + formatGrade(student.avg_grade) + '</span>' +
                 '</div>' +
                 accountingDisplayHtml +
                 (statusBlocksHtml ? 
                 '<div class="item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;gap:4px;">' +
-                    '<span class="label" style="width:100%;">C Статусные изменения</span>' +
+                    '<span class="label" style="width:100%;">📋 Статусные изменения</span>' +
                     '<span class="value" style="width:100%;">' + statusBlocksHtml + '</span>' +
                 '</div>' : '') +
                 addressHtml +
@@ -1626,10 +1626,10 @@ async function loadStudent() {
         await loadSiblings(student.id);
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки учащегося:', error);
+        console.error('❌ Ошибка загрузки учащегося:', error);
         profileCard.innerHTML = 
             '<div class="empty-state">' +
-                '<span class="icon">✗</span>' +
+                '<span class="icon">❌</span>' +
                 '<h3>Ошибка загрузки</h3>' +
                 '<p style="color:var(--text-muted);">' + error.message + '</p>' +
                 '<a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a>' +
@@ -1730,7 +1730,7 @@ async function loadParents(studentId) {
         }).join('');
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки родителей:', error);
+        console.error('❌ Ошибка загрузки родителей:', error);
         currentParents = [];
         container.innerHTML = '<div class="empty-state" style="padding:20px;"><p style="font-size:14px;">Ошибка загрузки</p></div>';
     }
@@ -1788,7 +1788,7 @@ async function loadSiblings(studentId) {
         }).join('');
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки братьев/сестёр:', error);
+        console.error('❌ Ошибка загрузки братьев/сестёр:', error);
         currentSiblings = [];
         container.innerHTML = '<div class="empty-state" style="padding:20px;"><p style="font-size:14px;">Ошибка загрузки</p></div>';
     }
@@ -1801,7 +1801,7 @@ async function loadSiblings(studentId) {
 function bindExportPDF() {
     document.getElementById('exportPDFBtn').onclick = function() {
         if (!currentStudent) {
-            showToast('✗ Нет данных для экспорта', 'error');
+            showToast('❌ Нет данных для экспорта', 'error');
             return;
         }
 
@@ -1825,7 +1825,7 @@ function bindExportPDF() {
                     '<div style="font-size: 11pt; margin-top: 4px; color: #555;">Группа: ' + groupDisplay + typeDisplay + '</div>' +
                 '</div>' +
 
-                '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">C Основная информация</div>' +
+                '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">📋 Основная информация</div>' +
                 '<div style="display: flex; padding: 3px 0; border-bottom: 1px solid #eee; font-size: 11pt;">' +
                     '<span style="font-weight: 600; width: 160px; flex-shrink: 0; color: #333;">Дата рождения:</span>' +
                     '<span style="flex: 1; color: #000;">' + (s.birth_date ? formatDate(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '—') + '</span>' +
@@ -1880,7 +1880,7 @@ function bindExportPDF() {
 
         var accountingData = s.accounting_data || [];
         if (accountingData.length > 0) {
-            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">C Учёт</div>';
+            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">📋 Учёт</div>';
             accountingData.forEach(function(item) {
                 var startDate = item.start ? formatDate(item.start) : '—';
                 var endDate = item.end ? formatDate(item.end) : null;
@@ -1890,8 +1890,8 @@ function bindExportPDF() {
         }
 
         if (s.expulsion_date) {
-            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">C Статусные изменения</div>';
-            previewHtml += '<div style="padding: 2px 0; font-size: 11pt;"><span style="font-weight: 600; min-width: 110px; display: inline-block;">✗ Отчислен:</span> ' + formatDate(s.expulsion_date) + (s.expulsion_order ? ', Приказ: ' + s.expulsion_order : '') + (s.expulsion_article ? ', Статья: ' + s.expulsion_article : '') + '</div>';
+            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">📋 Статусные изменения</div>';
+            previewHtml += '<div style="padding: 2px 0; font-size: 11pt;"><span style="font-weight: 600; min-width: 110px; display: inline-block;">❌ Отчислен:</span> ' + formatDate(s.expulsion_date) + (s.expulsion_order ? ', Приказ: ' + s.expulsion_order : '') + (s.expulsion_article ? ', Статья: ' + s.expulsion_article : '') + '</div>';
         }
         if (s.academic_leave_date) {
             previewHtml += '<div style="padding: 2px 0; font-size: 11pt;"><span style="font-weight: 600; min-width: 110px; display: inline-block;">📚 Академ. отпуск:</span> ' + formatDate(s.academic_leave_date) + (s.academic_leave_order ? ', Приказ: ' + s.academic_leave_order : '') + (s.academic_leave_reason ? ', Причина: ' + s.academic_leave_reason : '') + '</div>';
@@ -1910,9 +1910,9 @@ function bindExportPDF() {
         var dormCheckOut = s.dorm_check_out || '';
 
         if (livesInDorm && dormBlock && dormCheckIn) {
-            var dormStatusText = '✓ Проживает';
+            var dormStatusText = '✅ Проживает';
             if (dormCheckOut) {
-                dormStatusText = '✗ Не проживает';
+                dormStatusText = '❌ Не проживает';
             }
 
             var datesStr = genderWord + ' ' + formatDate(dormCheckIn);
@@ -1932,7 +1932,7 @@ function bindExportPDF() {
         var type = s.type || '';
         var maxCourse = getMaxCourse(type);
         if (hasCourseGrades(s, maxCourse)) {
-            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">▤ Средний балл по курсам</div>';
+            previewHtml += '<div style="font-size: 13pt; font-weight: 700; margin-top: 10px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc;">📊 Средний балл по курсам</div>';
             var courses = [{ num: 1, label: '1 курс' }, { num: 2, label: '2 курс' }, { num: 3, label: '3 курс' }];
             if (type === 'sso') courses.push({ num: 4, label: '4 курс' });
             courses.forEach(function(course) {
@@ -1986,14 +1986,14 @@ function bindExportPDF() {
                 '</div>' +
             '</div>';
 
-        var previewTitle = 'P Предварительный просмотр PDF';
+        var previewTitle = '📄 Предварительный просмотр PDF';
         var previewBody = 
             '<div style="max-height: 70vh; overflow-y: auto; background: #f5f5f5; padding: 16px; border-radius: 8px;">' +
                 previewHtml +
             '</div>' +
             '<div style="margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap;">' +
-                '<button class="btn btn-success" id="confirmPdfBtn">✓ Скачать PDF</button>' +
-                '<button class="btn btn-secondary" id="cancelPdfBtn">✗ Отмена</button>' +
+                '<button class="btn btn-success" id="confirmPdfBtn">✅ Скачать PDF</button>' +
+                '<button class="btn btn-secondary" id="cancelPdfBtn">❌ Отмена</button>' +
             '</div>';
 
         openModal(previewTitle, previewBody, 'pdf_preview', null);
@@ -2013,9 +2013,9 @@ function bindExportPDF() {
             };
 
             html2pdf().set(opt).from(content).save().then(function() {
-                showToast('✓ Карточка сохранена в PDF');
+                showToast('✅ Карточка сохранена в PDF');
             }).catch(function(error) {
-                showToast('✗ Ошибка создания PDF: ' + error.message, 'error');
+                showToast('❌ Ошибка создания PDF: ' + error.message, 'error');
             });
         };
 
@@ -2032,7 +2032,7 @@ function bindExportPDF() {
 function bindExportDOC() {
     document.getElementById('exportDOCBtn').onclick = function() {
         if (!currentStudent) {
-            showToast('✗ Нет данных для экспорта', 'error');
+            showToast('❌ Нет данных для экспорта', 'error');
             return;
         }
 
@@ -2088,7 +2088,7 @@ function bindExportDOC() {
                     '<div class="info">Группа: ' + groupDisplay + typeDisplay + '</div>' +
                 '</div>' +
 
-                '<div class="section-title">C Основная информация</div>' +
+                '<div class="section-title">📋 Основная информация</div>' +
                 '<div class="row"><span class="label">Дата рождения:</span><span class="value">' + (s.birth_date ? formatDate(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '—') + '</span></div>' +
                 '<div class="row"><span class="label">Телефон:</span><span class="value">' + (s.phone || '—') + '</span></div>' +
                 '<div class="row"><span class="label">Гражданство:</span><span class="value">' + (s.citizenship || '—') + '</span></div>' +
@@ -2125,7 +2125,7 @@ function bindExportDOC() {
 
         var accountingData = s.accounting_data || [];
         if (accountingData.length > 0) {
-            docHtml += '<div class="section-title">C Учёт</div>';
+            docHtml += '<div class="section-title">📋 Учёт</div>';
             accountingData.forEach(function(item) {
                 var startDate = item.start ? formatDate(item.start) : '—';
                 var endDate = item.end ? formatDate(item.end) : null;
@@ -2135,8 +2135,8 @@ function bindExportDOC() {
         }
 
         if (s.expulsion_date) {
-            docHtml += '<div class="section-title">C Статусные изменения</div>';
-            docHtml += '<div class="address-line"><span class="address-label">✗ Отчислен:</span> ' + formatDate(s.expulsion_date) + (s.expulsion_order ? ', Приказ: ' + s.expulsion_order : '') + (s.expulsion_article ? ', Статья: ' + s.expulsion_article : '') + '</div>';
+            docHtml += '<div class="section-title">📋 Статусные изменения</div>';
+            docHtml += '<div class="address-line"><span class="address-label">❌ Отчислен:</span> ' + formatDate(s.expulsion_date) + (s.expulsion_order ? ', Приказ: ' + s.expulsion_order : '') + (s.expulsion_article ? ', Статья: ' + s.expulsion_article : '') + '</div>';
         }
         if (s.academic_leave_date) {
             docHtml += '<div class="address-line"><span class="address-label">📚 Академ. отпуск:</span> ' + formatDate(s.academic_leave_date) + (s.academic_leave_order ? ', Приказ: ' + s.academic_leave_order : '') + (s.academic_leave_reason ? ', Причина: ' + s.academic_leave_reason : '') + '</div>';
@@ -2155,10 +2155,10 @@ function bindExportDOC() {
         var dormCheckOut = s.dorm_check_out || '';
 
         if (livesInDorm && dormBlock && dormCheckIn) {
-            var dormStatusText = '✓ Проживает';
+            var dormStatusText = '✅ Проживает';
             var dormStatusClass = 'dorm-status-active';
             if (dormCheckOut) {
-                dormStatusText = '✗ Не проживает';
+                dormStatusText = '❌ Не проживает';
                 dormStatusClass = 'dorm-status-inactive';
             }
 
@@ -2179,7 +2179,7 @@ function bindExportDOC() {
         var type = s.type || '';
         var maxCourse = getMaxCourse(type);
         if (hasCourseGrades(s, maxCourse)) {
-            docHtml += '<div class="section-title">▤ Средний балл по курсам</div>';
+            docHtml += '<div class="section-title">📊 Средний балл по курсам</div>';
             var courses = [{ num: 1, label: '1 курс' }, { num: 2, label: '2 курс' }, { num: 3, label: '3 курс' }];
             if (type === 'sso') courses.push({ num: 4, label: '4 курс' });
             courses.forEach(function(course) {
@@ -2238,7 +2238,7 @@ function bindExportDOC() {
         var blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' });
         var filename = 'Карточка_учащегося_' + s.full_name.replace(/\s/g, '_') + '_' + dateStr.replace(/\./g, '-') + '.doc';
         saveAs(blob, filename);
-        showToast('✓ Карточка сохранена в DOC');
+        showToast('✅ Карточка сохранена в DOC');
     };
 }
 
@@ -2249,11 +2249,11 @@ function bindExportDOC() {
 function bindEditButton() {
     document.getElementById('editStudentBtn').onclick = function() {
         if (!canUpdate) {
-            showToast('✗ У вас нет прав на редактирование', 'error');
+            showToast('❌ У вас нет прав на редактирование', 'error');
             return;
         }
         if (!canManageGroup(studentGroupId)) {
-            showToast('✗ Вы не можете редактировать эту группу', 'error');
+            showToast('❌ Вы не можете редактировать эту группу', 'error');
             return;
         }
         window.location.href = '/students/edit-student?id=' + studentId;
@@ -2299,14 +2299,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

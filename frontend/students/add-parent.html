@@ -83,7 +83,7 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title"><i class="fas fa-plus"></i> Добавление родителя</h1>
+                <h1 class="page-title">➕ Добавление родителя</h1>
             </div>
             <a href="javascript:history.back()" class="btn btn-secondary">← Назад</a>
         </div>
@@ -91,7 +91,7 @@
         <div class="form-card">
             <form id="addParentForm" onsubmit="return false;">
                 <div class="form-section">
-                    <div class="form-section-title"><i class="fas fa-user"></i> Данные родителя</div>
+                    <div class="form-section-title">👤 Данные родителя</div>
 
                     <div class="form-group">
                         <label class="form-label">ФИО <span class="required">*</span></label>
@@ -160,7 +160,7 @@
 
                 <div class="form-actions">
                     <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
-                    <button type="button" class="btn btn-success" id="saveParentBtn"> Сохранить родителя</button>
+                    <button type="button" class="btn btn-success" id="saveParentBtn">✅ Сохранить родителя</button>
                 </div>
             </form>
         </div>
@@ -195,7 +195,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -372,7 +372,7 @@ function selectParent(id) {
         document.getElementById('address').value = data.address || '';
         
         document.getElementById('suggestionsList').classList.remove('show');
-        showToast('✓ Данные загружены из базы', 'success');
+        showToast('✅ Данные загружены из базы', 'success');
     }).catch(function(e) {
         console.error('Ошибка загрузки:', e);
     });
@@ -393,20 +393,20 @@ async function saveParent() {
     var address = document.getElementById('address').value.trim();
 
     if (!fullName) {
-        showToast('✗ Введите ФИО родителя', 'error');
+        showToast('❌ Введите ФИО родителя', 'error');
         return;
     }
 
     if (!sb) {
         sb = getSupabaseClient();
         if (!sb) {
-            showToast('✗ Ошибка подключения к базе данных', 'error');
+            showToast('❌ Ошибка подключения к базе данных', 'error');
             return;
         }
     }
 
     var btn = document.getElementById('saveParentBtn');
-    btn.innerHTML = '... Сохранение...';
+    btn.innerHTML = '⏳ Сохранение...';
     btn.disabled = true;
 
     try {
@@ -435,7 +435,7 @@ async function saveParent() {
                 .select();
             if (updateResult.error) throw updateResult.error;
             result = updateResult.data;
-            showToast('✓ Данные "' + fullName + '" обновлены!', 'success');
+            showToast('✅ Данные "' + fullName + '" обновлены!', 'success');
         } else {
             var parentData = {
                 full_name: fullName,
@@ -455,16 +455,16 @@ async function saveParent() {
 
             if (insertResult.error) {
                 if (insertResult.error.code === '42501') {
-                    showToast('✗ Ошибка RLS: нет прав на добавление.', 'error');
+                    showToast('❌ Ошибка RLS: нет прав на добавление.', 'error');
                 } else {
                     throw insertResult.error;
                 }
-                btn.innerHTML = '✓ Сохранить родителя';
+                btn.innerHTML = '✅ Сохранить родителя';
                 btn.disabled = false;
                 return;
             }
             result = insertResult.data;
-            showToast('✓ Родитель "' + fullName + '" успешно добавлен!', 'success');
+            showToast('✅ Родитель "' + fullName + '" успешно добавлен!', 'success');
         }
 
         if (linkedStudentId && result && result.length > 0) {
@@ -472,7 +472,7 @@ async function saveParent() {
             await sb
                 .from('student_parents')
                 .insert([{ student_id: linkedStudentId, parent_id: parentId }]);
-            showToast('✓ Родитель привязан к студенту!', 'success');
+            showToast('✅ Родитель привязан к студенту!', 'success');
         }
 
         setTimeout(function() {
@@ -480,10 +480,10 @@ async function saveParent() {
         }, 1500);
 
     } catch (error) {
-        console.error('✗ Ошибка сохранения:', error);
-        showToast('✗ Ошибка: ' + error.message, 'error');
+        console.error('❌ Ошибка сохранения:', error);
+        showToast('❌ Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = '✓ Сохранить родителя';
+        btn.innerHTML = '✅ Сохранить родителя';
         btn.disabled = false;
     }
 }
@@ -510,14 +510,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

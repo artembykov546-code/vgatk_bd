@@ -141,14 +141,14 @@
             <div class="login-form" id="loginForm">
                 <div class="login-header">
                     <div class="login-logo-wrapper">
-                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>У</span>'">
+                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>🏛️</span>'">
                     </div>
                     <h1 class="login-title">Учреждение образования<br>"Витебский государственный<br>аграрно-технический колледж"</h1>
                     <p class="login-subtitle">База данных</p>
                 </div>
 
                 <div class="login-error" id="loginError">
-                    <i class="fas fa-exclamation-triangle"></i> <span id="errorMessage">Неверный логин или пароль</span>
+                    ⚠️ <span id="errorMessage">Неверный логин или пароль</span>
                 </div>
 
                 <form id="loginFormElement">
@@ -161,11 +161,11 @@
                         <label class="form-label">Пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="passwordInput" placeholder="Введите пароль" autocomplete="current-password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">👁️</button>
                         </div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="loginBtn"><i class="fas fa-key"></i> Войти</button>
+                    <button type="submit" class="login-btn" id="loginBtn">🔑 Войти</button>
                 </form>
 
                 <div class="login-links">
@@ -181,7 +181,7 @@
                 </div>
 
                 <div class="login-error" id="changeError">
-                    <i class="fas fa-exclamation-triangle"></i> <span id="changeErrorMessage">Пароли не совпадают</span>
+                    ⚠️ <span id="changeErrorMessage">Пароли не совпадают</span>
                 </div>
 
                 <form id="changeFormElement">
@@ -189,7 +189,7 @@
                         <label class="form-label">Новый пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="newPasswordInput" placeholder="Введите новый пароль (мин. 6 символов)" required minlength="6">
-                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">👁️</button>
                         </div>
                         <div class="password-strength" id="passwordStrength"><div class="bar" id="strengthBar"></div></div>
                         <div class="password-hint" id="strengthText">Введите пароль для оценки надёжности</div>
@@ -199,12 +199,12 @@
                         <label class="form-label">Подтверждение пароля</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="confirmPasswordInput" placeholder="Повторите новый пароль" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">👁️</button>
                         </div>
                         <div class="password-hint" id="confirmHint">Пароли должны совпадать</div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="changeBtn"><i class="fas fa-save"></i> Сохранить изменения</button>
+                    <button type="submit" class="login-btn" id="changeBtn">💾 Сохранить изменения</button>
                 </form>
 
                 <div class="login-footer" style="margin-top:12px;">

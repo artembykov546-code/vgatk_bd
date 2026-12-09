@@ -289,7 +289,7 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title"><i class="fas fa-plus"></i> Добавление студента <small id="groupNameDisplay">загрузка...</small></h1>
+                <h1 class="page-title">➕ Добавление студента <small id="groupNameDisplay">загрузка...</small></h1>
             </div>
             <a href="javascript:history.back()" class="btn btn-secondary">← Назад</a>
         </div>
@@ -299,7 +299,7 @@
 
                 <!-- ===== ОСНОВНЫЕ ДАННЫЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">C Основные данные</div>
+                    <div class="form-section-title">📋 Основные данные</div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -310,8 +310,8 @@
                             <label class="form-label">Пол <span class="required">*</span></label>
                             <select class="form-control" id="gender">
                                 <option value="">Выберите пол</option>
-                                <option value="Мужской"> Мужской</option>
-                                <option value="Женский"> Женский</option>
+                                <option value="Мужской">👨 Мужской</option>
+                                <option value="Женский">👩 Женский</option>
                             </select>
                         </div>
                     </div>
@@ -336,8 +336,8 @@
                             <label class="form-label">Гражданство</label>
                             <select class="form-control" id="citizenship">
                                 <option value="">Не указано</option>
-                                <option value="РБ"> РБ</option>
-                                <option value="РФ"> РФ</option>
+                                <option value="РБ">🇧🇾 РБ</option>
+                                <option value="РФ">🇷🇺 РФ</option>
                                 <option value="Другое">Другое</option>
                             </select>
                         </div>
@@ -356,7 +356,7 @@
 
                 <!-- ===== ОБРАЗОВАНИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">▸ Образование</div>
+                    <div class="form-section-title">🎓 Образование</div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -391,17 +391,17 @@
 
                 <!-- ===== КАРТОЧКИ АДРЕСОВ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title"><i class="fas fa-map-marker-alt"></i> Адреса</div>
+                    <div class="form-section-title">📍 Адреса</div>
                     <div id="addressesContainer"></div>
                     <button type="button" class="btn btn-primary btn-sm btn-add-address" onclick="addAddressCard()">
-                        <i class="fas fa-plus"></i> Добавить адрес
+                        ➕ Добавить адрес
                     </button>
                     <div class="form-hint" style="margin-top:8px;">Добавьте адреса для студента (регистрации, проживания и т.д.)</div>
                 </div>
 
                 <!-- ===== УЧЁТ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">▤ Учёт</div>
+                    <div class="form-section-title">📊 Учёт</div>
 
                     <div class="form-group">
                         <label class="form-label">Виды учёта</label>
@@ -420,7 +420,7 @@
 
                 <!-- ===== ЦЕЛЕВОЕ ОБУЧЕНИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title"><i class="fas fa-bullseye"></i> Целевое обучение</div>
+                    <div class="form-section-title">🎯 Целевое обучение</div>
 
                     <div class="form-group">
                         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -449,7 +449,7 @@
 
                 <!-- ===== ОБЩЕЖИТИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title"><i class="fas fa-home"></i> Общежитие</div>
+                    <div class="form-section-title">🏠 Общежитие</div>
 
                     <div class="form-group">
                         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -480,22 +480,22 @@
 
                 <!-- ===== РОДИТЕЛИ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">‍‍ Родители <span class="badge">необязательно</span></div>
+                    <div class="form-section-title">👨‍👩‍👦 Родители <span class="badge">необязательно</span></div>
                     <div id="parentsContainer"></div>
-                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addParent()"><i class="fas fa-plus"></i> Добавить родителя</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addParent()">➕ Добавить родителя</button>
                 </div>
 
                 <!-- ===== БРАТЬЯ/СЁСТРЫ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">‍‍ Братья и сёстры <span class="badge">необязательно</span></div>
+                    <div class="form-section-title">👨‍👧‍👦 Братья и сёстры <span class="badge">необязательно</span></div>
                     <div id="siblingsContainer"></div>
-                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addSibling()"><i class="fas fa-plus"></i> Добавить брата/сестру</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addSibling()">➕ Добавить брата/сестру</button>
                 </div>
 
                 <!-- ===== КНОПКИ ===== -->
                 <div class="form-actions">
                     <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
-                    <button type="button" class="btn btn-success" id="saveStudentBtn"> Сохранить студента</button>
+                    <button type="button" class="btn btn-success" id="saveStudentBtn">✅ Сохранить студента</button>
                 </div>
 
             </form>
@@ -540,7 +540,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -828,7 +828,7 @@ async function loadGroups() {
             if (group) document.getElementById('groupNameDisplay').textContent = 'в группе ' + group.name;
         }
     } catch (error) {
-        console.error('✗ Ошибка загрузки групп:', error);
+        console.error('❌ Ошибка загрузки групп:', error);
         select.innerHTML = '<option value="">— Ошибка загрузки —</option>';
     }
 }
@@ -957,7 +957,7 @@ function updateAccountingBlocks() {
         var data = existingData[type] || { start: '', end: '' };
         var html = 
             '<div class="accounting-block" data-type="' + type + '">' +
-                '<div class="block-header"><span class="block-title">▣ ' + type + '</span></div>' +
+                '<div class="block-header"><span class="block-title">📌 ' + type + '</span></div>' +
                 '<div class="form-row">' +
                     '<div class="form-group"><label class="form-label">Дата постановки на учёт</label><input type="date" class="form-control accounting-start" value="' + data.start + '"></div>' +
                     '<div class="form-group"><label class="form-label">Дата снятия с учёта</label><input type="date" class="form-control accounting-end" value="' + data.end + '"><div class="form-hint">Оставьте пустым, если учёт активен</div></div>' +
@@ -1356,9 +1356,9 @@ async function saveStudent() {
     var dormCheckIn = (livesInDorm && document.getElementById('dormCheckIn').value) || null;
     var dormCheckOut = (livesInDorm && document.getElementById('dormCheckOut').value) || null;
 
-    if (!fullName) { showToast('✗ Введите ФИО', 'error'); return; }
-    if (!gender) { showToast('✗ Выберите пол', 'error'); return; }
-    if (!groupId) { showToast('✗ Выберите группу', 'error'); return; }
+    if (!fullName) { showToast('❌ Введите ФИО', 'error'); return; }
+    if (!gender) { showToast('❌ Выберите пол', 'error'); return; }
+    if (!groupId) { showToast('❌ Выберите группу', 'error'); return; }
 
     var accountingTypes = [];
     var accountingData = [];
@@ -1444,14 +1444,14 @@ async function saveStudent() {
     };
 
     var btn = document.getElementById('saveStudentBtn');
-    btn.innerHTML = '... Сохранение...';
+    btn.innerHTML = '⏳ Сохранение...';
     btn.disabled = true;
 
     try {
         if (!sb) {
             sb = getSupabaseClient();
             if (!sb) {
-                showToast('✗ Ошибка подключения к базе данных', 'error');
+                showToast('❌ Ошибка подключения к базе данных', 'error');
                 return;
             }
         }
@@ -1462,13 +1462,13 @@ async function saveStudent() {
             .select();
 
         if (studentResult.error) {
-            console.error('✗ Ошибка вставки:', studentResult.error);
-            showToast('✗ Ошибка: ' + studentResult.error.message, 'error');
+            console.error('❌ Ошибка вставки:', studentResult.error);
+            showToast('❌ Ошибка: ' + studentResult.error.message, 'error');
             return;
         }
 
         if (!studentResult.data || studentResult.data.length === 0) {
-            showToast('✗ Не удалось создать студента', 'error');
+            showToast('❌ Не удалось создать студента', 'error');
             return;
         }
 
@@ -1485,14 +1485,14 @@ async function saveStudent() {
                 } else {
                     var newParentResult = await sb.from('parents').insert([p]).select();
                     if (newParentResult.error) { 
-                        console.warn('! Не удалось сохранить родителя:', p.full_name, newParentResult.error.message); 
+                        console.warn('⚠️ Не удалось сохранить родителя:', p.full_name, newParentResult.error.message); 
                         continue; 
                     }
                     parentId = newParentResult.data[0].id;
                 }
                 await sb.from('student_parents').insert([{ student_id: studentId, parent_id: parentId }]);
             } catch (err) {
-                console.warn('! Ошибка при обработке родителя:', err.message);
+                console.warn('⚠️ Ошибка при обработке родителя:', err.message);
             }
         }
 
@@ -1512,26 +1512,26 @@ async function saveStudent() {
                 } else {
                     var newSiblingResult = await sb.from('siblings').insert([s]).select();
                     if (newSiblingResult.error) { 
-                        console.warn('! Не удалось сохранить брата/сестру:', s.full_name, newSiblingResult.error.message); 
+                        console.warn('⚠️ Не удалось сохранить брата/сестру:', s.full_name, newSiblingResult.error.message); 
                         continue; 
                     }
                     siblingId = newSiblingResult.data[0].id;
                 }
                 await sb.from('student_siblings').insert([{ student_id: studentId, sibling_id: siblingId }]);
             } catch (err) {
-                console.warn('! Ошибка при обработке брата/сестры:', err.message);
+                console.warn('⚠️ Ошибка при обработке брата/сестры:', err.message);
             }
         }
 
-        showToast('✓ Студент ' + fullName + ' успешно добавлен!', 'success');
+        showToast('✅ Студент ' + fullName + ' успешно добавлен!', 'success');
         setTimeout(function() { 
             window.location.href = '/students/group?id=' + groupId; 
         }, 1000);
     } catch (error) {
-        console.error('✗ Ошибка сохранения:', error);
-        showToast('✗ Ошибка: ' + error.message, 'error');
+        console.error('❌ Ошибка сохранения:', error);
+        showToast('❌ Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = '✓ Сохранить студента';
+        btn.innerHTML = '✅ Сохранить студента';
         btn.disabled = false;
     }
 }
@@ -1558,14 +1558,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

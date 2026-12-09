@@ -341,7 +341,7 @@
         }
 
         .group-card.my-group::before {
-            content: '<i class="fas fa-user"></i> Моя группа';
+            content: '👤 Моя группа';
             position: absolute;
             top: -10px;
             right: 12px;
@@ -625,22 +625,22 @@
 
         <div class="page-header">
             <div>
-                <h1 class="page-title"><i class="fas fa-book"></i> Группы <small>учебные группы</small></h1>
+                <h1 class="page-title">📚 Группы <small>учебные группы</small></h1>
             </div>
-            <button class="btn btn-success" id="createGroupBtn" style="display:none;"><i class="fas fa-plus"></i> Создать группу</button>
+            <button class="btn btn-success" id="createGroupBtn" style="display:none;">➕ Создать группу</button>
         </div>
 
         <!-- ===== ПОИСК С ВЫПАДАЮЩИМ СПИСКОМ ===== -->
         <div class="search-wrapper">
             <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Q Поиск по ФИО учащегося..." autocomplete="off">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск по ФИО учащегося..." autocomplete="off">
                 <button class="btn btn-secondary" id="clearSearchBtn">Сбросить</button>
             </div>
             <div class="search-results" id="searchResults"></div>
         </div>
 
         <div id="groupsContainer">
-            <div class="empty-state"><span class="icon">...</span><p>Загрузка...</p></div>
+            <div class="empty-state"><span class="icon">⏳</span><p>Загрузка...</p></div>
         </div>
 
     </div>
@@ -649,16 +649,16 @@
 <div class="modal-overlay" id="confirmModal">
     <div class="modal">
         <div class="modal-header">
-            <h2 class="modal-title">! Подтверждение удаления</h2>
+            <h2 class="modal-title">⚠️ Подтверждение удаления</h2>
             <button class="modal-close" id="confirmModalClose">&times;</button>
         </div>
         <div class="modal-body" id="confirmModalBody">
-            <div class="warning"> Внимание!</div>
+            <div class="warning">❗ Внимание!</div>
             <div class="info" id="confirmMessage">Вы уверены, что хотите удалить эту группу?</div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="confirmCancelBtn">Отмена</button>
-            <button class="btn btn-danger" id="confirmDeleteBtn">X Удалить</button>
+            <button class="btn btn-danger" id="confirmDeleteBtn">🗑️ Удалить</button>
         </div>
     </div>
 </div>
@@ -694,7 +694,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -900,7 +900,7 @@ async function performSearch(query) {
     }
 
     if (!sb) {
-        resultsContainer.innerHTML = '<div class="result-empty"><span class="icon">✗</span><p>Ошибка подключения</p></div>';
+        resultsContainer.innerHTML = '<div class="result-empty"><span class="icon">❌</span><p>Ошибка подключения</p></div>';
         resultsContainer.classList.add('show');
         return;
     }
@@ -919,7 +919,7 @@ async function performSearch(query) {
         if (!students || students.length === 0) {
             resultsContainer.innerHTML = 
                 '<div class="result-empty">' +
-                    '<span class="icon">Q</span>' +
+                    '<span class="icon">🔍</span>' +
                     '<p>Ничего не найдено</p>' +
                     '<p style="font-size:12px;color:var(--text-muted);">Попробуйте изменить запрос</p>' +
                 '</div>';
@@ -963,19 +963,19 @@ async function performSearch(query) {
             return groupHtml;
         }
 
-        html += renderStudentGroup('Активные', active, '✓');
+        html += renderStudentGroup('Активные', active, '✅');
         html += renderStudentGroup('Академ. отпуск', academic, '📚');
-        html += renderStudentGroup('Отчисленные', expelled, '✗');
-        html += renderStudentGroup('Выпускники', graduated, '▸');
+        html += renderStudentGroup('Отчисленные', expelled, '❌');
+        html += renderStudentGroup('Выпускники', graduated, '🎓');
 
         resultsContainer.innerHTML = html;
         resultsContainer.classList.add('show');
 
     } catch (error) {
-        console.error('✗ Ошибка поиска:', error);
+        console.error('❌ Ошибка поиска:', error);
         resultsContainer.innerHTML = 
             '<div class="result-empty">' +
-                '<span class="icon">✗</span>' +
+                '<span class="icon">❌</span>' +
                 '<p>Ошибка поиска</p>' +
                 '<p style="font-size:12px;color:var(--text-muted);">' + error.message + '</p>' +
             '</div>';
@@ -993,7 +993,7 @@ async function loadGroups() {
     if (!sb) {
         container.innerHTML = 
             '<div class="empty-state">' +
-                '<span class="icon">✗</span>' +
+                '<span class="icon">❌</span>' +
                 '<p>Ошибка подключения к базе данных</p>' +
             '</div>';
         return;
@@ -1121,11 +1121,11 @@ async function loadGroups() {
                                 (period ? ' • ' + period : '') +
                             '</div>' +
                             specialtiesHtml +
-                            '<div class="group-students">👨‍▸ ' + count + ' учащихся</div>' +
+                            '<div class="group-students">👨‍🎓 ' + count + ' учащихся</div>' +
                             '<div class="group-footer">' +
                                 '<span style="font-size:11px;color:var(--text-muted);">' + (g.qualification ? (Array.isArray(g.qualification) ? g.qualification.join(', ') : g.qualification) || '—' : '—') + '</span>' +
                                 '<div class="group-actions">' +
-                                    (canCreateGroup ? '<button class="btn btn-danger btn-xs delete-group-btn" data-id="' + g.id + '" data-name="' + g.name + '">X</button>' : '') +
+                                    (canCreateGroup ? '<button class="btn btn-danger btn-xs delete-group-btn" data-id="' + g.id + '" data-name="' + g.name + '">🗑️</button>' : '') +
                                 '</div>' +
                             '</div>' +
                         '</div>';
@@ -1145,7 +1145,7 @@ async function loadGroups() {
         }
         
         if (ssoMy.length > 0) {
-            html += renderTypeSection('ССО', '▸', ssoMy, studentsByGroup, true);
+            html += renderTypeSection('ССО', '🎓', ssoMy, studentsByGroup, true);
         }
 
         if (ptoOther.length > 0) {
@@ -1153,7 +1153,7 @@ async function loadGroups() {
         }
 
         if (ssoOther.length > 0) {
-            html += renderTypeSection('ССО', '▸', ssoOther, studentsByGroup, false);
+            html += renderTypeSection('ССО', '🎓', ssoOther, studentsByGroup, false);
         }
 
         if (!html) {
@@ -1188,14 +1188,14 @@ async function loadGroups() {
         });
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки групп:', error);
+        console.error('❌ Ошибка загрузки групп:', error);
         container.innerHTML = 
             '<div class="empty-state">' +
-                '<span class="icon">✗</span>' +
+                '<span class="icon">❌</span>' +
                 '<p>Ошибка загрузки</p>' +
                 '<p style="font-size:13px;color:var(--text-muted);">' + error.message + '</p>' +
             '</div>';
-        showToast('✗ Ошибка загрузки групп: ' + error.message, 'error');
+        showToast('❌ Ошибка загрузки групп: ' + error.message, 'error');
     }
 }
 
@@ -1214,7 +1214,7 @@ async function confirmDelete() {
     if (!groupToDelete) return;
 
     if (!sb) {
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 
@@ -1228,7 +1228,7 @@ async function confirmDelete() {
         if (checkResult.error) throw checkResult.error;
 
         if (checkResult.data && checkResult.data.length > 0) {
-            showToast('✗ Нельзя удалить группу, в которой есть активные учащиеся (' + checkResult.data.length + ' чел.)', 'error');
+            showToast('❌ Нельзя удалить группу, в которой есть активные учащиеся (' + checkResult.data.length + ' чел.)', 'error');
             closeConfirmModal();
             return;
         }
@@ -1242,13 +1242,13 @@ async function confirmDelete() {
 
         if (window.AuditLog) AuditLog.log('delete', 'group', groupNameToDelete || ('ID ' + groupToDelete), { group_id: groupToDelete });
 
-        showToast('✓ Группа успешно удалена', 'success');
+        showToast('✅ Группа успешно удалена', 'success');
         closeConfirmModal();
         loadGroups();
 
     } catch (error) {
-        console.error('✗ Ошибка удаления:', error);
-        showToast('✗ Ошибка: ' + error.message, 'error');
+        console.error('❌ Ошибка удаления:', error);
+        showToast('❌ Ошибка: ' + error.message, 'error');
     }
 }
 
@@ -1320,15 +1320,15 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     // 2. Получаем клиент Supabase
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

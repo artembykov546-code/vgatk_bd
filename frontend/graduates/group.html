@@ -137,8 +137,29 @@
             #pdfContent { padding: 0; }
         }
 
-        
-        
+        @media (max-width: 768px) {
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .header-actions { width: 100%; }
+            .header-actions .btn { flex: 1; }
+            .info-grid { grid-template-columns: 1fr; }
+            .info-card .leaders { flex-direction: column; gap: 8px; }
+            .toast-notification { left: 20px; right: 20px; top: 80px; }
+            .table { font-size: 12px; }
+            .table th, .table td { padding: 4px 4px; }
+            .form-actions { flex-direction: column; }
+            .form-actions .btn { width: 100%; justify-content: center; }
+            .page-title { font-size: 20px; }
+            .modal { padding: 20px; }
+            .graduate-card .info-grid { grid-template-columns: 1fr; }
+            .graduate-card .info-item .label { width: 100px; }
+        }
+        @media (max-width: 480px) {
+            .header-actions .btn { font-size: 11px; padding: 6px 10px; }
+            .page-title { font-size: 18px; }
+            .table-container { overflow-x: auto; }
+            .table { font-size: 11px; }
+            .table th, .table td { padding: 2px 3px; }
+        }
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
@@ -157,12 +178,12 @@
 
         <div class="page-header no-print">
             <div>
-                <h1 class="page-title">️ Просмотр группы <small id="groupTitle">загрузка...</small></h1>
+                <h1 class="page-title">👁️ Просмотр группы <small id="groupTitle">загрузка...</small></h1>
             </div>
             <div class="header-actions" id="headerActions">
                 <a href="/graduates/" class="btn btn-secondary">← Назад к архиву</a>
-                <a href="#" id="distributionLink" class="btn btn-primary">▤ Распределение</a>
-                <button class="btn btn-success" id="exportPdfBtn">P Экспорт в PDF</button>
+                <a href="#" id="distributionLink" class="btn btn-primary">📊 Распределение</a>
+                <button class="btn btn-success" id="exportPdfBtn">📄 Экспорт в PDF</button>
             </div>
         </div>
 
@@ -179,11 +200,11 @@
                 </div>
                 <div class="leaders" id="leadersBlock">
                     <div class="leader-group">
-                        <span class="leader-title"><i class="fas fa-chalkboard-teacher"></i> Кураторы:</span>
+                        <span class="leader-title">👨‍🏫 Кураторы:</span>
                         <span class="leader-name" id="curatorsList">—</span>
                     </div>
                     <div class="leader-group">
-                        <span class="leader-title"> Мастера ПО:</span>
+                        <span class="leader-title">🔧 Мастера ПО:</span>
                         <span class="leader-name" id="mastersList">—</span>
                     </div>
                 </div>
@@ -192,7 +213,7 @@
             <!-- Таблица выпускников -->
             <div class="table-container" style="border: 1px solid #ddd;">
                 <div style="padding:8px 12px;background:var(--bg-main);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted);" class="no-print">
-                    C Список выпускников группы (нажмите на строку для просмотра полной карточки)
+                    📋 Список выпускников группы (нажмите на строку для просмотра полной карточки)
                 </div>
                 <table class="table">
                     <thead>
@@ -206,7 +227,7 @@
                         </tr>
                     </thead>
                     <tbody id="tableBody">
-                        <tr><td colspan="6"><div class="empty-state"><span class="icon"></span><h3>Нет данных</h3><p style="color:var(--text-muted);">В этой группе пока нет выпускников</p></div></td></tr>
+                        <tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><h3>Нет данных</h3><p style="color:var(--text-muted);">В этой группе пока нет выпускников</p></div></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -214,7 +235,7 @@
 
         <div class="form-actions no-print">
             <a href="/graduates/" class="btn btn-secondary">← Назад к архиву</a>
-            <button class="btn btn-success" id="exportPdfBtnBottom">P Экспорт в PDF</button>
+            <button class="btn btn-success" id="exportPdfBtnBottom">📄 Экспорт в PDF</button>
         </div>
 
     </div>
@@ -224,7 +245,7 @@
 <div class="modal-overlay" id="graduateModal">
     <div class="modal">
         <div class="modal-header">
-            <h2 class="modal-title">▸ Карточка выпускника</h2>
+            <h2 class="modal-title">🎓 Карточка выпускника</h2>
             <button class="modal-close" id="modalCloseBtn">&times;</button>
         </div>
         <div class="modal-body" id="modalBody"></div>
@@ -261,7 +282,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -454,7 +475,7 @@ async function loadGroupData() {
         document.getElementById('tableBody').innerHTML = 
             '<tr><td colspan="6">' +
                 '<div class="empty-state">' +
-                    '<span class="icon">✗</span>' +
+                    '<span class="icon">❌</span>' +
                     '<h3>ID группы не указан</h3>' +
                     '<p style="color:var(--text-muted);">Перейдите из списка групп</p>' +
                     '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
@@ -480,7 +501,7 @@ async function loadGroupData() {
             document.getElementById('tableBody').innerHTML = 
                 '<tr><td colspan="6">' +
                     '<div class="empty-state">' +
-                        '<span class="icon">✗</span>' +
+                        '<span class="icon">❌</span>' +
                         '<h3>Группа не найдена</h3>' +
                         '<p style="color:var(--text-muted);">Группа с ID ' + groupId + ' не существует</p>' +
                         '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
@@ -519,7 +540,7 @@ async function loadGroupData() {
                     });
                 }
             } catch (e) {
-                console.warn('! Таблица graduate_distributions недоступна');
+                console.warn('⚠️ Таблица graduate_distributions недоступна');
             }
         }
         distributionsMap = distributionsMapLocal;
@@ -549,20 +570,20 @@ async function loadGroupData() {
         // 6. Устанавливаем ссылку на распределение
         document.getElementById('distributionLink').href = '/graduates/distribution?group_id=' + groupId;
 
-        showToast('✓ Загружено ' + graduatesList.length + ' выпускников', 'success');
+        showToast('✅ Загружено ' + graduatesList.length + ' выпускников', 'success');
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки:', error);
+        console.error('❌ Ошибка загрузки:', error);
         document.getElementById('tableBody').innerHTML = 
             '<tr><td colspan="6">' +
                 '<div class="empty-state">' +
-                    '<span class="icon">✗</span>' +
+                    '<span class="icon">❌</span>' +
                     '<h3>Ошибка загрузки</h3>' +
                     '<p style="color:var(--text-muted);">' + error.message + '</p>' +
                     '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
                 '</div>' +
             '</td></tr>';
-        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
+        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -684,7 +705,7 @@ async function loadParentsAndSiblings(studentId) {
         return { parents: parents, siblings: siblings };
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки родственников:', error);
+        console.error('❌ Ошибка загрузки родственников:', error);
         return { parents: [], siblings: [] };
     }
 }
@@ -706,7 +727,7 @@ async function viewGraduate(id) {
                 .single();
 
             if (gResult.error || !gResult.data) {
-                showToast('✗ Запись не найдена', 'error');
+                showToast('❌ Запись не найдена', 'error');
                 return;
             }
             graduate = gResult.data;
@@ -721,7 +742,7 @@ async function viewGraduate(id) {
                 .eq('student_id', id);
             if (distResult.data) distributions = distResult.data;
         } catch (e) {
-            console.warn('! Распределение недоступно');
+            console.warn('⚠️ Распределение недоступно');
         }
 
         // Загружаем родителей и братьев/сестёр
@@ -773,7 +794,7 @@ async function viewGraduate(id) {
 
         var status = 'Выпускник';
         if (graduate.expulsion_date && !graduate.restoration_date) {
-            status = '✗ Отчислен';
+            status = '❌ Отчислен';
         }
         if (graduate.academic_leave_date && !graduate.academic_restore_date) {
             status = '📚 Академ. отпуск';
@@ -807,7 +828,7 @@ async function viewGraduate(id) {
                             return '<div class="distribution-card">' +
                                 '<div class="org-name">' + (d.organization_name || '—') + '</div>' +
                                 (d.address ? '<div style="font-size:12px;color:var(--text-secondary);">📍 ' + d.address + '</div>' : '') +
-                                (d.notes ? '<div style="font-size:12px;color:var(--text-secondary);">E ' + d.notes + '</div>' : '') +
+                                (d.notes ? '<div style="font-size:12px;color:var(--text-secondary);">📝 ' + d.notes + '</div>' : '') +
                             '</div>';
                         }).join('') +
                     '</span>' +
@@ -823,7 +844,7 @@ async function viewGraduate(id) {
                     '<span class="badge-type ' + getTypeBadge(graduate.type) + '">' + getTypeLabel(graduate.type) + '</span>' +
                     (graduate.group_name ? ' • Группа: ' + graduate.group_name : '') +
                     (graduate.graduation_year ? ' • Выпуск: ' + graduate.graduation_year : '') +
-                    (totalAvg !== null ? ' • ▤ <strong>Средний балл: ' + totalAvg.toFixed(1).replace('.', ',') + '</strong>' : '') +
+                    (totalAvg !== null ? ' • 📊 <strong>Средний балл: ' + totalAvg.toFixed(1).replace('.', ',') + '</strong>' : '') +
                 '</div>' +
                 '<hr style="margin:12px 0;border-color:var(--border);">' +
                 '<div class="info-grid">' +
@@ -831,7 +852,7 @@ async function viewGraduate(id) {
                     '<div class="info-item"><span class="label">📱 Телефон</span><span class="value">' + (graduate.phone || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">🧑‍🤝‍🧑 Пол</span><span class="value">' + genderLabel + '</span></div>' +
                     '<div class="info-item"><span class="label">🌍 Гражданство</span><span class="value">' + (graduate.citizenship || '—') + '</span></div>' +
-                    '<div class="info-item"><span class="label">▤ Средний балл аттестата</span><span class="value">' + formatGrade(graduate.avg_grade) + '</span></div>' +
+                    '<div class="info-item"><span class="label">📊 Средний балл аттестата</span><span class="value">' + formatGrade(graduate.avg_grade) + '</span></div>' +
                     '<div class="info-item"><span class="label">🏫 Школа</span><span class="value">' + (graduate.school || '—') + ' ' + (graduate.school_year ? '(' + graduate.school_year + ' г.)' : '') + '</span></div>' +
                     '<div class="info-item"><span class="label">📚 Класс</span><span class="value">' + (graduate.school_class || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📍 Адрес регистрации</span><span class="value">' + (graduate.address_reg || '—') + '</span></div>' +
@@ -846,10 +867,10 @@ async function viewGraduate(id) {
                             (graduate.dorm_check_out ? ' | <strong>Выселен:</strong> ' + formatDateFull(graduate.dorm_check_out) : '') +
                         '</span>' +
                     '</div>' : '') +
-                    '<div class="info-item"><span class="label">▣ Область</span><span class="value">' + (graduate.address_region || '—') + '</span></div>' +
-                    '<div class="info-item"><span class="label">▣ Район</span><span class="value">' + (graduate.address_district || '—') + '</span></div>' +
-                    '<div class="info-item"><span class="label">▣ Населённый пункт</span><span class="value">' + (graduate.address_locality || '—') + '</span></div>' +
-                    '<div class="info-item"><span class="label">C Учёт</span><span class="value">' + (graduate.accounting_type && graduate.accounting_type.length > 0 ? graduate.accounting_type.join(', ') : '—') + '</span></div>' +
+                    '<div class="info-item"><span class="label">📌 Область</span><span class="value">' + (graduate.address_region || '—') + '</span></div>' +
+                    '<div class="info-item"><span class="label">📌 Район</span><span class="value">' + (graduate.address_district || '—') + '</span></div>' +
+                    '<div class="info-item"><span class="label">📌 Населённый пункт</span><span class="value">' + (graduate.address_locality || '—') + '</span></div>' +
+                    '<div class="info-item"><span class="label">📋 Учёт</span><span class="value">' + (graduate.accounting_type && graduate.accounting_type.length > 0 ? graduate.accounting_type.join(', ') : '—') + '</span></div>' +
                     (graduate.target_training ? 
                     '<div class="info-item" style="grid-column:1/-1;background:#F0FDF4;padding:8px 12px;border-radius:var(--border-radius);border:1px solid #86EFAC;">' +
                         '<span class="label">🎯 Целевое обучение</span>' +
@@ -888,8 +909,8 @@ async function viewGraduate(id) {
         }
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки карточки:', error);
-        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
+        console.error('❌ Ошибка загрузки карточки:', error);
+        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -920,7 +941,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
 
     var accHtml = '';
     if (accData.length > 0) {
-        accHtml = '<div class="section-title">C Учёт</div>';
+        accHtml = '<div class="section-title">📋 Учёт</div>';
         accData.forEach(function(a) {
             var line = a.type;
             if (a.start) line += ' с ' + formatDateFull(a.start);
@@ -961,7 +982,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
         }
     }
     if (hasGrades) {
-        gradesHtml = '<div class="section-title">▤ Средний балл по курсам</div>';
+        gradesHtml = '<div class="section-title">📊 Средний балл по курсам</div>';
         for (var c = 1; c <= maxCourse; c++) {
             var s1 = graduate['grade_' + c + '_sem1'];
             var s2 = graduate['grade_' + c + '_sem2'];
@@ -1017,7 +1038,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
                 '<div class="related-name">' + (d.organization_name || '—') + '</div>' +
                 '<div class="related-info">' +
                     (d.address ? '📍 ' + d.address : '') +
-                    (d.notes ? '<br>E ' + d.notes : '') +
+                    (d.notes ? '<br>📝 ' + d.notes : '') +
                 '</div>' +
             '</div>';
         });
@@ -1063,7 +1084,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
                     (graduate.graduation_year ? ' | Год выпуска: ' + graduate.graduation_year : '') +
                 '</div>' +
             '</div>' +
-            '<div class="section-title">C Основная информация</div>' +
+            '<div class="section-title">📋 Основная информация</div>' +
             '<div class="row"><span class="label">Дата рождения:</span><span class="value">' + (graduate.birth_date ? formatDateFull(graduate.birth_date) + ' (' + calculateAge(graduate.birth_date) + ' лет)' : '—') + '</span></div>' +
             '<div class="row"><span class="label">Телефон:</span><span class="value">' + (graduate.phone || '—') + '</span></div>' +
             '<div class="row"><span class="label">Пол:</span><span class="value">' + (graduate.gender || '—') + '</span></div>' +
@@ -1092,7 +1113,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
     link.download = filename;
     link.click();
     URL.revokeObjectURL(link.href);
-    showToast('✓ Word-карточка создана');
+    showToast('✅ Word-карточка создана');
 }
 
 function closeModal() {
@@ -1106,11 +1127,11 @@ function closeModal() {
 function bindExportPdf() {
     var handler = function() {
         if (!currentGroup) {
-            showToast('✗ Нет данных для экспорта', 'error');
+            showToast('❌ Нет данных для экспорта', 'error');
             return;
         }
         var btn = document.getElementById('exportPdfBtn');
-        btn.innerHTML = '... ...';
+        btn.innerHTML = '⏳ ...';
         btn.disabled = true;
         var el = document.getElementById('pdfContent');
         html2pdf().set({
@@ -1120,14 +1141,14 @@ function bindExportPdf() {
             html2canvas: { scale: 2, useCORS: true },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
         }).from(el).save().then(function() {
-            btn.innerHTML = 'P Экспорт в PDF';
+            btn.innerHTML = '📄 Экспорт в PDF';
             btn.disabled = false;
-            showToast('✓ PDF готов');
+            showToast('✅ PDF готов');
         }).catch(function(err) { 
             console.error(err);
-            btn.innerHTML = 'P Экспорт в PDF'; 
+            btn.innerHTML = '📄 Экспорт в PDF'; 
             btn.disabled = false; 
-            showToast('✗ Ошибка PDF', 'error');
+            showToast('❌ Ошибка PDF', 'error');
         });
     };
     document.getElementById('exportPdfBtn').onclick = handler;
@@ -1156,14 +1177,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

@@ -64,8 +64,18 @@
         .toast-notification .toast-close { float: right; margin-left: 16px; cursor: pointer; font-size: 18px; opacity: 0.8; }
         .toast-notification .toast-close:hover { opacity: 1; }
 
-        
-        
+        @media (max-width: 768px) {
+            .profile-card { padding: 20px; }
+            .profile-info { grid-template-columns: 1fr; }
+            .profile-info .item .label { width: 120px; }
+            .page-title { font-size: 20px; }
+            .toast-notification { left: 20px; right: 20px; top: 80px; }
+        }
+        @media (max-width: 480px) {
+            .profile-card .profile-name { font-size: 20px; }
+            .page-title { font-size: 18px; }
+            .profile-info .item .label { width: 100px; }
+        }
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
@@ -84,13 +94,13 @@
 
         <div class="page-header">
             <div>
-                <h1 class="page-title"><i class="fas fa-cog"></i> Профиль <small>информация об аккаунте</small></h1>
+                <h1 class="page-title">⚙️ Профиль <small>информация об аккаунте</small></h1>
             </div>
         </div>
 
         <!-- Информация о пользователе (только просмотр) -->
         <div class="profile-card" id="profileCard">
-            <span class="avatar"><i class="fas fa-user"></i></span>
+            <span class="avatar">👤</span>
             <div class="profile-name" id="profileName">Загрузка...</div>
             <div class="sub-info" id="profileRole">Загрузка...</div>
             <div class="position-text" id="profilePosition"></div>
@@ -125,7 +135,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -237,7 +247,7 @@ async function loadUserData() {
                 .single();
 
             if (empResult.error) {
-                console.warn('! Сотрудник не найден:', empResult.error);
+                console.warn('⚠️ Сотрудник не найден:', empResult.error);
                 currentEmployee = null;
             } else {
                 currentEmployee = empResult.data;
@@ -261,8 +271,8 @@ async function loadUserData() {
         renderProfile();
 
     } catch (error) {
-        console.error('✗ Ошибка загрузки данных:', error);
-        showToast('✗ Ошибка загрузки данных: ' + error.message, 'error');
+        console.error('❌ Ошибка загрузки данных:', error);
+        showToast('❌ Ошибка загрузки данных: ' + error.message, 'error');
     }
 }
 
@@ -316,12 +326,12 @@ function renderProfile() {
 
     html +=
         '<div class="item"><span class="label">💼 Должность</span><span class="value">' + (positionValue || '—') + '</span></div>' +
-        '<div class="item"><span class="label">K Логин</span><span class="value">' + currentUser.login + '</span></div>' +
+        '<div class="item"><span class="label">🔑 Логин</span><span class="value">' + currentUser.login + '</span></div>' +
         '<div class="item"><span class="label">🆔 ID</span><span class="value">' + currentUser.id + '</span></div>';
 
     var category = (currentEmployee && currentEmployee.category) || currentUser.category || 'other';
     html +=
-        '<div class="item"><span class="label">C Категория</span><span class="value">' + (categoryLabels[category] || category || '—') + '</span></div>';
+        '<div class="item"><span class="label">📋 Категория</span><span class="value">' + (categoryLabels[category] || category || '—') + '</span></div>';
 
     if (currentEmployee && currentEmployee.groups && Array.isArray(currentEmployee.groups) && currentEmployee.groups.length > 0) {
         var groupNames = currentEmployee.groups.map(function(gid) {
@@ -368,14 +378,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

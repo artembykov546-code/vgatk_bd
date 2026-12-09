@@ -345,38 +345,38 @@
 
 <!-- ===== LOCK OVERLAY ===== -->
 <div class="lock-overlay" id="lockOverlay">
-    <div class="lock-icon">[X]</div>
-    <h2>! Доступ заблокирован</h2>
+    <div class="lock-icon">🔒</div>
+    <h2>⚠️ Доступ заблокирован</h2>
     <p>Вы инициировали сброс логина и пароля.<br>Для восстановления доступа используйте пригласительный код:</p>
     <div class="invite-code" id="lockInviteCode">---- ---- ---- ----</div>
-    <div><button class="btn-copy" onclick="copyLockCode()">C Копировать код</button></div>
+    <div><button class="btn-copy" onclick="copyLockCode()">📋 Копировать код</button></div>
     <div class="steps">
         <span>1</span> Скопируйте код 
         <span>2</span> Нажмите "Выйти" 
         <span>3</span> Перейдите по ссылке регистрации 
         <span>4</span> Введите код и создайте новый логин/пароль
     </div>
-    <button class="btn-logout-red" id="lockLogoutBtn" style="margin-top:20px;"><i class="fas fa-door-open"></i> Выйти из системы</button>
+    <button class="btn-logout-red" id="lockLogoutBtn" style="margin-top:20px;">🚪 Выйти из системы</button>
 </div>
 
 <!-- ===== MAIN CONTENT ===== -->
 <main class="main-content">
     <div class="page-container">
         <div class="page-header">
-            <div><h1 class="page-title"><i class="fas fa-chalkboard-teacher"></i> Сотрудники <small>управление персоналом</small></h1></div>
-            <div><button class="btn btn-success" id="addEmployeeBtn" style="display:none;"><i class="fas fa-plus"></i> Добавить сотрудника</button></div>
+            <div><h1 class="page-title">👨‍🏫 Сотрудники <small>управление персоналом</small></h1></div>
+            <div><button class="btn btn-success" id="addEmployeeBtn" style="display:none;">➕ Добавить сотрудника</button></div>
         </div>
 
         <div class="categories-grid">
-            <div class="category-card active" data-category="all"><span class="icon">C</span><div class="label">Все</div><div class="count" id="allCount">0</div></div>
-            <div class="category-card" data-category="teachers"><span class="icon"><i class="fas fa-chalkboard-teacher"></i></span><div class="label">Преподаватели</div><div class="count" id="teachersCount">0</div></div>
-            <div class="category-card" data-category="masters"><span class="icon"></span><div class="label">Мастера ПО</div><div class="count" id="mastersCount">0</div></div>
-            <div class="category-card" data-category="administration"><span class="icon"><i class="fas fa-building"></i></span><div class="label">Администрация</div><div class="count" id="administrationCount">0</div></div>
-            <div class="category-card" data-category="other"><span class="icon">D</span><div class="label">Другие</div><div class="count" id="otherCount">0</div></div>
+            <div class="category-card active" data-category="all"><span class="icon">📋</span><div class="label">Все</div><div class="count" id="allCount">0</div></div>
+            <div class="category-card" data-category="teachers"><span class="icon">👨‍🏫</span><div class="label">Преподаватели</div><div class="count" id="teachersCount">0</div></div>
+            <div class="category-card" data-category="masters"><span class="icon">🔧</span><div class="label">Мастера ПО</div><div class="count" id="mastersCount">0</div></div>
+            <div class="category-card" data-category="administration"><span class="icon">🏢</span><div class="label">Администрация</div><div class="count" id="administrationCount">0</div></div>
+            <div class="category-card" data-category="other"><span class="icon">📂</span><div class="label">Другие</div><div class="count" id="otherCount">0</div></div>
         </div>
 
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Q Поиск по ФИО...">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск по ФИО...">
             <button class="btn btn-secondary" id="clearSearchBtn">Сбросить</button>
         </div>
 
@@ -395,7 +395,7 @@
                     </tr>
                 </thead>
                 <tbody id="employeesTableBody">
-                    <tr><td colspan="8"><div class="empty-state"><span class="icon">...</span><p>Загрузка...</p></div></td></tr>
+                    <tr><td colspan="8"><div class="empty-state"><span class="icon">⏳</span><p>Загрузка...</p></div></td></tr>
                 </tbody>
             </table>
         </div>
@@ -406,7 +406,7 @@
 <div class="modal-overlay profile-edit-modal" id="profileEditModal">
     <div class="modal" style="max-width:500px;">
         <div class="modal-header">
-            <h2 class="modal-title"><i class="fas fa-pen"></i> Редактировать профиль</h2>
+            <h2 class="modal-title">✏️ Редактировать профиль</h2>
             <button class="modal-close" id="profileEditCloseBtn">&times;</button>
         </div>
         <div class="modal-body">
@@ -428,7 +428,7 @@
                 </div>
                 <div class="form-actions" style="display:flex;gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid var(--border);">
                     <button type="button" class="btn btn-secondary" id="profileEditCancelBtn">Отмена</button>
-                    <button type="submit" class="btn btn-primary" id="profileEditSaveBtn">S Сохранить</button>
+                    <button type="submit" class="btn btn-primary" id="profileEditSaveBtn">💾 Сохранить</button>
                 </div>
             </form>
         </div>
@@ -454,20 +454,20 @@
 <div class="modal-overlay" id="resetModal">
     <div class="modal" style="max-width:500px;">
         <div class="modal-header">
-            <h2 class="modal-title">R Сбросить логин и пароль</h2>
+            <h2 class="modal-title">🔄 Сбросить логин и пароль</h2>
             <button class="modal-close" id="resetCloseBtn">&times;</button>
         </div>
         <div class="modal-body">
             <div style="text-align:center;padding:10px 0;">
-                <span style="font-size:48px;">!</span>
+                <span style="font-size:48px;">⚠️</span>
                 <p style="margin:16px 0;color:var(--text-secondary);font-size:16px;">Вы уверены, что хотите сбросить свой логин и пароль?</p>
                 <div style="background:#FEF3C7;padding:16px;border-radius:8px;border-left:4px solid #F59E0B;text-align:left;">
                     <p style="font-size:14px;color:#92400E;"><strong>Что произойдёт:</strong></p>
                     <ul style="font-size:14px;color:#92400E;padding-left:20px;margin-top:8px;">
-                        <li>K Будет сгенерирован <strong>новый пригласительный код</strong></li>
-                        <li>X Текущий логин и пароль будут <strong>удалены</strong></li>
-                        <li>[X] Ваша сессия будет <strong>завершена</strong></li>
-                        <li>E Потребуется <strong>повторная регистрация</strong></li>
+                        <li>🔑 Будет сгенерирован <strong>новый пригласительный код</strong></li>
+                        <li>🗑️ Текущий логин и пароль будут <strong>удалены</strong></li>
+                        <li>🔒 Ваша сессия будет <strong>завершена</strong></li>
+                        <li>📝 Потребуется <strong>повторная регистрация</strong></li>
                     </ul>
                 </div>
                 <p style="margin-top:16px;color:var(--danger);font-weight:600;">После сброса вы будете заблокированы на всех устройствах!</p>
@@ -475,7 +475,7 @@
         </div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="resetCancelBtn">Отмена</button>
-            <button class="btn btn-danger" id="resetConfirmBtn"> Подтвердить сброс</button>
+            <button class="btn btn-danger" id="resetConfirmBtn">✅ Подтвердить сброс</button>
         </div>
     </div>
 </div>
@@ -486,7 +486,7 @@
 // ============================================================
 if (typeof dcodeIO !== 'undefined' && dcodeIO.bcrypt) {
     window.bcrypt = dcodeIO.bcrypt;
-    console.log('✓ bcryptjs успешно загружен');
+    console.log('✅ bcryptjs успешно загружен');
 }
 
 // ============================================================
@@ -533,7 +533,7 @@ function copyLockCode() {
     var code = document.getElementById('lockInviteCode').textContent;
     if (navigator.clipboard) {
         navigator.clipboard.writeText(code).then(function() {
-            showToast('✓ Код скопирован!', 'success');
+            showToast('✅ Код скопирован!', 'success');
         }).catch(function() {
             alert('Код: ' + code);
         });
@@ -555,7 +555,7 @@ async function invalidateUserSession(userId) {
         if (result.error) throw result.error;
         return true;
     } catch (error) {
-        console.error('✗ Ошибка завершения сессии:', error);
+        console.error('❌ Ошибка завершения сессии:', error);
         return false;
     }
 }
@@ -589,7 +589,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) { // ~10 секунд
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -609,25 +609,25 @@ async function init() {
                 return;
             }
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
     
     // 2. Получаем клиент Supabase
     if (window.Session && typeof window.Session.supabase === 'function') {
         sbClient = window.Session.supabase();
-        console.log('✓ Клиент получен из сессии');
+        console.log('✅ Клиент получен из сессии');
     }
     if (!sbClient && window.supabaseClient) {
         sbClient = window.supabaseClient;
-        console.log('✓ Клиент получен из глобального');
+        console.log('✅ Клиент получен из глобального');
     }
     if (!sbClient && typeof window.supabase !== 'undefined' && window.supabase.createClient) {
         sbClient = window.supabase.createClient(
             'https://selbolepupendprhixas.supabase.co',
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlbGJvbGVwdXBlbmRwcmhpeGFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NjQzODgsImV4cCI6MjA5ODE0MDM4OH0.UpWEr6hEs9ytnDxnaQ7Uf3d_xDQLHO-eejkIw53o7EE'
         );
-        console.log('✓ Клиент создан локально');
+        console.log('✅ Клиент создан локально');
     }
 
     // 3. Получаем пользователя
@@ -654,7 +654,7 @@ async function init() {
         // Проверка сессии на другом устройстве
         if (userResult.data.active_session_id && userResult.data.active_session_id !== deviceSessionId) {
             localStorage.removeItem('currentUser');
-            showToast('✗ Сессия завершена на другом устройстве', 'error');
+            showToast('❌ Сессия завершена на другом устройстве', 'error');
             window.location.href = '/';
             return;
         }
@@ -741,7 +741,7 @@ function bindHeaderButtons() {
 // ЗАГРУЗКА ДАННЫХ
 // ============================================================
 async function loadGroups() {
-    if (!sbClient) { console.error('✗ Клиент не инициализирован'); return; }
+    if (!sbClient) { console.error('❌ Клиент не инициализирован'); return; }
     var result = await sbClient.from('groups').select('id, name, type, is_archived').order('name');
     if (result.error) { console.error('Ошибка загрузки групп:', result.error); return; }
     groups = result.data || [];
@@ -749,7 +749,7 @@ async function loadGroups() {
 }
 
 async function loadEmployees() {
-    if (!sbClient) { console.error('✗ Клиент не инициализирован'); return; }
+    if (!sbClient) { console.error('❌ Клиент не инициализирован'); return; }
     var result = await sbClient
         .from('employees')
         .select('*, users!inner(invite_code, invite_used, role, login, id)')
@@ -757,9 +757,9 @@ async function loadEmployees() {
         .order('full_name');
 
     if (result.error) {
-        console.error('✗ Ошибка загрузки сотрудников:', result.error);
+        console.error('❌ Ошибка загрузки сотрудников:', result.error);
         document.getElementById('employeesTableBody').innerHTML =
-            '<tr><td colspan="8"><div class="empty-state"><span class="icon">✗</span><p>Ошибка: ' + result.error.message + '</p></div></td></tr>';
+            '<tr><td colspan="8"><div class="empty-state"><span class="icon">❌</span><p>Ошибка: ' + result.error.message + '</p></div></td></tr>';
         return;
     }
 
@@ -802,7 +802,7 @@ function renderEmployees() {
     }
 
     if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><span class="icon">Q</span><p>Ничего не найдено</p></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><span class="icon">🔍</span><p>Ничего не найдено</p></div></td></tr>';
         return;
     }
 
@@ -863,7 +863,7 @@ function renderEmployees() {
             if (e.invite_code && !e.invite_used) {
                 inviteBadge = '<span style="background:#DBEAFE;color:#1A5276;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;">' + e.invite_code + '</span>';
             } else if (e.invite_used) {
-                inviteBadge = '<span style="background:#D1FAE5;color:#059669;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;">✓ Использован</span>';
+                inviteBadge = '<span style="background:#D1FAE5;color:#059669;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;">✅ Использован</span>';
             }
         }
 
@@ -871,13 +871,13 @@ function renderEmployees() {
         if (myself) {
             actionsHtml =
                 '<button class="btn btn-warning btn-xs" onclick="openProfileEditModal()" title="Редактировать">✏️ Редактировать</button> ' +
-                '<button class="btn btn-danger btn-xs" onclick="openResetModal()" title="Сбросить логин и пароль">R Сбросить доступ</button>';
+                '<button class="btn btn-danger btn-xs" onclick="openResetModal()" title="Сбросить логин и пароль">🔄 Сбросить доступ</button>';
         } else if (canManageEmployees) {
             actionsHtml =
                 '<button class="btn btn-info btn-xs" onclick="viewEmployee(\'' + e.id + '\')" title="Просмотр">👁️</button> ' +
                 '<button class="btn btn-warning btn-xs" onclick="openModal(\'' + e.id + '\')" title="Редактировать">✏️</button> ' +
-                '<button class="btn btn-danger btn-xs" onclick="deleteEmployee(\'' + e.id + '\')" title="Удалить">X</button>' +
-                (canResetPassword ? ' <button class="btn btn-secondary btn-xs" onclick="resetCredentials(\'' + e.id + '\')" title="Сбросить доступ">R Сброс</button>' : '');
+                '<button class="btn btn-danger btn-xs" onclick="deleteEmployee(\'' + e.id + '\')" title="Удалить">🗑️</button>' +
+                (canResetPassword ? ' <button class="btn btn-secondary btn-xs" onclick="resetCredentials(\'' + e.id + '\')" title="Сбросить доступ">🔄 Сброс</button>' : '');
         } else {
             actionsHtml = '<span style="font-size:11px;color:var(--text-muted);">👤 Сотрудник</span>';
         }
@@ -942,7 +942,7 @@ document.getElementById('profileEditSaveBtn').onclick = async function() {
 
     if (!fullName) {
         alert.style.display = 'block';
-        document.getElementById('profileEditMessage').textContent = '✗ Введите ФИО';
+        document.getElementById('profileEditMessage').textContent = '❌ Введите ФИО';
         return;
     }
 
@@ -975,18 +975,18 @@ document.getElementById('profileEditSaveBtn').onclick = async function() {
         alert.style.background = '#D1FAE5';
         alert.style.color = '#065F46';
         alert.style.borderLeft = '4px solid #10B981';
-        document.getElementById('profileEditMessage').textContent = '✓ Данные успешно обновлены!';
+        document.getElementById('profileEditMessage').textContent = '✅ Данные успешно обновлены!';
 
         setTimeout(closeProfileEditModal, 1500);
         await loadEmployees();
 
     } catch (error) {
-        console.error('✗ Ошибка:', error);
+        console.error('❌ Ошибка:', error);
         alert.style.display = 'block';
         alert.style.background = '#FEE2E2';
         alert.style.color = '#991B1B';
         alert.style.borderLeft = '4px solid #EF4444';
-        document.getElementById('profileEditMessage').textContent = '✗ Ошибка: ' + (error.message || 'Неизвестная ошибка');
+        document.getElementById('profileEditMessage').textContent = '❌ Ошибка: ' + (error.message || 'Неизвестная ошибка');
     } finally {
         btn.innerHTML = orig;
         btn.disabled = false;
@@ -1002,7 +1002,7 @@ function openModal(id) {
     var e = id ? employees.find(function(x) { return x.id === id; }) : null;
     
     if (id && (!e || currentUser.employee_id === id)) {
-        showToast('✗ Вы не можете редактировать свою учётную запись', 'error');
+        showToast('❌ Вы не можете редактировать свою учётную запись', 'error');
         return;
     }
     showModalForm(e);
@@ -1011,14 +1011,14 @@ function openModal(id) {
 function showModalForm(data) {
     var isEdit = !!data;
     document.getElementById('modalTitle').textContent = isEdit ? '✏️ Редактировать сотрудника' : '➕ Добавить сотрудника';
-    document.getElementById('modalSaveBtn').textContent = isEdit ? 'S Обновить' : '✓ Сохранить';
+    document.getElementById('modalSaveBtn').textContent = isEdit ? '💾 Обновить' : '✅ Сохранить';
     document.getElementById('modalSaveBtn').style.display = 'inline-block';
 
     var catOpts = [
         { value: 'teachers', label: '👨‍🏫 Преподаватели' },
         { value: 'masters', label: '🔧 Мастера ПО' },
         { value: 'administration', label: '🏢 Администрация' },
-        { value: 'other', label: 'D Другие' }
+        { value: 'other', label: '📂 Другие' }
     ].map(function(c) {
         return '<option value="' + c.value + '"' + (isEdit && data.category === c.value ? ' selected' : '') + '>' + c.label + '</option>';
     }).join('');
@@ -1045,7 +1045,7 @@ function showModalForm(data) {
         '<div class="form-group"><label class="form-label">Должность</label><input type="text" class="form-control" id="empPosition" value="' + positionValue + '" placeholder="Введите должность"></div>' +
         '<div class="form-group"><label class="form-label">Категория <span class="required">*</span></label><select class="form-control" id="empCategory">' + catOpts + '</select></div>' +
         (canManageEmployees ?
-            '<div class="form-group"><label class="form-label">Права доступа</label><select class="form-control" id="empRole">' + roleOpts + '</select><div class="form-hint">! Вы не можете изменить свою роль</div></div>' : '') +
+            '<div class="form-group"><label class="form-label">Права доступа</label><select class="form-control" id="empRole">' + roleOpts + '</select><div class="form-hint">⚠️ Вы не можете изменить свою роль</div></div>' : '') +
         '<div class="form-group" id="groupSelectContainer" style="display:none;"><label class="form-label">Закреплённые группы</label><select class="form-control" id="empGroups" multiple></select><div class="form-hint" id="groupHint">Выберите группы для курирования</div></div>' +
         '<div class="form-group"><label class="form-label">Телефон</label><input type="text" class="form-control" id="empPhone" value="' + phoneValue + '" placeholder="+375 XX XXX-XX-XX"></div>' +
         (!isEdit ? '<div style="background:#DBEAFE;padding:12px;border-radius:8px;margin-top:12px;font-size:13px;color:#1A5276;font-weight:600;">ℹ️ После сохранения будет создан пригласительный код</div>' : '');
@@ -1108,7 +1108,7 @@ document.getElementById('modalSaveBtn').onclick = async function() {
         .filter(function(val) { return val !== ""; });
 
     if (!full_name) {
-        showToast('✗ Введите ФИО', 'error');
+        showToast('❌ Введите ФИО', 'error');
         return;
     }
 
@@ -1132,17 +1132,17 @@ document.getElementById('modalSaveBtn').onclick = async function() {
             if (currentUser.employee_id !== editingId) {
                 await sbClient.from('users').update({ role: role }).eq('employee_id', editingId);
             }
-            showToast('✓ Сотрудник обновлён!', 'success');
+            showToast('✅ Сотрудник обновлён!', 'success');
         } else {
             var insertResult = await sbClient.from('employees').insert([{ ...empData, status: 'active' }]).select().single();
             if (insertResult.error) {
-                console.error('✗ Ошибка INSERT:', insertResult);
+                console.error('❌ Ошибка INSERT:', insertResult);
                 throw insertResult.error;
             }
             if (insertResult.data) {
                 await sbClient.from('users').update({ role: role }).eq('employee_id', insertResult.data.id);
             }
-            showToast('✓ Сотрудник добавлен!', 'success');
+            showToast('✅ Сотрудник добавлен!', 'success');
         }
 
         closeModal();
@@ -1158,9 +1158,9 @@ document.getElementById('modalSaveBtn').onclick = async function() {
         await loadEmployees();
     } catch (error) {
         console.error('Ошибка сохранения:', error);
-        showToast('✗ Ошибка: ' + error.message, 'error');
+        showToast('❌ Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = editingId ? 'S Обновить' : '✓ Сохранить';
+        btn.innerHTML = editingId ? '💾 Обновить' : '✅ Сохранить';
         btn.disabled = false;
     }
 };
@@ -1222,7 +1222,7 @@ function viewEmployee(id) {
         '</div><hr style="margin:12px 0;border-color:var(--border);">' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;">' +
         '<div><strong>📱 Телефон:</strong> ' + (e.phone || '—') + '</div>' +
-        '<div><strong>K Логин:</strong> ' + (e.user_login || '—') + '</div>' +
+        '<div><strong>🔑 Логин:</strong> ' + (e.user_login || '—') + '</div>' +
         '<div style="grid-column:1/-1;"><strong>📚 Группы:</strong> ' + groupsHtml + '</div>' +
         '</div></div>';
     document.getElementById('modalSaveBtn').style.display = 'none';
@@ -1234,7 +1234,7 @@ function viewEmployee(id) {
 // ============================================================
 async function deleteEmployee(id) {
     if (!canManageEmployees || currentUser.employee_id === id) {
-        showToast('✗ Недостаточно прав', 'error');
+        showToast('❌ Недостаточно прав', 'error');
         return;
     }
     if (!confirm('Удалить сотрудника и его учётную запись?')) return;
@@ -1248,10 +1248,10 @@ async function deleteEmployee(id) {
         var deleteResult = await sbClient.from('employees').delete().eq('id', id);
         if (deleteResult.error) throw deleteResult.error;
         await loadEmployees();
-        showToast('✓ Сотрудник и учётная запись удалены', 'success');
+        showToast('✅ Сотрудник и учётная запись удалены', 'success');
     } catch (e) {
         console.error('Ошибка удаления:', e);
-        showToast('✗ Ошибка: ' + e.message, 'error');
+        showToast('❌ Ошибка: ' + e.message, 'error');
     }
 }
 
@@ -1260,7 +1260,7 @@ async function deleteEmployee(id) {
 // ============================================================
 async function resetCredentials(id) {
     if (!canResetPassword || currentUser.employee_id === id) {
-        showToast('✗ Недостаточно прав', 'error');
+        showToast('❌ Недостаточно прав', 'error');
         return;
     }
     var e = employees.find(function(x) { return x.id === id; });
@@ -1286,11 +1286,11 @@ async function resetCredentials(id) {
                 })
                 .eq('id', userResult.data.id);
         }
-        showToast('✓ Доступ сброшен! Новый код: ' + newInviteCode, 'success');
+        showToast('✅ Доступ сброшен! Новый код: ' + newInviteCode, 'success');
         await loadEmployees();
     } catch (e) {
         console.error('Ошибка сброса:', e);
-        showToast('✗ Ошибка: ' + e.message, 'error');
+        showToast('❌ Ошибка: ' + e.message, 'error');
     }
 }
 
@@ -1312,7 +1312,7 @@ document.getElementById('resetModal').addEventListener('click', function(e) {
 document.getElementById('resetConfirmBtn').onclick = async function() {
     var btn = this;
     var orig = btn.innerHTML;
-    btn.innerHTML = '... ...';
+    btn.innerHTML = '⏳ ...';
     btn.disabled = true;
     
     try {
@@ -1336,11 +1336,11 @@ document.getElementById('resetConfirmBtn').onclick = async function() {
         
         closeResetModal();
         showLockScreen(newInviteCode);
-        showToast('✓ Доступ сброшен! Используйте новый код для регистрации', 'success');
+        showToast('✅ Доступ сброшен! Используйте новый код для регистрации', 'success');
         
     } catch(e) {
         console.error('Ошибка сброса:', e);
-        showToast('✗ Ошибка: ' + e.message, 'error');
+        showToast('❌ Ошибка: ' + e.message, 'error');
     } finally {
         btn.innerHTML = orig;
         btn.disabled = false;
@@ -1369,7 +1369,7 @@ async function checkSessionOnLoad() {
         }
         if (result.data.active_session_id && result.data.active_session_id !== deviceSessionId) {
             localStorage.removeItem('currentUser');
-            showToast('✗ Сессия завершена на другом устройстве', 'error');
+            showToast('❌ Сессия завершена на другом устройстве', 'error');
             setTimeout(function() { window.location.href = '/'; }, 1500);
         }
     } catch (error) {

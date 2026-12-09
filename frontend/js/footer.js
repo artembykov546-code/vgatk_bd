@@ -26,3 +26,29 @@
     }
 })();
 
+
+
+// ============================================================
+// TWEMOJI: замена эмодзи на цветные SVG-картинки
+// Работает на Windows 7/8/10/11, Linux, macOS — везде цветные.
+// ============================================================
+(function() {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js';
+  s.crossOrigin = 'anonymous';
+  s.onload = function() {
+    if (typeof twemoji !== 'undefined') {
+      twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+      if (window.MutationObserver) {
+        new MutationObserver(function(mutations) {
+          mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
+            });
+          });
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    }
+  };
+  document.head.appendChild(s);
+})();

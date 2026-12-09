@@ -79,7 +79,7 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title"><i class="fas fa-plus"></i> Добавление брата/сестры</h1>
+                <h1 class="page-title">➕ Добавление брата/сестры</h1>
             </div>
             <a href="javascript:history.back()" class="btn btn-secondary">← Назад</a>
         </div>
@@ -87,7 +87,7 @@
         <div class="form-card">
             <form id="addSiblingForm" onsubmit="return false;">
                 <div class="form-section">
-                    <div class="form-section-title"><i class="fas fa-user"></i> Данные брата/сестры</div>
+                    <div class="form-section-title">👤 Данные брата/сестры</div>
 
                     <div class="form-group">
                         <label class="form-label">ФИО <span class="required">*</span></label>
@@ -115,9 +115,9 @@
                         <div class="form-group">
                             <label class="form-label">Тип занятости</label>
                             <select class="form-control" id="employmentType">
-                                <option value="учёба"><i class="fas fa-book"></i> Учится</option>
-                                <option value="работа"><i class="fas fa-briefcase"></i> Работает</option>
-                                <option value="не работает"> Не работает</option>
+                                <option value="учёба">📚 Учится</option>
+                                <option value="работа">💼 Работает</option>
+                                <option value="не работает">🚫 Не работает</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -150,7 +150,7 @@
 
                 <div class="form-actions">
                     <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
-                    <button type="button" class="btn btn-success" id="saveSiblingBtn"> Сохранить</button>
+                    <button type="button" class="btn btn-success" id="saveSiblingBtn">✅ Сохранить</button>
                 </div>
             </form>
         </div>
@@ -182,7 +182,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -344,7 +344,7 @@ function selectSibling(id) {
         document.getElementById('locality').value = data.locality || '';
         
         document.getElementById('suggestionsList').classList.remove('show');
-        showToast('✓ Данные загружены из базы', 'success');
+        showToast('✅ Данные загружены из базы', 'success');
     }).catch(function(e) {
         console.error('Ошибка загрузки:', e);
     });
@@ -365,20 +365,20 @@ async function saveSibling() {
     var locality = document.getElementById('locality').value.trim();
 
     if (!fullName) {
-        showToast('✗ Введите ФИО', 'error');
+        showToast('❌ Введите ФИО', 'error');
         return;
     }
 
     if (!sb) {
         sb = getSupabaseClient();
         if (!sb) {
-            showToast('✗ Ошибка подключения к базе данных', 'error');
+            showToast('❌ Ошибка подключения к базе данных', 'error');
             return;
         }
     }
 
     var btn = document.getElementById('saveSiblingBtn');
-    btn.innerHTML = '... Сохранение...';
+    btn.innerHTML = '⏳ Сохранение...';
     btn.disabled = true;
 
     try {
@@ -406,7 +406,7 @@ async function saveSibling() {
                 .select();
             if (updateResult.error) throw updateResult.error;
             result = updateResult.data;
-            showToast('✓ Данные "' + fullName + '" обновлены!', 'success');
+            showToast('✅ Данные "' + fullName + '" обновлены!', 'success');
         } else {
             var siblingData = {
                 full_name: fullName,
@@ -427,16 +427,16 @@ async function saveSibling() {
 
             if (insertResult.error) {
                 if (insertResult.error.code === '42501') {
-                    showToast('✗ Ошибка RLS: нет прав на добавление.', 'error');
+                    showToast('❌ Ошибка RLS: нет прав на добавление.', 'error');
                 } else {
                     throw insertResult.error;
                 }
-                btn.innerHTML = '✓ Сохранить';
+                btn.innerHTML = '✅ Сохранить';
                 btn.disabled = false;
                 return;
             }
             result = insertResult.data;
-            showToast('✓ "' + fullName + '" успешно добавлен(а)!', 'success');
+            showToast('✅ "' + fullName + '" успешно добавлен(а)!', 'success');
         }
 
         if (linkedStudentId && result && result.length > 0) {
@@ -444,7 +444,7 @@ async function saveSibling() {
             await sb
                 .from('student_siblings')
                 .insert([{ student_id: linkedStudentId, sibling_id: siblingId }]);
-            showToast('✓ Брат/сестра привязан(а) к студенту!', 'success');
+            showToast('✅ Брат/сестра привязан(а) к студенту!', 'success');
         }
 
         setTimeout(function() {
@@ -452,10 +452,10 @@ async function saveSibling() {
         }, 1500);
 
     } catch (error) {
-        console.error('✗ Ошибка сохранения:', error);
-        showToast('✗ Ошибка: ' + error.message, 'error');
+        console.error('❌ Ошибка сохранения:', error);
+        showToast('❌ Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = '✓ Сохранить';
+        btn.innerHTML = '✅ Сохранить';
         btn.disabled = false;
     }
 }
@@ -482,14 +482,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('! Session.init() ошибка:', e);
+            console.warn('⚠️ Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('✗ Не удалось получить клиент Supabase');
-        showToast('✗ Ошибка подключения к базе данных', 'error');
+        console.error('❌ Не удалось получить клиент Supabase');
+        showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
 

@@ -99,7 +99,13 @@
         .step-content { display: none; }
         .step-content.active { display: block; animation: fadeIn 0.4s ease; }
 
-        
+        @media (max-width: 480px) {
+            .register-card { padding: 24px 20px; }
+            .register-header h1 { font-size: 18px; }
+            .register-steps .step { font-size: 11px; padding: 4px 10px; }
+            .register-steps .step .num { width: 18px; height: 18px; font-size: 10px; }
+            .form-control-invite { font-size: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -111,7 +117,7 @@
 
             <!-- Заголовок -->
             <div class="register-header">
-                <span class="icon"></span>
+                <span class="icon">🎫</span>
                 <h1>Регистрация</h1>
                 <p>Введите пригласительный код и создайте учётную запись</p>
             </div>
@@ -152,7 +158,7 @@
 
                 <!-- Информация о пользователе -->
                 <div class="alert alert-info show" style="display:block;">
-                    <strong><i class="fas fa-user"></i> Регистрация для:</strong>
+                    <strong>👤 Регистрация для:</strong>
                     <span id="userFullName">Загрузка...</span>
                     <div style="font-size:12px;color:#64748B;margin-top:4px;">
                         Код: <strong id="confirmedCode">—</strong>
@@ -169,7 +175,7 @@
                     <label class="form-label">Придумайте пароль <span class="required">*</span></label>
                     <div class="password-wrapper">
                         <input type="password" class="form-control" id="newPassword" placeholder="Введите пароль (мин. 6 символов)">
-                        <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">️</button>
+                        <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">👁️</button>
                     </div>
                     <div class="password-strength"><div class="bar" id="strengthBar"></div></div>
                     <div class="form-hint" id="strengthText">Введите пароль для оценки надёжности</div>
@@ -179,12 +185,12 @@
                     <label class="form-label">Подтвердите пароль <span class="required">*</span></label>
                     <div class="password-wrapper">
                         <input type="password" class="form-control" id="confirmPassword" placeholder="Повторите пароль">
-                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">️</button>
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
                     </div>
                     <div class="form-hint" id="confirmHint">Пароли должны совпадать</div>
                 </div>
 
-                <button class="btn btn-success" id="registerBtn"> Зарегистрироваться</button>
+                <button class="btn btn-success" id="registerBtn">✅ Зарегистрироваться</button>
 
                 <div class="register-footer" style="margin-top:16px;">
                     <button class="btn btn-secondary btn-sm" id="backToCodeBtn" style="width:auto;">← Вернуться к коду</button>
@@ -204,7 +210,7 @@ if (typeof dcodeIO === 'undefined' || typeof dcodeIO.bcrypt === 'undefined') {
     alert('Ошибка загрузки системы безопасности. Пожалуйста, обновите страницу.');
 } else {
     window.bcrypt = dcodeIO.bcrypt;
-    console.log('✓ bcryptjs успешно загружен');
+    console.log('✅ bcryptjs успешно загружен');
 }
 
 // ============================================================
@@ -287,10 +293,10 @@ document.getElementById('confirmPassword').addEventListener('input', function() 
     const h = document.getElementById('confirmHint');
     const newP = document.getElementById('newPassword').value;
     if (this.value === newP && this.value.length > 0) {
-        h.textContent = '✓ Пароли совпадают'; 
+        h.textContent = '✅ Пароли совпадают'; 
         h.style.color = '#10B981';
     } else if (this.value.length > 0) {
-        h.textContent = '✗ Пароли не совпадают'; 
+        h.textContent = '❌ Пароли не совпадают'; 
         h.style.color = '#EF4444';
     } else {
         h.textContent = 'Пароли должны совпадать';
@@ -301,7 +307,7 @@ document.getElementById('confirmPassword').addEventListener('input', function() 
 document.getElementById('checkCodeBtn').addEventListener('click', async () => {
     const code = document.getElementById('inviteCode').value.trim().toUpperCase();
     if (!code || code.length !== 9) { 
-        showAlert('step1Alert', 'danger', '✗ Введите код в формате XXXX-XXXX'); 
+        showAlert('step1Alert', 'danger', '❌ Введите код в формате XXXX-XXXX'); 
         return; 
     }
 
@@ -320,17 +326,17 @@ document.getElementById('checkCodeBtn').addEventListener('click', async () => {
 
         if (error) {
             console.error('Supabase Error:', error);
-            showAlert('step1Alert', 'danger', '✗ Ошибка сервера. Попробуйте позже.');
+            showAlert('step1Alert', 'danger', '❌ Ошибка сервера. Попробуйте позже.');
             return;
         }
 
         if (!user) {
-            showAlert('step1Alert', 'danger', '✗ Неверный или уже использованный код');
+            showAlert('step1Alert', 'danger', '❌ Неверный или уже использованный код');
             return;
         }
 
         if (user.login) {
-            showAlert('step1Alert', 'danger', '✗ Этот код уже был использован');
+            showAlert('step1Alert', 'danger', '❌ Этот код уже был использован');
             return;
         }
 
@@ -351,14 +357,14 @@ document.getElementById('checkCodeBtn').addEventListener('click', async () => {
         document.getElementById('userFullName').textContent = fullName;
         document.getElementById('confirmedCode').textContent = code;
         
-        showAlert('step1Alert', 'success', '✓ Код подтверждён!');
+        showAlert('step1Alert', 'success', '✅ Код подтверждён!');
         setTimeout(() => goToStep(2), 500);
 
     } catch (err) {
-        console.error('✗ Ошибка:', err);
-        showAlert('step1Alert', 'danger', '✗ Ошибка подключения');
+        console.error('❌ Ошибка:', err);
+        showAlert('step1Alert', 'danger', '❌ Ошибка подключения');
     } finally {
-        btn.innerHTML = 'Q Проверить код';
+        btn.innerHTML = '🔍 Проверить код';
         btn.disabled = false;
     }
 });
@@ -379,12 +385,12 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
     hideAlert('step2Alert');
     
     if (!verifiedUserId) {
-        showAlert('step2Alert', 'danger', '✗ Ошибка: код не подтверждён');
+        showAlert('step2Alert', 'danger', '❌ Ошибка: код не подтверждён');
         return;
     }
 
     if (typeof window.bcrypt === 'undefined') {
-        showAlert('step2Alert', 'danger', '✗ Ошибка: Система безопасности не загружена. Обновите страницу.');
+        showAlert('step2Alert', 'danger', '❌ Ошибка: Система безопасности не загружена. Обновите страницу.');
         return;
     }
 
@@ -392,16 +398,16 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
     const pass = document.getElementById('newPassword').value;
     const conf = document.getElementById('confirmPassword').value;
 
-    if (login.length < 3) { showAlert('step2Alert', 'danger', '✗ Логин должен содержать минимум 3 символа'); return; }
-    if (pass.length < 6) { showAlert('step2Alert', 'danger', '✗ Пароль должен содержать минимум 6 символов'); return; }
-    if (pass !== conf) { showAlert('step2Alert', 'danger', '✗ Пароли не совпадают'); return; }
+    if (login.length < 3) { showAlert('step2Alert', 'danger', '❌ Логин должен содержать минимум 3 символа'); return; }
+    if (pass.length < 6) { showAlert('step2Alert', 'danger', '❌ Пароль должен содержать минимум 6 символов'); return; }
+    if (pass !== conf) { showAlert('step2Alert', 'danger', '❌ Пароли не совпадают'); return; }
 
     const btn = document.getElementById('registerBtn');
     btn.innerHTML = '<span class="loading-spinner"></span> Регистрация...';
     btn.disabled = true;
 
     try {
-        console.log('Q Проверка уникальности логина в Supabase...');
+        console.log('🔍 Проверка уникальности логина в Supabase...');
         
         const { data: existingLogin, error: loginCheckError } = await supabaseClient
             .from('users')
@@ -415,18 +421,18 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
         }
 
         if (existingLogin) {
-            showAlert('step2Alert', 'danger', '✗ Пользователь с таким логином уже существует');
-            btn.innerHTML = '✓ Зарегистрироваться';
+            showAlert('step2Alert', 'danger', '❌ Пользователь с таким логином уже существует');
+            btn.innerHTML = '✅ Зарегистрироваться';
             btn.disabled = false;
             return;
         }
 
-        console.log('✓ Логин свободен. Хеширование пароля...');
+        console.log('✅ Логин свободен. Хеширование пароля...');
         
         const passwordHash = await window.bcrypt.hash(pass, 10);
-        console.log('✓ Пароль захеширован');
+        console.log('✅ Пароль захеширован');
 
-        console.log('S Сохранение в базу данных...');
+        console.log('💾 Сохранение в базу данных...');
         
         const { error: updateError } = await supabaseClient
             .from('users')
@@ -457,18 +463,18 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
             employee_id: updatedUser?.employee_id
         };
         localStorage.setItem('currentUser', JSON.stringify(userData));
-        console.log('✓ Данные сохранены в localStorage');
+        console.log('✅ Данные сохранены в localStorage');
 
-        showAlert('step2Alert', 'success', '✓ Регистрация успешно завершена!');
+        showAlert('step2Alert', 'success', '✅ Регистрация успешно завершена!');
         
         setTimeout(() => {
             window.location.href = '/dashboard';
         }, 1500);
 
     } catch (err) {
-        console.error('✗ Ошибка регистрации:', err);
-        showAlert('step2Alert', 'danger', '✗ Ошибка: ' + (err.message || 'Неизвестная ошибка'));
-        btn.innerHTML = '✓ Зарегистрироваться';
+        console.error('❌ Ошибка регистрации:', err);
+        showAlert('step2Alert', 'danger', '❌ Ошибка: ' + (err.message || 'Неизвестная ошибка'));
+        btn.innerHTML = '✅ Зарегистрироваться';
         btn.disabled = false;
     }
 });
@@ -477,7 +483,7 @@ if (localStorage.getItem('currentUser')) {
     window.location.href = '/dashboard';
 }
 
-console.log('✓ Страница регистрации загружена');
+console.log('✅ Страница регистрации загружена');
 </script>
 </body>
 </html>
