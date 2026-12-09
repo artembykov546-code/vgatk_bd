@@ -441,25 +441,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -475,40 +456,40 @@
 
         <div class="page-header">
             <div>
-                <h1 class="page-title">📊 Отчёты <small>генерация официальных отчётов</small></h1>
+                <h1 class="page-title">▤ Отчёты <small>генерация официальных отчётов</small></h1>
             </div>
         </div>
 
         <div class="report-selector" id="reportSelector">
-            <div class="report-card active" data-report="students"><span class="icon">👨‍🎓</span>Учащиеся</div>
-            <div class="report-card" data-report="groups"><span class="icon">📚</span>Группы</div>
-            <div class="report-card" data-report="graduates"><span class="icon">🎓</span>Выпускники</div>
-            <div class="report-card" data-report="expelled"><span class="icon">❌</span>Отчисленные</div>
-            <div class="report-card" data-report="academic"><span class="icon">📚</span>Академ. отпуск</div>
-            <div class="report-card" data-report="citizenship"><span class="icon">🌍</span>По гражданству</div>
-            <div class="report-card" data-report="address"><span class="icon">📍</span>По адресам</div>
-            <div class="report-card" data-report="dormitory"><span class="icon">🏠</span>Проживают в общежитии</div>
-            <div class="report-card" data-report="accounting"><span class="icon">📋</span>По учёту</div>
-            <div class="report-card" data-report="age"><span class="icon">📅</span>По возрасту</div>
-            <div class="report-card" data-report="gender"><span class="icon">🧑‍🤝‍🧑</span>По полу</div>
-            <div class="report-card" data-report="by_groups"><span class="icon">📁</span>По группам</div>
-            <div class="report-card" data-report="statistics"><span class="icon">📊</span>Статистика</div>
-            <div class="report-card" data-report="underage"><span class="icon">🧒</span>Несовершеннолетние</div>
-            <div class="report-card" data-report="adult"><span class="icon">👨</span>Совершеннолетние</div>
-            <div class="report-card" data-report="target_training"><span class="icon">🎯</span>Целевая подготовка</div>
-            <div class="report-card" data-report="avg_grade_school"><span class="icon">🏫</span>Ср.балл со школы</div>
-            <div class="report-card" data-report="avg_grade_college"><span class="icon">📊</span>Ср.балл в колледже</div>
+            <div class="report-card active" data-report="students"><span class="icon">‍▸</span>Учащиеся</div>
+            <div class="report-card" data-report="groups"><span class="icon"><i class="fas fa-book"></i></span>Группы</div>
+            <div class="report-card" data-report="graduates"><span class="icon">▸</span>Выпускники</div>
+            <div class="report-card" data-report="expelled"><span class="icon"></span>Отчисленные</div>
+            <div class="report-card" data-report="academic"><span class="icon"><i class="fas fa-book"></i></span>Академ. отпуск</div>
+            <div class="report-card" data-report="citizenship"><span class="icon"></span>По гражданству</div>
+            <div class="report-card" data-report="address"><span class="icon"><i class="fas fa-map-marker-alt"></i></span>По адресам</div>
+            <div class="report-card" data-report="dormitory"><span class="icon"><i class="fas fa-home"></i></span>Проживают в общежитии</div>
+            <div class="report-card" data-report="accounting"><span class="icon">C</span>По учёту</div>
+            <div class="report-card" data-report="age"><span class="icon"><i class="fas fa-calendar-alt"></i></span>По возрасту</div>
+            <div class="report-card" data-report="gender"><span class="icon">‍‍</span>По полу</div>
+            <div class="report-card" data-report="by_groups"><span class="icon">D</span>По группам</div>
+            <div class="report-card" data-report="statistics"><span class="icon">▤</span>Статистика</div>
+            <div class="report-card" data-report="underage"><span class="icon"></span>Несовершеннолетние</div>
+            <div class="report-card" data-report="adult"><span class="icon"></span>Совершеннолетние</div>
+            <div class="report-card" data-report="target_training"><span class="icon"><i class="fas fa-bullseye"></i></span>Целевая подготовка</div>
+            <div class="report-card" data-report="avg_grade_school"><span class="icon"></span>Ср.балл со школы</div>
+            <div class="report-card" data-report="avg_grade_college"><span class="icon">▤</span>Ср.балл в колледже</div>
         </div>
 
         <div class="filters-panel" id="filtersPanel"></div>
 
         <div class="export-buttons">
-            <button class="btn btn-success" id="exportPDFBtn">📄 PDF</button>
-            <button class="btn btn-export-doc" id="exportDOCBtn">📝 DOC</button>
+            <button class="btn btn-success" id="exportPDFBtn">P PDF</button>
+            <button class="btn btn-export-doc" id="exportDOCBtn">E DOC</button>
         </div>
 
         <div class="chart-container" id="chartContainer" style="display:none;">
-            <h3 id="chartTitle">📊 Распределение данных</h3>
+            <h3 id="chartTitle">▤ Распределение данных</h3>
             <div class="chart-wrapper"><canvas id="statsChart"></canvas></div>
             <div class="chart-note" id="chartNote">* Диаграмма отображает распределение данных</div>
         </div>
@@ -523,7 +504,7 @@
                 <tbody id="reportTbody">
                     <tr>
                         <td colspan="10">
-                            <div class="empty-state"><span class="icon">📊</span><p>Выберите отчёт для просмотра</p></div>
+                            <div class="empty-state"><span class="icon">▤</span><p>Выберите отчёт для просмотра</p></div>
                         </td>
                     </tr>
                 </tbody>
@@ -542,7 +523,7 @@
 <div class="modal-overlay" id="pdfModal">
     <div class="modal">
         <div class="modal-header">
-            <h2 class="modal-title">📄 Экспорт в PDF</h2>
+            <h2 class="modal-title">P Экспорт в PDF</h2>
             <button class="modal-close" id="pdfModalClose">&times;</button>
         </div>
         <div class="modal-body">
@@ -569,7 +550,7 @@
         </div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="pdfCancelBtn">Отмена</button>
-            <button class="btn btn-success" id="pdfGenerateBtn">📄 Сгенерировать PDF</button>
+            <button class="btn btn-success" id="pdfGenerateBtn">P Сгенерировать PDF</button>
         </div>
     </div>
 </div>
@@ -593,24 +574,24 @@ var REGIONS = ['Брестская', 'Витебская', 'Гомельская
 var SETTLEMENT_TYPES = ['г.', 'гп', 'аг.', 'д.', 'пгт'];
 
 var REPORTS = {
-    students: { label: 'Учащиеся', icon: '👨‍🎓', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата рождения', 'Возраст', 'Телефон', 'Гражданство', 'Пол'], filters: ['type', 'group', 'citizenship', 'gender'] },
+    students: { label: 'Учащиеся', icon: '👨‍▸', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата рождения', 'Возраст', 'Телефон', 'Гражданство', 'Пол'], filters: ['type', 'group', 'citizenship', 'gender'] },
     groups: { label: 'Группы', icon: '📚', columns: ['№ п/п', 'Название', 'Тип', 'Дата начала', 'Дата окончания', 'Студентов'], filters: ['type'] },
-    graduates: { label: 'Выпускники', icon: '🎓', columns: ['№ п/п', 'ФИО', 'Группа', 'Тип', 'Год выпуска', 'Наименование организации', 'Адрес организации', 'Примечание', 'Телефон'], filters: ['type', 'graduation_year', 'group'] },
-    expelled: { label: 'Отчисленные', icon: '❌', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата отчисления', 'Приказ', 'Статья', 'Телефон'], filters: ['group', 'type'] },
+    graduates: { label: 'Выпускники', icon: '▸', columns: ['№ п/п', 'ФИО', 'Группа', 'Тип', 'Год выпуска', 'Наименование организации', 'Адрес организации', 'Примечание', 'Телефон'], filters: ['type', 'graduation_year', 'group'] },
+    expelled: { label: 'Отчисленные', icon: '✗', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата отчисления', 'Приказ', 'Статья', 'Телефон'], filters: ['group', 'type'] },
     academic: { label: 'Академ. отпуск', icon: '📚', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата начала', 'Приказ', 'Причина', 'Телефон'], filters: ['group', 'type'] },
     citizenship: { label: 'По гражданству', icon: '🌍', columns: ['№ п/п', 'ФИО', 'Группа', 'Гражданство', 'Телефон'], filters: ['type', 'group', 'citizenship'] },
     address: { label: 'По адресам', icon: '📍', columns: ['№ п/п', 'ФИО', 'Группа', 'Тип адреса', 'Область', 'Район', 'Нас. пункт', 'Адрес'], filters: ['type', 'group', 'region', 'district', 'settlement_type', 'city', 'address_type'] },
     dormitory: { label: 'Проживают в общежитии', icon: '🏠', columns: ['№ п/п', 'ФИО', 'Группа', 'Пол', 'Блок/комната', 'Дата заселения', 'Телефон'], filters: ['type', 'group'] },
-    accounting: { label: 'По учёту', icon: '📋', columns: ['№ п/п', 'ФИО', 'Группа', 'Вид учёта', 'Дата постановки', 'Дата снятия', 'Статус учёта'], filters: ['type', 'group', 'accounting_type'] },
+    accounting: { label: 'По учёту', icon: 'C', columns: ['№ п/п', 'ФИО', 'Группа', 'Вид учёта', 'Дата постановки', 'Дата снятия', 'Статус учёта'], filters: ['type', 'group', 'accounting_type'] },
     age: { label: 'По возрасту', icon: '📅', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата рождения', 'Возраст', 'Телефон'], filters: ['type', 'group'] },
     gender: { label: 'По полу', icon: '🧑‍🤝‍🧑', columns: ['№ п/п', 'ФИО', 'Группа', 'Пол'], filters: ['type', 'group', 'gender'] },
-    by_groups: { label: 'По группам', icon: '📁', columns: ['№ п/п', 'Группа', 'Учащийся', 'Статус'], filters: ['type', 'group'] },
-    statistics: { label: 'Статистика', icon: '📊', columns: ['№ п/п', 'Показатель', 'Значение', 'Примечание'], filters: [] },
+    by_groups: { label: 'По группам', icon: 'D', columns: ['№ п/п', 'Группа', 'Учащийся', 'Статус'], filters: ['type', 'group'] },
+    statistics: { label: 'Статистика', icon: '▤', columns: ['№ п/п', 'Показатель', 'Значение', 'Примечание'], filters: [] },
     underage: { label: 'Несовершеннолетние', icon: '🧒', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата рождения', 'Возраст', 'Телефон'], filters: ['type', 'group', 'age'] },
     adult: { label: 'Совершеннолетние (18+)', icon: '👨', columns: ['№ п/п', 'ФИО', 'Группа', 'Дата рождения', 'Возраст', 'Телефон'], filters: ['type', 'group', 'age'] },
     target_training: { label: 'Целевая подготовка', icon: '🎯', columns: ['№ п/п', 'ФИО', 'Группа', 'Заказчик', '№ договора', 'Срок отработки', 'Телефон'], filters: ['type', 'group'] },
     avg_grade_school: { label: 'Ср.балл со школы', icon: '🏫', columns: ['№ п/п', 'ФИО', 'Группа', 'Школа', 'Ср.балл аттестата', 'Год выпуска'], filters: ['type', 'group'] },
-    avg_grade_college: { label: 'Ср.балл в колледже', icon: '📊', columns: ['№ п/п', 'Категория', 'Наименование', 'Курс', 'Средний балл', 'Студентов', 'Примечание'], filters: ['type', 'course', 'group'] }
+    avg_grade_college: { label: 'Ср.балл в колледже', icon: '▤', columns: ['№ п/п', 'Категория', 'Наименование', 'Курс', 'Средний балл', 'Студентов', 'Примечание'], filters: ['type', 'course', 'group'] }
 };
 
 // ============================================================
@@ -628,7 +609,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -797,7 +778,7 @@ async function loadGraduationYears() {
         });
         allGraduationYears = Object.keys(years).sort(function(a, b) { return parseInt(b) - parseInt(a); });
     } catch (error) {
-        console.error('❌ Ошибка загрузки годов выпуска:', error);
+        console.error('✗ Ошибка загрузки годов выпуска:', error);
     }
 }
 
@@ -828,7 +809,7 @@ async function loadAgeFilterOptions() {
             adult: adultAges
         };
     } catch (error) {
-        console.error('❌ Ошибка загрузки возрастов:', error);
+        console.error('✗ Ошибка загрузки возрастов:', error);
     }
 }
 
@@ -841,7 +822,7 @@ async function loadGroupsFilter() {
         if (result.error) throw result.error;
         allGroups = result.data || [];
     } catch (error) {
-        console.error('❌ Ошибка загрузки групп:', error);
+        console.error('✗ Ошибка загрузки групп:', error);
     }
 }
 
@@ -1673,7 +1654,7 @@ function renderChart(data, reportKey) {
         values = display2.map(function(item) { return parseFloat(item['Средний балл']) || 0; });
         chartType = 'doughnut';
         chartLabel = 'Средний балл';
-        title.textContent = '📊 Распределение среднего балла в колледже';
+        title.textContent = '▤ Распределение среднего балла в колледже';
         note.textContent = '* Отображены ' + display2.length + ' категорий с наивысшим баллом';
     } else if (reportKey === 'statistics') {
         var numeric2 = data.filter(function(item) { return !isNaN(item['Значение']) && item['Значение'] > 0; });
@@ -1682,7 +1663,7 @@ function renderChart(data, reportKey) {
         values = numeric2.map(function(item) { return item['Значение']; });
         chartType = 'doughnut';
         chartLabel = 'Значение';
-        title.textContent = '📊 Статистика';
+        title.textContent = '▤ Статистика';
         note.textContent = '* Данные отображаются в виде круговой диаграммы';
     } else if (reportKey === 'expelled') {
         var groupMap = {};
@@ -1696,7 +1677,7 @@ function renderChart(data, reportKey) {
         values = sorted2.map(function(x) { return x[1]; });
         chartType = 'doughnut';
         chartLabel = 'Количество отчисленных';
-        title.textContent = '❌ Распределение отчисленных по группам';
+        title.textContent = '✗ Распределение отчисленных по группам';
         note.textContent = '* Всего отчисленных: ' + data.length;
     } else if (reportKey === 'academic') {
         var groupMap2 = {};
@@ -1724,7 +1705,7 @@ function renderChart(data, reportKey) {
         values = sorted4.map(function(x) { return x[1]; });
         chartType = 'doughnut';
         chartLabel = 'Количество выпускников';
-        title.textContent = '📊 Распределение выпускников по организациям';
+        title.textContent = '▤ Распределение выпускников по организациям';
         note.textContent = '* Всего выпускников: ' + data.length;
     }
 
@@ -1781,7 +1762,7 @@ function renderChart(data, reportKey) {
 // ============================================================
 async function generateReport() {
     var tbody = document.getElementById('reportTbody');
-    tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><span class="icon">⏳</span><p>Загрузка...</p></div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><span class="icon">...</span><p>Загрузка...</p></div></td></tr>';
     try {
         var filters = getFilterValues();
         var data = [], columns = [];
@@ -1812,9 +1793,9 @@ async function generateReport() {
         document.getElementById('reportDate').textContent = new Date().toLocaleDateString('ru-RU');
         renderChart(data, currentReport);
     } catch (error) {
-        console.error('❌ Ошибка:', error);
-        tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><span class="icon">❌</span><p>' + error.message + '</p></div></td></tr>';
-        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
+        console.error('✗ Ошибка:', error);
+        tbody.innerHTML = '<tr><td colspan="10"><div class="empty-state"><span class="icon">✗</span><p>' + error.message + '</p></div></td></tr>';
+        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -1918,9 +1899,9 @@ function generatePDF() {
     document.getElementById('pdfModal').classList.remove('active');
 
     html2pdf().set(opt).from(content).save().then(function() {
-        showToast('✅ Отчёт сохранён в PDF');
+        showToast('✓ Отчёт сохранён в PDF');
     }).catch(function(error) {
-        showToast('❌ Ошибка создания PDF: ' + error.message, 'error');
+        showToast('✗ Ошибка создания PDF: ' + error.message, 'error');
     });
 }
 
@@ -1929,7 +1910,7 @@ function generatePDF() {
 // ============================================================
 function exportToDOC() {
     if (!reportData || reportData.length === 0) {
-        showToast('❌ Нет данных для экспорта', 'error');
+        showToast('✗ Нет данных для экспорта', 'error');
         return;
     }
 
@@ -1955,26 +1936,7 @@ function exportToDOC() {
                 'th { border: 1px solid #000; padding: 4px 8px; background: #e9ecef; font-weight: 700; text-align: left; }' +
                 'td { border: 1px solid #000; padding: 4px 8px; }' +
             '</style>' +
-        '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
-</head>' +
+        '</head>' +
         '<body>' +
             '<div class="header">' +
                 '<div class="title">' + COLLEGE_NAME + '</div>' +
@@ -2015,7 +1977,7 @@ function exportToDOC() {
     var blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
     var filename = 'Отчёт_' + currentReport + '_' + dateStr.replace(/\./g, '-') + '.doc';
     saveAs(blob, filename);
-    showToast('✅ Отчёт сохранён в DOC');
+    showToast('✓ Отчёт сохранён в DOC');
 }
 
 // ============================================================
@@ -2049,7 +2011,7 @@ function bindPageHandlers() {
 
     document.getElementById('exportPDFBtn').addEventListener('click', function() {
         if (!reportData || reportData.length === 0) {
-            showToast('❌ Нет данных для экспорта', 'error');
+            showToast('✗ Нет данных для экспорта', 'error');
             return;
         }
         var reportName = REPORTS[currentReport] ? REPORTS[currentReport].label : currentReport;
@@ -2072,14 +2034,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
+            console.warn('! Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('❌ Не удалось получить клиент Supabase');
-        showToast('❌ Ошибка подключения к базе данных', 'error');
+        console.error('✗ Не удалось получить клиент Supabase');
+        showToast('✗ Ошибка подключения к базе данных', 'error');
         return;
     }
 

@@ -131,25 +131,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -164,15 +145,15 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title" id="groupTitle">📚 Группа <small id="groupSubtitle">загрузка...</small></h1>
+                <h1 class="page-title" id="groupTitle"><i class="fas fa-book"></i> Группа <small id="groupSubtitle">загрузка...</small></h1>
             </div>
             <div class="header-actions" id="headerActions">
                 <a href="/students/" class="btn btn-secondary">← Назад</a>
-                <button class="btn btn-success btn-export-pdf" id="exportPDFBtn">📄 PDF</button>
-                <button class="btn btn-warning" id="editGroupBtn" style="display:none;">✏️ Редактировать</button>
-                <button class="btn btn-success" id="addStudentBtn" style="display:none;">➕ Добавить</button>
-                <button class="btn btn-info" id="graduateGroupBtn" style="display:none;">🎓 Выпустить</button>
-                <span class="readonly-badge" id="readonlyBadge" style="display:none;">👁️ Только просмотр</span>
+                <button class="btn btn-success btn-export-pdf" id="exportPDFBtn">P PDF</button>
+                <button class="btn btn-warning" id="editGroupBtn" style="display:none;"><i class="fas fa-pen"></i> Редактировать</button>
+                <button class="btn btn-success" id="addStudentBtn" style="display:none;"><i class="fas fa-plus"></i> Добавить</button>
+                <button class="btn btn-info" id="graduateGroupBtn" style="display:none;">▸ Выпустить</button>
+                <span class="readonly-badge" id="readonlyBadge" style="display:none;">️ Только просмотр</span>
             </div>
         </div>
 
@@ -194,14 +175,14 @@
                         </tr>
                     </thead>
                     <tbody id="studentsTableBody">
-                        <tr><td colspan="7"><div class="empty-state"><span class="icon">⏳</span><p>Загрузка...</p></div></td></tr>
+                        <tr><td colspan="7"><div class="empty-state"><span class="icon">...</span><p>Загрузка...</p></div></td></tr>
                     </tbody>
                 </table>
             </div>
 
             <!-- Диаграмма средних баллов -->
             <div class="chart-container" id="chartContainer" style="display:none;">
-                <h3>📊 Средний балл студентов группы</h3>
+                <h3>▤ Средний балл студентов группы</h3>
                 <div class="chart-tabs" id="chartTabs"></div>
                 <div class="chart-wrapper"><canvas id="gradesChart"></canvas></div>
                 <div class="ranking-legend" id="rankingLegend"></div>
@@ -215,7 +196,7 @@
 <div class="modal-overlay" id="editGroupModal">
     <div class="modal">
         <div class="modal-header">
-            <h2 class="modal-title">✏️ Редактирование группы</h2>
+            <h2 class="modal-title"><i class="fas fa-pen"></i> Редактирование группы</h2>
             <button class="modal-close" id="modalCloseBtn">&times;</button>
         </div>
         <div class="modal-body" id="modalBody">
@@ -228,15 +209,15 @@
                     <div class="form-group">
                         <label class="form-label">Тип группы <span class="required">*</span></label>
                         <select class="form-control" id="editGroupType">
-                            <option value="pto">🔧 ПТО</option>
-                            <option value="sso">🎓 ССО</option>
+                            <option value="pto"> ПТО</option>
+                            <option value="sso">▸ ССО</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Статус</label>
                         <select class="form-control" id="editGroupStatus">
-                            <option value="active">✅ Активна</option>
-                            <option value="archived">📦 В архиве</option>
+                            <option value="active"> Активна</option>
+                            <option value="archived"> В архиве</option>
                         </select>
                     </div>
                 </div>
@@ -255,7 +236,7 @@
                     <div class="tag-list" id="editSpecialtyList"><span class="empty-tags">Нет специальностей</span></div>
                     <div class="tag-input-group">
                         <input type="text" id="editSpecialtyInput" placeholder="Введите специальность..." onkeydown="if(event.key==='Enter'){event.preventDefault();addEditSpecialty();}">
-                        <button type="button" class="btn btn-primary btn-sm" onclick="addEditSpecialty()">➕ Добавить</button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addEditSpecialty()"><i class="fas fa-plus"></i> Добавить</button>
                     </div>
                 </div>
                 <div class="form-group">
@@ -263,22 +244,22 @@
                     <div class="tag-list" id="editQualificationList"><span class="empty-tags">Нет квалификаций</span></div>
                     <div class="tag-input-group">
                         <input type="text" id="editQualificationInput" placeholder="Введите квалификацию..." onkeydown="if(event.key==='Enter'){event.preventDefault();addEditQualification();}">
-                        <button type="button" class="btn btn-primary btn-sm" onclick="addEditQualification()">➕ Добавить</button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addEditQualification()"><i class="fas fa-plus"></i> Добавить</button>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">👨‍🏫 Кураторы (управляется во вкладке "Сотрудники")</label>
+                    <label class="form-label"><i class="fas fa-chalkboard-teacher"></i> Кураторы (управляется во вкладке "Сотрудники")</label>
                     <div class="tag-list" id="viewCuratorList"><span class="empty-tags">Нет кураторов</span></div>
                 </div>
                 <div class="form-group" id="modalMastersSection">
-                    <label class="form-label">🔧 Мастера ПО (управляется во вкладке "Сотрудники")</label>
+                    <label class="form-label"> Мастера ПО (управляется во вкладке "Сотрудники")</label>
                     <div class="tag-list" id="viewMasterList"><span class="empty-tags">Нет мастеров</span></div>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-secondary" id="modalCancelBtn">Отмена</button>
-            <button class="btn btn-primary" id="modalSaveBtn">💾 Сохранить</button>
+            <button class="btn btn-primary" id="modalSaveBtn">S Сохранить</button>
         </div>
     </div>
 </div>
@@ -316,7 +297,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -439,7 +420,7 @@ function addEditSpecialty() {
     var input = document.getElementById('editSpecialtyInput');
     var value = input.value.trim();
     if (!value) return;
-    if (editSpecialties.includes(value)) { showToast('❌ Эта специальность уже добавлена', 'error'); return; }
+    if (editSpecialties.includes(value)) { showToast('✗ Эта специальность уже добавлена', 'error'); return; }
     editSpecialties.push(value);
     input.value = '';
     renderEditTags('editSpecialtyList', editSpecialties, 'specialty');
@@ -448,7 +429,7 @@ function addEditQualification() {
     var input = document.getElementById('editQualificationInput');
     var value = input.value.trim();
     if (!value) return;
-    if (editQualifications.includes(value)) { showToast('❌ Эта квалификация уже добавлена', 'error'); return; }
+    if (editQualifications.includes(value)) { showToast('✗ Эта квалификация уже добавлена', 'error'); return; }
     editQualifications.push(value);
     input.value = '';
     renderEditTags('editQualificationList', editQualifications, 'qualification');
@@ -493,10 +474,10 @@ function getStatusBadge(status) {
     return 'status-inactive'; 
 }
 function getStatusText(status) { 
-    if (status === 'active') return '✅ Активен';
-    if (status === 'graduated') return '🎓 Выпущен';
+    if (status === 'active') return '✓ Активен';
+    if (status === 'graduated') return '▸ Выпущен';
     if (status === 'academic') return '📚 Академ. отпуск';
-    return '❌ Неактивен'; 
+    return '✗ Неактивен'; 
 }
 function getGenderBadge(gender) {
     if (gender === 'Мужской') return '<span class="gender-badge gender-male">👨 М</span>';
@@ -561,7 +542,7 @@ async function checkEditRights(staff) {
 
         return false;
     } catch (error) {
-        console.error('❌ Ошибка проверки прав:', error);
+        console.error('✗ Ошибка проверки прав:', error);
         return false;
     }
 }
@@ -572,7 +553,7 @@ async function checkEditRights(staff) {
 async function loadGroup() {
     var groupContent = document.getElementById('groupContent');
     if (!groupId) {
-        groupContent.innerHTML = '<div class="error-state"><span class="icon">❌</span><h3>ID группы не указан</h3><a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a></div>';
+        groupContent.innerHTML = '<div class="error-state"><span class="icon">✗</span><h3>ID группы не указан</h3><a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a></div>';
         return;
     }
 
@@ -582,7 +563,7 @@ async function loadGroup() {
         
         var group = groupResult.data;
         if (!group) {
-            groupContent.innerHTML = '<div class="error-state"><span class="icon">❌</span><h3>Группа не найдена</h3><a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a></div>';
+            groupContent.innerHTML = '<div class="error-state"><span class="icon">✗</span><h3>Группа не найдена</h3><a href="/students/" class="btn btn-primary" style="margin-top:16px;">Вернуться к группам</a></div>';
             return;
         }
 
@@ -600,8 +581,8 @@ async function loadGroup() {
         await loadStudents();
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки группы:', error);
-        groupContent.innerHTML = '<div class="error-state"><span class="icon">❌</span><h3>Ошибка загрузки</h3><p>' + error.message + '</p></div>';
+        console.error('✗ Ошибка загрузки группы:', error);
+        groupContent.innerHTML = '<div class="error-state"><span class="icon">✗</span><h3>Ошибка загрузки</h3><p>' + error.message + '</p></div>';
     }
 }
 
@@ -643,7 +624,7 @@ function renderGroupInfo(group, staff) {
     if (groupInfoEl) {
         var html = 
             '<div class="info-card"><div class="label">Тип</div><div class="value"><span class="badge-type ' + (typeBadges[group.type] || '') + '">' + (typeLabels[group.type] || group.type) + '</span></div></div>' +
-            '<div class="info-card"><div class="label">Статус</div><div class="value">' + (group.is_archived ? '📦 Архив' : '✅ Активна') + '</div></div>' +
+            '<div class="info-card"><div class="label">Статус</div><div class="value">' + (group.is_archived ? '📦 Архив' : '✓ Активна') + '</div></div>' +
             '<div class="info-card"><div class="label">Период обучения</div><div class="value" style="font-size:13px;">' + formatDate(group.date_start) + ' — ' + formatDate(group.date_end) + '</div></div>' +
             '<div class="info-card"><div class="label">Специальности</div><div class="value" style="font-size:13px;">' + specialtiesHtml + '</div></div>' +
             '<div class="info-card"><div class="label">Квалификации</div><div class="value" style="font-size:13px;">' + qualificationsHtml + '</div></div>' +
@@ -687,18 +668,18 @@ async function loadStudents() {
                     actionsHtml = 
                         '<a href="/students/profile?id=' + s.id + '" class="btn btn-info btn-xs" title="Просмотр">👁️</a>' +
                         '<a href="/students/edit-student?id=' + s.id + '" class="btn btn-warning btn-xs" title="Редактировать">✏️</a>' +
-                        '<button class="btn btn-danger btn-xs" onclick="deleteStudent(\'' + s.id + '\')" title="Удалить">🗑️</button>';
+                        '<button class="btn btn-danger btn-xs" onclick="deleteStudent(\'' + s.id + '\')" title="Удалить">X</button>';
                 } else if (s.status === 'academic') {
                     actionsHtml = 
                         '<a href="/students/profile?id=' + s.id + '" class="btn btn-info btn-xs" title="Просмотр">👁️</a>' +
                         '<a href="/students/edit-student?id=' + s.id + '" class="btn btn-warning btn-xs" title="Редактировать">✏️</a>' +
                         '<span style="font-size:10px;color:var(--text-muted);">📚 В академе</span>';
                 } else if (s.status === 'graduated') {
-                    actionsHtml = '<span style="font-size:10px;color:var(--text-muted);">🎓 Выпущен</span>';
+                    actionsHtml = '<span style="font-size:10px;color:var(--text-muted);">▸ Выпущен</span>';
                 } else {
                     actionsHtml = 
                         '<a href="/students/profile?id=' + s.id + '" class="btn btn-info btn-xs" title="Просмотр">👁️</a>' +
-                        '<span style="font-size:10px;color:var(--text-muted);">❌ Неактивен</span>';
+                        '<span style="font-size:10px;color:var(--text-muted);">✗ Неактивен</span>';
                 }
             } else {
                 actionsHtml = '<a href="/students/profile?id=' + s.id + '" class="btn btn-info btn-xs" title="Просмотр">👁️</a>';
@@ -720,8 +701,8 @@ async function loadStudents() {
         renderChart(students);
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки студентов:', error);
-        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><span class="icon">❌</span><p>Ошибка загрузки студентов</p></div></td></tr>';
+        console.error('✗ Ошибка загрузки студентов:', error);
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><span class="icon">✗</span><p>Ошибка загрузки студентов</p></div></td></tr>';
         document.getElementById('chartContainer').style.display = 'none';
     }
 }
@@ -735,18 +716,18 @@ async function deleteStudent(studentId) {
     var studentResult = await sb.from('students').select('full_name, status, group_id').eq('id', studentId).single();
     var student = studentResult.data;
     
-    if (!student) { showToast('❌ Студент не найден', 'error'); return; }
+    if (!student) { showToast('✗ Студент не найден', 'error'); return; }
     
     if (student.status === 'graduated') {
-        showToast('❌ Нельзя удалить выпускника. Удалите его из раздела "Выпускники"', 'error');
+        showToast('✗ Нельзя удалить выпускника. Удалите его из раздела "Выпускники"', 'error');
         return;
     }
     if (student.status === 'academic') {
-        showToast('❌ Студент в академическом отпуске', 'error');
+        showToast('✗ Студент в академическом отпуске', 'error');
         return;
     }
 
-    if (!confirm('🗑️ Вы уверены, что хотите полностью удалить студента "' + student.full_name + '"?\n\nЭто действие нельзя отменить! Все данные о студенте будут удалены.')) return;
+    if (!confirm('X Вы уверены, что хотите полностью удалить студента "' + student.full_name + '"?\n\nЭто действие нельзя отменить! Все данные о студенте будут удалены.')) return;
 
     try {
         await sb.from('student_parents').delete().eq('student_id', studentId);
@@ -755,11 +736,11 @@ async function deleteStudent(studentId) {
         var deleteResult = await sb.from('students').delete().eq('id', studentId);
         if (deleteResult.error) throw deleteResult.error;
         
-        showToast('✅ Студент "' + student.full_name + '" полностью удалён из базы данных', 'success');
+        showToast('✓ Студент "' + student.full_name + '" полностью удалён из базы данных', 'success');
         await loadStudents();
     } catch (error) {
-        console.error('❌ Ошибка удаления:', error);
-        showToast('❌ Ошибка: ' + error.message, 'error');
+        console.error('✗ Ошибка удаления:', error);
+        showToast('✗ Ошибка: ' + error.message, 'error');
     }
 }
 
@@ -972,7 +953,7 @@ function updateChartData(students, course) {
 function bindExportPDF() {
     document.getElementById('exportPDFBtn').onclick = function() {
         if (!currentGroup || !studentsData || studentsData.length === 0) {
-            showToast('❌ Нет данных для экспорта', 'error');
+            showToast('✗ Нет данных для экспорта', 'error');
             return;
         }
 
@@ -1036,9 +1017,9 @@ function bindExportPDF() {
         };
         
         html2pdf().set(opt).from(content).save().then(function() {
-            showToast('✅ Отчёт сохранён в PDF');
+            showToast('✓ Отчёт сохранён в PDF');
         }).catch(function(error) {
-            showToast('❌ Ошибка создания PDF: ' + error.message, 'error');
+            showToast('✗ Ошибка создания PDF: ' + error.message, 'error');
         });
     };
 }
@@ -1082,9 +1063,9 @@ async function saveGroupChanges() {
     var dateStart = document.getElementById('editDateStart').value;
     var dateEnd = document.getElementById('editDateEnd').value;
 
-    if (!name) { showToast('❌ Введите название группы', 'error'); return; }
-    if (!dateStart) { showToast('❌ Укажите дату начала', 'error'); return; }
-    if (!dateEnd) { showToast('❌ Укажите дату окончания', 'error'); return; }
+    if (!name) { showToast('✗ Введите название группы', 'error'); return; }
+    if (!dateStart) { showToast('✗ Укажите дату начала', 'error'); return; }
+    if (!dateEnd) { showToast('✗ Укажите дату окончания', 'error'); return; }
 
     var updateData = {
         name: name,
@@ -1100,15 +1081,15 @@ async function saveGroupChanges() {
     try {
         var result = await sb.from('groups').update(updateData).eq('id', groupId);
         if (result.error) {
-            console.error('❌ Ошибка Supabase:', result.error);
+            console.error('✗ Ошибка Supabase:', result.error);
             throw result.error;
         }
         document.getElementById('editGroupModal').classList.remove('active');
-        showToast('✅ Группа обновлена!', 'success');
+        showToast('✓ Группа обновлена!', 'success');
         await loadGroup();
     } catch (error) {
-        console.error('❌ Ошибка сохранения:', error);
-        showToast('❌ Ошибка: ' + error.message, 'error');
+        console.error('✗ Ошибка сохранения:', error);
+        showToast('✗ Ошибка: ' + error.message, 'error');
     }
 }
 
@@ -1118,7 +1099,7 @@ async function saveGroupChanges() {
 function bindGraduateButton() {
     document.getElementById('graduateGroupBtn').onclick = async function() {
         if (!currentGroup || !hasEditRights) {
-            showToast('❌ У вас нет прав на это действие', 'error');
+            showToast('✗ У вас нет прав на это действие', 'error');
             return;
         }
         
@@ -1126,7 +1107,7 @@ function bindGraduateButton() {
         var students = result.data;
         
         if (!students || students.length === 0) {
-            showToast('❌ В группе нет активных студентов', 'error');
+            showToast('✗ В группе нет активных студентов', 'error');
             return;
         }
 
@@ -1162,14 +1143,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
+            console.warn('! Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('❌ Не удалось получить клиент Supabase');
-        showToast('❌ Ошибка подключения к базе данных', 'error');
+        console.error('✗ Не удалось получить клиент Supabase');
+        showToast('✗ Ошибка подключения к базе данных', 'error');
         return;
     }
 

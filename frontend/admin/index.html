@@ -101,29 +101,35 @@
         /* Скрываем форму входа при показе смены пароля */
         #loginForm.hidden { display: none; }
 
-        
-        
-        
-    </style>
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
+        @media (max-width: 768px) {
+            .login-card { padding: 32px 28px; }
+            .login-logo { width: 90px; height: 90px; }
+            .login-logo-fallback { width: 90px; height: 90px; font-size: 60px; }
+            .login-title { font-size: 16px; }
         }
-      });
-    </script>
+        @media (max-width: 480px) {
+            .login-card { padding: 28px 20px; }
+            .login-logo { width: 80px; height: 80px; padding: 6px; }
+            .login-logo-fallback { width: 80px; height: 80px; font-size: 50px; }
+            .login-title { font-size: 15px; }
+            .login-subtitle { font-size: 12px; }
+            .password-wrapper .form-control, .form-control, .login-btn { height: 44px; font-size: 14px; }
+            .password-wrapper .form-control { padding: 10px 44px 10px 14px; }
+            .form-control { padding: 10px 14px; }
+            .login-btn { font-size: 15px; }
+            .btn-secondary { font-size: 14px; height: 44px; }
+        }
+        @media (max-width: 380px) {
+            .login-card { padding: 20px 16px; }
+            .login-logo { width: 70px; height: 70px; padding: 5px; }
+            .login-logo-fallback { width: 70px; height: 70px; font-size: 42px; }
+            .login-title { font-size: 13px; }
+            .login-subtitle { font-size: 11px; }
+            .password-wrapper .form-control, .form-control, .login-btn { height: 40px; font-size: 13px; }
+            .password-wrapper .form-control { padding: 8px 40px 8px 12px; }
+            .form-control { padding: 8px 12px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -135,14 +141,14 @@
             <div class="login-form" id="loginForm">
                 <div class="login-header">
                     <div class="login-logo-wrapper">
-                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>🏛️</span>'">
+                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>У</span>'">
                     </div>
                     <h1 class="login-title">Учреждение образования<br>"Витебский государственный<br>аграрно-технический колледж"</h1>
                     <p class="login-subtitle">База данных</p>
                 </div>
 
                 <div class="login-error" id="loginError">
-                    ⚠️ <span id="errorMessage">Неверный логин или пароль</span>
+                    <i class="fas fa-exclamation-triangle"></i> <span id="errorMessage">Неверный логин или пароль</span>
                 </div>
 
                 <form id="loginFormElement">
@@ -155,11 +161,11 @@
                         <label class="form-label">Пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="passwordInput" placeholder="Введите пароль" autocomplete="current-password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">️</button>
                         </div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="loginBtn">🔑 Войти</button>
+                    <button type="submit" class="login-btn" id="loginBtn"><i class="fas fa-key"></i> Войти</button>
                 </form>
 
                 <div class="login-links">
@@ -175,7 +181,7 @@
                 </div>
 
                 <div class="login-error" id="changeError">
-                    ⚠️ <span id="changeErrorMessage">Пароли не совпадают</span>
+                    <i class="fas fa-exclamation-triangle"></i> <span id="changeErrorMessage">Пароли не совпадают</span>
                 </div>
 
                 <form id="changeFormElement">
@@ -183,7 +189,7 @@
                         <label class="form-label">Новый пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="newPasswordInput" placeholder="Введите новый пароль (мин. 6 символов)" required minlength="6">
-                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">️</button>
                         </div>
                         <div class="password-strength" id="passwordStrength"><div class="bar" id="strengthBar"></div></div>
                         <div class="password-hint" id="strengthText">Введите пароль для оценки надёжности</div>
@@ -193,12 +199,12 @@
                         <label class="form-label">Подтверждение пароля</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="confirmPasswordInput" placeholder="Повторите новый пароль" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">️</button>
                         </div>
                         <div class="password-hint" id="confirmHint">Пароли должны совпадать</div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="changeBtn">💾 Сохранить изменения</button>
+                    <button type="submit" class="login-btn" id="changeBtn"><i class="fas fa-save"></i> Сохранить изменения</button>
                 </form>
 
                 <div class="login-footer" style="margin-top:12px;">

@@ -105,25 +105,6 @@
         
         
     </style>
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -135,14 +116,14 @@
             <div class="login-form" id="loginForm">
                 <div class="login-header">
                     <div class="login-logo-wrapper">
-                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>🏛️</span>'">
+                        <img src="/images/logo.png" alt="Логотип" class="login-logo" id="loginLogo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'login-logo-fallback\'>У</span>'">
                     </div>
                     <h1 class="login-title">Учреждение образования<br>"Витебский государственный<br>аграрно-технический колледж"</h1>
                     <p class="login-subtitle">База данных</p>
                 </div>
 
                 <div class="login-error" id="loginError">
-                    ⚠️ <span id="errorMessage">Неверный логин или пароль</span>
+                    ! <span id="errorMessage">Неверный логин или пароль</span>
                 </div>
 
                 <form id="loginFormElement">
@@ -155,11 +136,11 @@
                         <label class="form-label">Пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="passwordInput" placeholder="Введите пароль" autocomplete="current-password" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('passwordInput')">️</button>
                         </div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="loginBtn">🔑 Войти</button>
+                    <button type="submit" class="login-btn" id="loginBtn">K Войти</button>
                 </form>
 
                 <div class="login-links">
@@ -175,7 +156,7 @@
                 </div>
 
                 <div class="login-error" id="changeError">
-                    ⚠️ <span id="changeErrorMessage">Пароли не совпадают</span>
+                    ! <span id="changeErrorMessage">Пароли не совпадают</span>
                 </div>
 
                 <form id="changeFormElement">
@@ -183,7 +164,7 @@
                         <label class="form-label">Новый пароль</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="newPasswordInput" placeholder="Введите новый пароль (мин. 6 символов)" required minlength="6">
-                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPasswordInput')">️</button>
                         </div>
                         <div class="password-strength" id="passwordStrength"><div class="bar" id="strengthBar"></div></div>
                         <div class="password-hint" id="strengthText">Введите пароль для оценки надёжности</div>
@@ -193,12 +174,12 @@
                         <label class="form-label">Подтверждение пароля</label>
                         <div class="password-wrapper">
                             <input type="password" class="form-control" id="confirmPasswordInput" placeholder="Повторите новый пароль" required>
-                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">👁️</button>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPasswordInput')">️</button>
                         </div>
                         <div class="password-hint" id="confirmHint">Пароли должны совпадать</div>
                     </div>
 
-                    <button type="submit" class="login-btn" id="changeBtn">💾 Сохранить изменения</button>
+                    <button type="submit" class="login-btn" id="changeBtn">S Сохранить изменения</button>
                 </form>
 
                 <div class="login-footer" style="margin-top:12px;">
@@ -215,11 +196,11 @@
 // ПРОВЕРКА ЗАГРУЗКИ BCRYPTJS
 // ============================================================
 if (typeof dcodeIO === 'undefined' || typeof dcodeIO.bcrypt === 'undefined') {
-    console.error('❌ ОШИБКА: Библиотека bcryptjs не загрузилась!');
+    console.error('✗ ОШИБКА: Библиотека bcryptjs не загрузилась!');
     alert('Ошибка загрузки системы безопасности. Пожалуйста, обновите страницу.');
 } else {
     window.bcrypt = dcodeIO.bcrypt;
-    console.log('✅ bcryptjs успешно загружен');
+    console.log('✓ bcryptjs успешно загружен');
 }
 
 // ============================================================
@@ -228,7 +209,7 @@ if (typeof dcodeIO === 'undefined' || typeof dcodeIO.bcrypt === 'undefined') {
 const supabaseClient = window.Session ? window.Session.supabase() : null;
 
 if (!supabaseClient) {
-    console.warn('⚠️ Supabase клиент не доступен, создаём локально');
+    console.warn('! Supabase клиент не доступен, создаём локально');
     if (typeof window.supabaseClient === 'undefined') {
         window.supabaseClient = window.supabase.createClient(
             'https://selbolepupendprhixas.supabase.co',
@@ -240,7 +221,7 @@ if (!supabaseClient) {
     window.supabase = supabaseClient;
 }
 
-console.log('✅ Supabase готов к использованию');
+console.log('✓ Supabase готов к использованию');
 
 let tempUserId = null;
 let tempUserSessionVersion = null;
@@ -290,9 +271,9 @@ async function checkAuth() {
 
         // Если версия сессии изменилась - выходим из аккаунта
         if (data.session_version !== user.session_version) {
-            console.log('🔒 Сессия устарела! Выход из аккаунта...');
+            console.log('[X] Сессия устарела! Выход из аккаунта...');
             localStorage.removeItem('currentUser');
-            showError('🔒 Ваша сессия была завершена из-за смены пароля. Войдите заново.');
+            showError('[X] Ваша сессия была завершена из-за смены пароля. Войдите заново.');
             return false;
         }
 
@@ -330,7 +311,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 async function handleLogin(login, password) {
     try {
-        console.log('🔍 Поиск пользователя:', login);
+        console.log('Q Поиск пользователя:', login);
         
         const { data: user, error } = await window.supabase
             .from('users')
@@ -339,28 +320,28 @@ async function handleLogin(login, password) {
             .maybeSingle();
 
         if (error) {
-            console.error('❌ Ошибка запроса:', error);
-            showError('❌ Ошибка подключения к базе данных');
+            console.error('✗ Ошибка запроса:', error);
+            showError('✗ Ошибка подключения к базе данных');
             return false;
         }
 
         if (!user) {
-            console.error('❌ Пользователь не найден');
-            showError('❌ Неверный логин или пароль');
+            console.error('✗ Пользователь не найден');
+            showError('✗ Неверный логин или пароль');
             return false;
         }
 
-        console.log('✅ Пользователь найден:', user.login);
+        console.log('✓ Пользователь найден:', user.login);
 
         const isMatch = await window.bcrypt.compare(password, user.password_hash);
         
         if (!isMatch) {
-            console.error('❌ Пароль не совпадает');
-            showError('❌ Неверный логин или пароль');
+            console.error('✗ Пароль не совпадает');
+            showError('✗ Неверный логин или пароль');
             return false;
         }
 
-        console.log('✅ Пароль верный!');
+        console.log('✓ Пароль верный!');
 
         if (user.force_change) {
             tempUserId = user.id;
@@ -382,7 +363,7 @@ async function handleLogin(login, password) {
                 
                 if (emp && emp.full_name) fullName = emp.full_name;
             } catch (e) {
-                console.warn('⚠️ Не удалось получить ФИО сотрудника');
+                console.warn('! Не удалось получить ФИО сотрудника');
             }
         }
 
@@ -390,8 +371,8 @@ async function handleLogin(login, password) {
         return true;
 
     } catch (err) {
-        console.error('❌ Ошибка входа:', err);
-        showError('❌ Ошибка: ' + (err.message || 'Неизвестная ошибка'));
+        console.error('✗ Ошибка входа:', err);
+        showError('✗ Ошибка: ' + (err.message || 'Неизвестная ошибка'));
         return false;
     }
 }
@@ -409,7 +390,7 @@ function loginSuccess(user, fullName) {
     };
     localStorage.setItem('currentUser', JSON.stringify(userData));
     
-    console.log('✅ Вход выполнен, перенаправление на dashboard...');
+    console.log('✓ Вход выполнен, перенаправление на dashboard...');
     navigateTo('/dashboard');
 }
 
@@ -418,12 +399,12 @@ async function handleChangePassword() {
     const confirmPassword = document.getElementById('confirmPasswordInput').value;
 
     if (!newPassword || newPassword.length < 6) {
-        showChangeError('❌ Пароль должен содержать минимум 6 символов');
+        showChangeError('✗ Пароль должен содержать минимум 6 символов');
         return;
     }
 
     if (newPassword !== confirmPassword) {
-        showChangeError('❌ Пароли не совпадают');
+        showChangeError('✗ Пароли не совпадают');
         return;
     }
 
@@ -458,15 +439,15 @@ async function handleChangePassword() {
 
         if (error) throw error;
 
-        alert('✅ Пароль успешно изменён!');
-        alert('🔒 Для безопасности вы будете выведены со всех устройств.');
+        alert('✓ Пароль успешно изменён!');
+        alert('[X] Для безопасности вы будете выведены со всех устройств.');
         window.location.reload();
 
     } catch (err) {
-        console.error('❌ Ошибка смены пароля:', err);
-        showChangeError('❌ Ошибка при сохранении пароля');
+        console.error('✗ Ошибка смены пароля:', err);
+        showChangeError('✗ Ошибка при сохранении пароля');
     } finally {
-        changeBtn.innerHTML = '💾 Сохранить изменения';
+        changeBtn.innerHTML = 'S Сохранить изменения';
         changeBtn.disabled = false;
     }
 }
@@ -523,8 +504,8 @@ document.getElementById('confirmPasswordInput').addEventListener('input', functi
     const newPass = document.getElementById('newPasswordInput').value;
     const hint = document.getElementById('confirmHint');
     if (this.value.length > 0) {
-        if (this.value === newPass) { hint.textContent = '✅ Пароли совпадают'; hint.style.color = '#10B981'; } 
-        else { hint.textContent = '❌ Пароли не совпадают'; hint.style.color = '#EF4444'; }
+        if (this.value === newPass) { hint.textContent = '✓ Пароли совпадают'; hint.style.color = '#10B981'; } 
+        else { hint.textContent = '✗ Пароли не совпадают'; hint.style.color = '#EF4444'; }
     } else { hint.textContent = 'Пароли должны совпадать'; hint.style.color = '#94A3B8'; }
 });
 
@@ -532,7 +513,7 @@ document.getElementById('loginFormElement').addEventListener('submit', async fun
     e.preventDefault();
     const login = document.getElementById('loginInput').value.trim();
     const password = document.getElementById('passwordInput').value;
-    if (!login || !password) { showError('❌ Введите логин и пароль'); return; }
+    if (!login || !password) { showError('✗ Введите логин и пароль'); return; }
 
     const loginBtn = document.getElementById('loginBtn');
     loginBtn.innerHTML = '<span class="login-loader"></span> Вход...';
@@ -541,13 +522,13 @@ document.getElementById('loginFormElement').addEventListener('submit', async fun
     try {
         const success = await handleLogin(login, password);
         if (!success && !document.getElementById('changePasswordContainer').classList.contains('active')) {
-            loginBtn.innerHTML = '🔑 Войти';
+            loginBtn.innerHTML = 'K Войти';
             loginBtn.disabled = false;
         }
     } catch (err) {
         console.error('Ошибка:', err);
-        showError('❌ Ошибка при входе');
-        loginBtn.innerHTML = '🔑 Войти';
+        showError('✗ Ошибка при входе');
+        loginBtn.innerHTML = 'K Войти';
         loginBtn.disabled = false;
     }
 });
@@ -568,7 +549,7 @@ document.getElementById('logoutChangeBtn').addEventListener('click', function() 
     document.getElementById('changeError').classList.remove('show');
 });
 
-console.log('✅ Страница входа загружена');
+console.log('✓ Страница входа загружена');
 </script>
 
     <script src="/js/footer.js?v=3"></script>

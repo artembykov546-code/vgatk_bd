@@ -254,25 +254,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -287,7 +268,7 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title">✏️ Редактирование учащегося <small id="studentNameDisplay">загрузка...</small></h1>
+                <h1 class="page-title"><i class="fas fa-pen"></i> Редактирование учащегося <small id="studentNameDisplay">загрузка...</small></h1>
             </div>
             <a href="javascript:history.back()" class="btn btn-secondary">← Назад</a>
         </div>
@@ -299,7 +280,7 @@
 
                 <!-- ===== ОСНОВНЫЕ ДАННЫЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">📋 Основные данные</div>
+                    <div class="form-section-title">C Основные данные</div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -310,8 +291,8 @@
                             <label class="form-label">Пол <span class="required">*</span></label>
                             <select class="form-control" id="gender">
                                 <option value="">Выберите пол</option>
-                                <option value="Мужской">👨 Мужской</option>
-                                <option value="Женский">👩 Женский</option>
+                                <option value="Мужской"> Мужской</option>
+                                <option value="Женский"> Женский</option>
                             </select>
                         </div>
                     </div>
@@ -335,8 +316,8 @@
                             <label class="form-label">Гражданство</label>
                             <select class="form-control" id="citizenship">
                                 <option value="">Не указано</option>
-                                <option value="РБ">🇧🇾 РБ</option>
-                                <option value="РФ">🇷🇺 РФ</option>
+                                <option value="РБ"> РБ</option>
+                                <option value="РФ"> РФ</option>
                                 <option value="Другое">Другое</option>
                             </select>
                         </div>
@@ -355,7 +336,7 @@
 
                 <!-- ===== ОБРАЗОВАНИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">🎓 Образование</div>
+                    <div class="form-section-title">▸ Образование</div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -390,15 +371,15 @@
 
                 <!-- ===== КАРТОЧКИ АДРЕСОВ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">📍 Адреса</div>
+                    <div class="form-section-title"><i class="fas fa-map-marker-alt"></i> Адреса</div>
                     <div id="addressesContainer"></div>
-                    <button type="button" class="btn btn-primary btn-sm btn-add-address" onclick="addAddressCard()">➕ Добавить адрес</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-address" onclick="addAddressCard()"><i class="fas fa-plus"></i> Добавить адрес</button>
                     <div class="form-hint" style="margin-top:8px;">Добавьте адреса для учащегося (регистрации, проживания и т.д.)</div>
                 </div>
 
                 <!-- ===== УЧЁТ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">📊 Учёт</div>
+                    <div class="form-section-title">▤ Учёт</div>
                     <div class="form-group">
                         <label class="form-label">Виды учёта</label>
                         <div class="checkbox-group" id="accountingTypes">
@@ -415,7 +396,7 @@
 
                 <!-- ===== ЦЕЛЕВОЕ ОБУЧЕНИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">🎯 Целевое обучение</div>
+                    <div class="form-section-title"><i class="fas fa-bullseye"></i> Целевое обучение</div>
                     <div class="form-group">
                         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
                             <input type="checkbox" id="targetTraining" onchange="toggleTargetTraining()">
@@ -442,7 +423,7 @@
 
                 <!-- ===== ОБЩЕЖИТИЕ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">🏠 Общежитие</div>
+                    <div class="form-section-title"><i class="fas fa-home"></i> Общежитие</div>
                     <div class="form-group">
                         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
                             <input type="checkbox" id="livesInDorm" onchange="toggleDormitory()">
@@ -481,28 +462,28 @@
 
                 <!-- ===== СРЕДНИЙ БАЛЛ ПО КУРСАМ ===== -->
                 <div class="form-section" id="gradesSection">
-                    <div class="form-section-title">📊 Средний балл по курсам</div>
+                    <div class="form-section-title">▤ Средний балл по курсам</div>
                     <div id="gradesContainer"></div>
                 </div>
 
                 <!-- ===== РОДИТЕЛИ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">👨‍👩‍👦 Родители <span class="badge">необязательно</span></div>
+                    <div class="form-section-title">‍‍ Родители <span class="badge">необязательно</span></div>
                     <div id="parentsContainer"></div>
-                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addParent()">➕ Добавить родителя</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addParent()"><i class="fas fa-plus"></i> Добавить родителя</button>
                 </div>
 
                 <!-- ===== БРАТЬЯ/СЁСТРЫ ===== -->
                 <div class="form-section">
-                    <div class="form-section-title">👨‍👧‍👦 Братья и сёстры <span class="badge">необязательно</span></div>
+                    <div class="form-section-title">‍‍ Братья и сёстры <span class="badge">необязательно</span></div>
                     <div id="siblingsContainer"></div>
-                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addSibling()">➕ Добавить брата/сестру</button>
+                    <button type="button" class="btn btn-primary btn-sm btn-add-block" onclick="addSibling()"><i class="fas fa-plus"></i> Добавить брата/сестру</button>
                 </div>
 
                 <!-- ===== КНОПКИ ===== -->
                 <div class="form-actions">
                     <a href="javascript:history.back()" class="btn btn-secondary">Отмена</a>
-                    <button type="button" class="btn btn-success" id="saveStudentBtn">💾 Сохранить изменения</button>
+                    <button type="button" class="btn btn-success" id="saveStudentBtn">S Сохранить изменения</button>
                 </div>
 
             </form>
@@ -517,7 +498,7 @@
 var sb = null;
 var urlParams = new URLSearchParams(window.location.search);
 var studentId = urlParams.get('id');
-console.log('🔍 studentId из URL:', studentId);
+console.log('Q studentId из URL:', studentId);
 
 var currentUser = null;
 var parentCounter = 0;
@@ -546,7 +527,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -841,7 +822,7 @@ async function loadGroups(selectedId) {
             }
         });
     } catch (error) {
-        console.error('❌ Ошибка загрузки групп:', error);
+        console.error('✗ Ошибка загрузки групп:', error);
         select.innerHTML = '<option value="">— Ошибка загрузки —</option>';
     }
 }
@@ -970,7 +951,7 @@ function updateAccountingBlocks() {
         var data = existingData[type] || { start: '', end: '' };
         var html = 
             '<div class="accounting-block" data-type="' + type + '">' +
-                '<div class="block-header"><span class="block-title">📌 ' + type + '</span></div>' +
+                '<div class="block-header"><span class="block-title">▣ ' + type + '</span></div>' +
                 '<div class="form-row">' +
                     '<div class="form-group"><label class="form-label">Дата постановки на учёт</label><input type="date" class="form-control accounting-start" value="' + data.start + '"></div>' +
                     '<div class="form-group"><label class="form-label">Дата снятия с учёта</label><input type="date" class="form-control accounting-end" value="' + data.end + '"><div class="form-hint">Оставьте пустым, если учёт активен</div></div>' +
@@ -1328,9 +1309,9 @@ function getStatusBadge(status) {
     return 'status-graduated';
 }
 function getStatusText(status) {
-    if (status === 'active') return '✅ Активен';
-    if (status === 'expelled') return '❌ Отчислен';
-    return '🎓 Выпущен';
+    if (status === 'active') return '✓ Активен';
+    if (status === 'expelled') return '✗ Отчислен';
+    return '▸ Выпущен';
 }
 
 // ============================================================
@@ -1399,15 +1380,15 @@ function renderGradeFields(student, groupType) {
 // ============================================================
 async function loadStudentData() {
     if (!studentId) {
-        console.error('❌ ID учащегося не указан в URL');
+        console.error('✗ ID учащегося не указан в URL');
         document.getElementById('studentNameDisplay').textContent = 'ID не указан';
-        showToast('❌ ID учащегося не указан в URL', 'error');
+        showToast('✗ ID учащегося не указан в URL', 'error');
         setTimeout(function() { window.location.href = '/students/'; }, 2000);
         return;
     }
 
     try {
-        console.log('📥 Загрузка учащегося с ID:', studentId);
+        console.log('↓ Загрузка учащегося с ID:', studentId);
         var result = await sb
             .from('students')
             .select('*')
@@ -1415,20 +1396,20 @@ async function loadStudentData() {
             .single();
 
         if (result.error) {
-            console.error('❌ Ошибка запроса:', result.error);
+            console.error('✗ Ошибка запроса:', result.error);
             throw result.error;
         }
 
         var student = result.data;
         if (!student) {
-            console.error('❌ Учащийся не найден, ID:', studentId);
-            showToast('❌ Учащийся не найден', 'error');
+            console.error('✗ Учащийся не найден, ID:', studentId);
+            showToast('✗ Учащийся не найден', 'error');
             setTimeout(function() { window.location.href = '/students/'; }, 1500);
             return;
         }
 
         currentStudentData = student;
-        console.log('✅ Учащийся загружен:', student.full_name);
+        console.log('✓ Учащийся загружен:', student.full_name);
         document.getElementById('studentNameDisplay').textContent = student.full_name;
 
         document.getElementById('statusInfo').innerHTML = 
@@ -1481,7 +1462,7 @@ async function loadStudentData() {
             student.accounting_data.forEach(function(item) {
                 container.innerHTML += 
                     '<div class="accounting-block" data-type="' + item.type + '">' +
-                        '<div class="block-header"><span class="block-title">📌 ' + item.type + '</span></div>' +
+                        '<div class="block-header"><span class="block-title">▣ ' + item.type + '</span></div>' +
                         '<div class="form-row">' +
                             '<div class="form-group"><label class="form-label">Дата постановки на учёт</label><input type="date" class="form-control accounting-start" value="' + (item.start || '') + '"></div>' +
                             '<div class="form-group"><label class="form-label">Дата снятия с учёта</label><input type="date" class="form-control accounting-end" value="' + (item.end || '') + '"><div class="form-hint">Оставьте пустым, если учёт активен</div></div>' +
@@ -1537,8 +1518,8 @@ async function loadStudentData() {
         await loadParentsAndSiblings();
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки учащегося:', error);
-        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
+        console.error('✗ Ошибка загрузки учащегося:', error);
+        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -1582,7 +1563,7 @@ async function loadParentsAndSiblings() {
         }
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки родственников:', error);
+        console.error('✗ Ошибка загрузки родственников:', error);
     }
 }
 
@@ -1591,12 +1572,12 @@ async function loadParentsAndSiblings() {
 // ============================================================
 async function saveStudent() {
     if (!studentId) {
-        console.error('❌ studentId не определен');
-        showToast('❌ ID учащегося не определен', 'error');
+        console.error('✗ studentId не определен');
+        showToast('✗ ID учащегося не определен', 'error');
         return;
     }
 
-    console.log('💾 Начинаем сохранение учащегося с ID:', studentId);
+    console.log('S Начинаем сохранение учащегося с ID:', studentId);
 
     var fullName = document.getElementById('fullName').value.trim();
     var gender = document.getElementById('gender').value;
@@ -1692,9 +1673,9 @@ async function saveStudent() {
     });
 
     // ВАЛИДАЦИЯ
-    if (!fullName) { showToast('❌ Введите ФИО', 'error'); return; }
-    if (!gender) { showToast('❌ Выберите пол', 'error'); return; }
-    if (!groupId) { showToast('❌ Выберите группу', 'error'); return; }
+    if (!fullName) { showToast('✗ Введите ФИО', 'error'); return; }
+    if (!gender) { showToast('✗ Выберите пол', 'error'); return; }
+    if (!groupId) { showToast('✗ Выберите группу', 'error'); return; }
 
     // РОДИТЕЛИ
     var parentBlocks = document.querySelectorAll('.parent-block');
@@ -1778,11 +1759,11 @@ async function saveStudent() {
     console.log('📦 Данные для сохранения:', JSON.stringify(updateData, null, 2));
 
     var btn = document.getElementById('saveStudentBtn');
-    btn.innerHTML = '⏳ Сохранение...';
+    btn.innerHTML = '... Сохранение...';
     btn.disabled = true;
 
     try {
-        console.log('🔄 Обновление учащегося...');
+        console.log('R Обновление учащегося...');
         var updateResult = await sb
             .from('students')
             .update(updateData)
@@ -1790,18 +1771,18 @@ async function saveStudent() {
             .select();
 
         if (updateResult.error) {
-            console.error('❌ Ошибка обновления учащегося:', updateResult.error);
-            console.error('❌ Код ошибки:', updateResult.error.code);
-            console.error('❌ Сообщение:', updateResult.error.message);
-            if (updateResult.error.details) console.error('❌ Детали:', updateResult.error.details);
-            showToast('❌ Ошибка: ' + updateResult.error.message, 'error');
+            console.error('✗ Ошибка обновления учащегося:', updateResult.error);
+            console.error('✗ Код ошибки:', updateResult.error.code);
+            console.error('✗ Сообщение:', updateResult.error.message);
+            if (updateResult.error.details) console.error('✗ Детали:', updateResult.error.details);
+            showToast('✗ Ошибка: ' + updateResult.error.message, 'error');
             return;
         }
 
-        console.log('✅ Учащийся обновлен:', updateResult.data);
+        console.log('✓ Учащийся обновлен:', updateResult.data);
 
         // РОДИТЕЛИ
-        console.log('🔄 Обновление родителей...');
+        console.log('R Обновление родителей...');
         await sb.from('student_parents').delete().eq('student_id', studentId);
         for (var pi = 0; pi < parentData.length; pi++) {
             var p = parentData[pi];
@@ -1838,7 +1819,7 @@ async function saveStudent() {
                         .insert([p])
                         .select();
                     if (newParentResult.error) {
-                        console.warn('⚠️ Ошибка создания родителя:', newParentResult.error.message);
+                        console.warn('! Ошибка создания родителя:', newParentResult.error.message);
                         continue;
                     }
                     if (newParentResult.data && newParentResult.data.length > 0) parentId = newParentResult.data[0].id;
@@ -1849,12 +1830,12 @@ async function saveStudent() {
                         .insert([{ student_id: studentId, parent_id: parentId }]);
                 }
             } catch (err) {
-                console.warn('⚠️ Ошибка при обработке родителя:', err.message);
+                console.warn('! Ошибка при обработке родителя:', err.message);
             }
         }
 
         // БРАТЬЯ/СЁСТРЫ
-        console.log('🔄 Обновление братьев/сестер...');
+        console.log('R Обновление братьев/сестер...');
         await sb.from('student_siblings').delete().eq('student_id', studentId);
         for (var si = 0; si < siblingData.length; si++) {
             var s = siblingData[si];
@@ -1889,7 +1870,7 @@ async function saveStudent() {
                         .insert([s])
                         .select();
                     if (newSiblingResult.error) {
-                        console.warn('⚠️ Ошибка создания брата/сестры:', newSiblingResult.error.message);
+                        console.warn('! Ошибка создания брата/сестры:', newSiblingResult.error.message);
                         continue;
                     }
                     if (newSiblingResult.data && newSiblingResult.data.length > 0) siblingId = newSiblingResult.data[0].id;
@@ -1900,21 +1881,21 @@ async function saveStudent() {
                         .insert([{ student_id: studentId, sibling_id: siblingId }]);
                 }
             } catch (err) {
-                console.warn('⚠️ Ошибка при обработке брата/сестры:', err.message);
+                console.warn('! Ошибка при обработке брата/сестры:', err.message);
             }
         }
 
-        console.log('✅ Все данные сохранены!');
-        showToast('✅ Данные учащегося обновлены!', 'success');
+        console.log('✓ Все данные сохранены!');
+        showToast('✓ Данные учащегося обновлены!', 'success');
         setTimeout(function() {
             window.location.href = '/students/profile?id=' + studentId;
         }, 1000);
 
     } catch (error) {
-        console.error('❌ Ошибка сохранения:', error);
-        showToast('❌ Ошибка: ' + error.message, 'error');
+        console.error('✗ Ошибка сохранения:', error);
+        showToast('✗ Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = '💾 Сохранить изменения';
+        btn.innerHTML = 'S Сохранить изменения';
         btn.disabled = false;
     }
 }
@@ -1928,14 +1909,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
+            console.warn('! Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('❌ Не удалось получить клиент Supabase');
-        showToast('❌ Ошибка подключения к базе данных', 'error');
+        console.error('✗ Не удалось получить клиент Supabase');
+        showToast('✗ Ошибка подключения к базе данных', 'error');
         return;
     }
 

@@ -233,25 +233,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -267,15 +248,15 @@
 
         <div class="page-header">
             <div>
-                <h1 class="page-title">🎓 Архив студентов <small>выпущенные группы</small></h1>
+                <h1 class="page-title">▸ Архив студентов <small>выпущенные группы</small></h1>
             </div>
             <div class="header-actions">
                 <a href="/students/" class="btn btn-secondary">← Назад к группам</a>
-                <a href="/graduates/expelled" class="btn btn-danger">❌ Отчисленные</a>
-                <a href="/graduates/academic" class="btn btn-info">📚 Академ. отпуск</a>
-                <a href="/graduates/distribution" class="btn btn-distribution-highlight">📊 Распределение</a>
-                <button class="btn btn-export-pdf" id="exportPDFBtn">📄 PDF</button>
-                <button class="btn btn-export-doc" id="exportDOCBtn">📝 DOC</button>
+                <a href="/graduates/expelled" class="btn btn-danger"> Отчисленные</a>
+                <a href="/graduates/academic" class="btn btn-info"><i class="fas fa-book"></i> Академ. отпуск</a>
+                <a href="/graduates/distribution" class="btn btn-distribution-highlight">▤ Распределение</a>
+                <button class="btn btn-export-pdf" id="exportPDFBtn">P PDF</button>
+                <button class="btn btn-export-doc" id="exportDOCBtn">E DOC</button>
             </div>
         </div>
 
@@ -283,11 +264,11 @@
         <div class="stats-row" id="statsRow">
             <div class="stat-box" data-filter="graduated">
                 <div class="number" id="graduatedCount">0</div>
-                <div class="label">🎓 Выпускники</div>
+                <div class="label">▸ Выпускники</div>
             </div>
             <div class="stat-box" style="border-color: var(--primary-light);">
                 <div class="number" id="groupsCount" style="color: var(--primary-light);">0</div>
-                <div class="label">📁 Групп выпущено</div>
+                <div class="label">D Групп выпущено</div>
             </div>
         </div>
 
@@ -295,18 +276,18 @@
         <div class="filters-bar">
             <select id="typeFilter">
                 <option value="all">Все типы</option>
-                <option value="sso">🎓 ССО</option>
-                <option value="pto">🔧 ПТО</option>
+                <option value="sso">▸ ССО</option>
+                <option value="pto"> ПТО</option>
             </select>
             <select id="yearFilter">
                 <option value="all">Все годы</option>
             </select>
-            <input type="text" id="searchInput" placeholder="🔍 Поиск по названию группы...">
+            <input type="text" id="searchInput" placeholder="Q Поиск по названию группы...">
             <button class="btn btn-secondary" id="clearFiltersBtn">Сбросить</button>
         </div>
 
         <div id="groupsContainer">
-            <div class="empty-state"><span class="icon">⏳</span><h3>Загрузка...</h3></div>
+            <div class="empty-state"><span class="icon">...</span><h3>Загрузка...</h3></div>
         </div>
 
     </div>
@@ -336,7 +317,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -577,7 +558,7 @@ async function loadGroups() {
         if (filtered.length === 0) {
             container.innerHTML = 
                 '<div class="empty-state">' +
-                    '<span class="icon">🔍</span>' +
+                    '<span class="icon">Q</span>' +
                     '<h3>Ничего не найдено</h3>' +
                     '<p style="color:var(--text-muted);">Попробуйте изменить параметры фильтрации</p>' +
                 '</div>';
@@ -598,21 +579,21 @@ async function loadGroups() {
         }
 
         if (ssoGroups.length > 0) {
-            html += renderTypeSection(ssoGroups, 'ССО', '🎓');
+            html += renderTypeSection(ssoGroups, 'ССО', '▸');
         }
 
         container.innerHTML = html;
         loadYearsFilter(groupsWithStudents);
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки групп:', error);
+        console.error('✗ Ошибка загрузки групп:', error);
         container.innerHTML = 
             '<div class="empty-state">' +
-                '<span class="icon">❌</span>' +
+                '<span class="icon">✗</span>' +
                 '<h3>Ошибка загрузки</h3>' +
                 '<p style="color:var(--text-muted);">' + error.message + '</p>' +
             '</div>';
-        showToast('❌ Ошибка загрузки: ' + error.message, 'error');
+        showToast('✗ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
@@ -664,10 +645,10 @@ function renderTypeSection(groups, title, icon) {
 
             var statusBadges = '';
             if (g.graduated > 0) {
-                statusBadges += '<span style="color:var(--success-dark);font-weight:500;">🎓 ' + g.graduated + '</span> ';
+                statusBadges += '<span style="color:var(--success-dark);font-weight:500;">▸ ' + g.graduated + '</span> ';
             }
             if (g.expelled > 0) {
-                statusBadges += '<span style="color:var(--danger);font-weight:500;">❌ ' + g.expelled + '</span> ';
+                statusBadges += '<span style="color:var(--danger);font-weight:500;">✗ ' + g.expelled + '</span> ';
             }
             if (g.academic > 0) {
                 statusBadges += '<span style="color:var(--primary-light);font-weight:500;">📚 ' + g.academic + '</span> ';
@@ -691,7 +672,7 @@ function renderTypeSection(groups, title, icon) {
                         (period ? ' • ' + period : '') +
                     '</div>' +
                     specialtiesHtml +
-                    '<div class="group-students">👨‍🎓 ' + g.studentCount + ' студентов (' + statusBadges + ')</div>' +
+                    '<div class="group-students">👨‍▸ ' + g.studentCount + ' студентов (' + statusBadges + ')</div>' +
                     '<div class="group-footer">' +
                         (qualification ? '<span class="qualification-text">' + qualification + '</span>' : '<span class="qualification-text" style="color:var(--text-muted);">📦 В архиве</span>') +
                         '<div class="group-actions">' +
@@ -761,7 +742,7 @@ function toggleYear(header) {
 function bindExportPDF() {
     document.getElementById('exportPDFBtn').onclick = function() {
         if (allGroupsData.length === 0) {
-            showToast('❌ Нет данных для экспорта', 'error');
+            showToast('✗ Нет данных для экспорта', 'error');
             return;
         }
 
@@ -807,9 +788,9 @@ function bindExportPDF() {
                         '<div style="font-weight:700;font-size:13pt;">' + g.name + '</div>' +
                         '<div style="font-size:11pt;color:#555;">' + typeLabel + (period ? ' • ' + period : '') + '</div>' +
                         '<div style="font-size:11pt;color:#555;">' +
-                            '👨‍🎓 ' + g.studentCount + ' студентов' +
-                            (g.graduated > 0 ? ' • 🎓 ' + g.graduated : '') +
-                            (g.expelled > 0 ? ' • ❌ ' + g.expelled : '') +
+                            '👨‍▸ ' + g.studentCount + ' студентов' +
+                            (g.graduated > 0 ? ' • ▸ ' + g.graduated : '') +
+                            (g.expelled > 0 ? ' • ✗ ' + g.expelled : '') +
                             (g.academic > 0 ? ' • 📚 ' + g.academic : '') +
                         '</div>' +
                         '<div style="font-size:10pt;color:#666;">Специальность: ' + specialty + '</div>' +
@@ -840,9 +821,9 @@ function bindExportPDF() {
         };
 
         html2pdf().set(opt).from(content).save().then(function() {
-            showToast('✅ Отчёт сохранён в PDF');
+            showToast('✓ Отчёт сохранён в PDF');
         }).catch(function(error) {
-            showToast('❌ Ошибка создания PDF: ' + error.message, 'error');
+            showToast('✗ Ошибка создания PDF: ' + error.message, 'error');
         });
     };
 }
@@ -853,7 +834,7 @@ function bindExportPDF() {
 function bindExportDOC() {
     document.getElementById('exportDOCBtn').onclick = function() {
         if (allGroupsData.length === 0) {
-            showToast('❌ Нет данных для экспорта', 'error');
+            showToast('✗ Нет данных для экспорта', 'error');
             return;
         }
 
@@ -880,26 +861,7 @@ function bindExportDOC() {
                     '.footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #000; text-align: center; font-size: 11pt; }' +
                     '.total { font-weight: 700; margin-top: 8px; }' +
                 '</style>' +
-            '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
-</head>' +
+            '</head>' +
             '<body>';
 
         var yearMapDoc = {};
@@ -934,9 +896,9 @@ function bindExportDOC() {
                         '<div class="group-name">' + g.name + '</div>' +
                         '<div class="group-meta">' + typeLabel + (period ? ' • ' + period : '') + '</div>' +
                         '<div class="group-students">' +
-                            '👨‍🎓 ' + g.studentCount + ' студентов' +
-                            (g.graduated > 0 ? ' • 🎓 ' + g.graduated : '') +
-                            (g.expelled > 0 ? ' • ❌ ' + g.expelled : '') +
+                            '👨‍▸ ' + g.studentCount + ' студентов' +
+                            (g.graduated > 0 ? ' • ▸ ' + g.graduated : '') +
+                            (g.expelled > 0 ? ' • ✗ ' + g.expelled : '') +
                             (g.academic > 0 ? ' • 📚 ' + g.academic : '') +
                         '</div>' +
                         '<div class="group-specialty">Специальность: ' + specialty + '</div>' +
@@ -965,7 +927,7 @@ function bindExportDOC() {
         var blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
         var filename = 'Архив_студентов_' + dateStr.replace(/\./g, '-') + '.doc';
         saveAs(blob, filename);
-        showToast('✅ Отчёт сохранён в DOC');
+        showToast('✓ Отчёт сохранён в DOC');
     };
 }
 
@@ -997,14 +959,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
+            console.warn('! Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('❌ Не удалось получить клиент Supabase');
-        showToast('❌ Ошибка подключения к базе данных', 'error');
+        console.error('✗ Не удалось получить клиент Supabase');
+        showToast('✗ Ошибка подключения к базе данных', 'error');
         return;
     }
 

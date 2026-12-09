@@ -164,25 +164,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -297,19 +278,19 @@ function renderMainContent() {
         '<div class="page-header">' +
             '<div><h1 class="page-title">📨 Пригласительные коды <small>управление доступом</small></h1></div>' +
             '<div class="header-actions">' +
-                '<button class="btn btn-export-pdf" id="exportPdfBtn">📄 Экспорт в PDF</button>' +
+                '<button class="btn btn-export-pdf" id="exportPdfBtn">P Экспорт в PDF</button>' +
             '</div>' +
         '</div>' +
         '<div class="filters" id="filterContainer">' +
             '<button class="btn active" data-filter="all">Все</button>' +
-            '<button class="btn" data-filter="pending">⏳ Ожидают</button>' +
+            '<button class="btn" data-filter="pending">... Ожидают</button>' +
             '<button class="btn" data-filter="registered">🔐 Зарегистрированы</button>' +
         '</div>' +
         '<div class="search-bar">' +
-            '<input type="text" id="searchInput" placeholder="🔍 Поиск по ФИО..." autocomplete="off">' +
+            '<input type="text" id="searchInput" placeholder="Q Поиск по ФИО..." autocomplete="off">' +
             '<button class="btn btn-secondary" id="clearSearchBtn">Сбросить</button>' +
         '</div>' +
-        '<div id="inviteContainer"><div class="empty-state"><span class="icon">⏳</span><p>Загрузка...</p></div></div>';
+        '<div id="inviteContainer"><div class="empty-state"><span class="icon">...</span><p>Загрузка...</p></div></div>';
 
     document.querySelectorAll('.filters .btn').forEach(function(btn) {
         btn.onclick = function() {
@@ -339,7 +320,7 @@ function showAccessDenied() {
     container.innerHTML =
         '<div class="access-denied">' +
             '<img src="/images/other/forbidden.gif" alt="Доступ запрещён" class="lock-image" onerror="this.style.display=\'none\';this.parentElement.querySelector(\'.lock-fallback\').style.display=\'block\'">' +
-            '<div class="lock-fallback" style="display:none;font-size:120px;margin-bottom:16px;">🔒</div>' +
+            '<div class="lock-fallback" style="display:none;font-size:120px;margin-bottom:16px;">[X]</div>' +
             '<h1 class="denied-title">Доступ запрещён</h1>' +
             '<p class="denied-subtitle">У вас недостаточно прав для просмотра этой страницы</p>' +
             '<p class="denied-desc">Только пользователи с правами <strong>Администратора</strong> или <strong>Супер-Администратора</strong> имеют доступ к управлению пригласительными кодами.</p>' +
@@ -350,7 +331,7 @@ function showAccessDenied() {
 async function loadInvites() {
     if (!sb) {
         var container = document.getElementById('inviteContainer');
-        if (container) container.innerHTML = '<div class="empty-state"><span class="icon">❌</span><p>Ошибка подключения к базе данных</p></div>';
+        if (container) container.innerHTML = '<div class="empty-state"><span class="icon">✗</span><p>Ошибка подключения к базе данных</p></div>';
         return;
     }
     try {
@@ -384,7 +365,7 @@ async function loadInvites() {
         renderInvites();
     } catch (error) {
         var container2 = document.getElementById('inviteContainer');
-        if (container2) container2.innerHTML = '<div class="empty-state"><span class="icon">❌</span><p>Ошибка загрузки: ' + error.message + '</p></div>';
+        if (container2) container2.innerHTML = '<div class="empty-state"><span class="icon">✗</span><p>Ошибка загрузки: ' + error.message + '</p></div>';
     }
 }
 
@@ -426,10 +407,10 @@ function renderInvites() {
         var isUsed = invite.invite_used || invite.invite_status === 'expired';
 
         var statusClass = 'pending';
-        var statusLabel = '⏳ Ожидает';
+        var statusLabel = '... Ожидает';
 
         if (isRegistered) { statusClass = 'registered'; statusLabel = '🔐 Зарегистрирован'; }
-        else if (isUsed) { statusClass = 'used'; statusLabel = '✅ Использован'; }
+        else if (isUsed) { statusClass = 'used'; statusLabel = '✓ Использован'; }
 
         var registrationUrl = window.location.origin + '/register/?code=' + invite.invite_code;
         var codeHtml = '';
@@ -437,15 +418,15 @@ function renderInvites() {
         var categoryDisplay = categoryLabels[invite.category] || invite.category || 'Другие';
 
         if (isRegistered) {
-            codeHtml = '<div style="background:#D1FAE5;padding:6px 12px;border-radius:var(--border-radius);text-align:center;margin:8px 0;border:2px solid var(--success);"><span style="color:var(--success-dark);font-weight:600;">✅ Пользователь уже зарегистрирован</span></div>';
+            codeHtml = '<div style="background:#D1FAE5;padding:6px 12px;border-radius:var(--border-radius);text-align:center;margin:8px 0;border:2px solid var(--success);"><span style="color:var(--success-dark);font-weight:600;">✓ Пользователь уже зарегистрирован</span></div>';
             actionsHtml = '<div style="margin:4px 0;"><span class="user-login">👤 ' + invite.login + '</span></div>' +
-                '<button class="btn btn-danger btn-xs" onclick="resetUserCredentials(\'' + invite.id + '\', \'' + (invite.full_name || '').replace(/'/g, "\\'") + '\')">🔄 Сбросить доступ</button>';
+                '<button class="btn btn-danger btn-xs" onclick="resetUserCredentials(\'' + invite.id + '\', \'' + (invite.full_name || '').replace(/'/g, "\\'") + '\')">R Сбросить доступ</button>';
         } else {
             codeHtml = '<div class="code">' + invite.invite_code + '</div>';
             if (!isUsed) {
-                actionsHtml = '<button class="btn btn-info btn-xs" onclick="copyCode(\'' + invite.invite_code + '\')">📋 Копировать</button>';
+                actionsHtml = '<button class="btn btn-info btn-xs" onclick="copyCode(\'' + invite.invite_code + '\')">C Копировать</button>';
             } else {
-                actionsHtml = '<button class="btn btn-info btn-xs" onclick="copyCode(\'' + invite.invite_code + '\')">📋 Копировать</button>' +
+                actionsHtml = '<button class="btn btn-info btn-xs" onclick="copyCode(\'' + invite.invite_code + '\')">C Копировать</button>' +
                     '<span style="font-size:11px;color:var(--text-muted);">Код использован</span>';
             }
         }
@@ -470,9 +451,9 @@ function renderInvites() {
 
 function copyCode(code) {
     if (navigator.clipboard) {
-        navigator.clipboard.writeText(code).then(function() { showToast('✅ Код скопирован!', 'success'); })
-        .catch(function() { showToast('❌ Не удалось скопировать', 'error'); });
-    } else { showToast('❌ Копирование не поддерживается', 'error'); }
+        navigator.clipboard.writeText(code).then(function() { showToast('✓ Код скопирован!', 'success'); })
+        .catch(function() { showToast('✗ Не удалось скопировать', 'error'); });
+    } else { showToast('✗ Копирование не поддерживается', 'error'); }
 }
 
 async function resetUserCredentials(userId, fullName) {
@@ -483,9 +464,9 @@ async function resetUserCredentials(userId, fullName) {
         var newInviteCode = part1 + '-' + part2;
         var result = await sb.from('users').update({ login: null, password_hash: null, invite_code: newInviteCode, invite_used: false, invite_status: 'pending', active_session_id: null }).eq('id', userId);
         if (result.error) throw result.error;
-        showToast('✅ Доступ сброшен! Новый код: ' + newInviteCode, 'success');
+        showToast('✓ Доступ сброшен! Новый код: ' + newInviteCode, 'success');
         await loadInvites();
-    } catch (error) { showToast('❌ Ошибка: ' + error.message, 'error'); }
+    } catch (error) { showToast('✗ Ошибка: ' + error.message, 'error'); }
 }
 
 // ============================================================
@@ -495,7 +476,7 @@ function exportToPDF() {
     var filtered = getFilteredInvites();
 
     if (!filtered || filtered.length === 0) {
-        showToast('❌ Нет данных для экспорта', 'error');
+        showToast('✗ Нет данных для экспорта', 'error');
         return;
     }
 
@@ -541,18 +522,18 @@ function exportToPDF() {
 
     var btn = document.getElementById('exportPdfBtn');
     var orig = btn.innerHTML;
-    btn.innerHTML = '⏳ ...';
+    btn.innerHTML = '... ...';
     btn.disabled = true;
 
     html2pdf().set(opt).from(content).save().then(function() {
         btn.innerHTML = orig;
         btn.disabled = false;
-        showToast('✅ PDF готов');
+        showToast('✓ PDF готов');
     }).catch(function(error) {
         console.error(error);
         btn.innerHTML = orig;
         btn.disabled = false;
-        showToast('❌ Ошибка PDF: ' + error.message, 'error');
+        showToast('✗ Ошибка PDF: ' + error.message, 'error');
     });
 }
 
@@ -572,7 +553,7 @@ async function init() {
         try { var sessionOk = await window.Session.init(); if (sessionOk === false) return; } catch (e) {}
     }
     sb = getSupabaseClient();
-    if (!sb) { showToast('❌ Ошибка подключения к базе данных', 'error'); return; }
+    if (!sb) { showToast('✗ Ошибка подключения к базе данных', 'error'); return; }
     waitForHeaderAndSidebar(function() { bindHeaderButtons(); loadUser(); });
 }
 

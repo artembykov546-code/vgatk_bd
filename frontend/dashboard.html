@@ -398,25 +398,6 @@
         });
       }
     </script>
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -434,29 +415,29 @@
         <!-- ===== ЗАГОЛОВОК ===== -->
         <div class="page-header">
             <div>
-                <h1 class="page-title">🏠 Главная <small>панель управления</small></h1>
+                <h1 class="page-title"><i class="fas fa-home"></i> Главная <small>панель управления</small></h1>
             </div>
         </div>
 
         <!-- ===== ОСНОВНАЯ СТАТИСТИКА ===== -->
         <div class="stats-grid">
             <div class="stat-card">
-                <span class="icon">👨‍🏫</span>
+                <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
                 <div class="number" id="employeesCount">0</div>
                 <div class="label">Сотрудников</div>
             </div>
             <div class="stat-card">
-                <span class="icon">👨‍🎓</span>
+                <span class="icon">‍▸</span>
                 <div class="number" id="studentsCount">0</div>
                 <div class="label">Учащихся</div>
             </div>
             <div class="stat-card">
-                <span class="icon">📚</span>
+                <span class="icon"><i class="fas fa-book"></i></span>
                 <div class="number" id="groupsCount">0</div>
                 <div class="label">Групп</div>
             </div>
             <div class="stat-card">
-                <span class="icon">🎓</span>
+                <span class="icon">▸</span>
                 <div class="number" id="graduatesCount">0</div>
                 <div class="label">Выпускников</div>
             </div>
@@ -464,42 +445,42 @@
 
         <!-- ===== БЫСТРЫЙ ДОСТУП ===== -->
         <div class="section-title">
-            📋 Быстрый доступ
+            C Быстрый доступ
             <span class="count-badge">меню</span>
         </div>
         <div class="menu-grid">
             <a href="/employees/" class="menu-card">
-                <span class="icon">👨‍🏫</span>
+                <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
                 <div class="label">Сотрудники</div>
                 <div class="desc">Управление персоналом</div>
             </a>
             <a href="/students/" class="menu-card">
-                <span class="icon">👨‍🎓</span>
+                <span class="icon">‍▸</span>
                 <div class="label">Учащиеся</div>
                 <div class="desc">Управление учащимися</div>
             </a>
             <a href="/graduates/" class="menu-card">
-                <span class="icon">🎓</span>
+                <span class="icon">▸</span>
                 <div class="label">Выпускники</div>
                 <div class="desc">Архив выпускников</div>
             </a>
             <a href="/reports/" class="menu-card">
-                <span class="icon">📊</span>
+                <span class="icon">▤</span>
                 <div class="label">Отчёты</div>
                 <div class="desc">Генерация отчётов</div>
             </a>
             <a href="/invites/" class="menu-card">
-                <span class="icon">📨</span>
+                <span class="icon"></span>
                 <div class="label">Пригласительные<br>коды</div>
                 <div class="desc">Управление доступом</div>
             </a>
             <a href="/support/" class="menu-card">
-                <span class="icon">✉️</span>
+                <span class="icon"><i class="fas fa-envelope"></i></span>
                 <div class="label">Обратная связь</div>
                 <div class="desc">Сообщения</div>
             </a>
             <a href="/profile/" class="menu-card">
-                <span class="icon">⚙️</span>
+                <span class="icon"><i class="fas fa-cog"></i></span>
                 <div class="label">Профиль</div>
                 <div class="desc"></div>
             </a>
@@ -508,14 +489,14 @@
         <!-- ===== СКАЧАТЬ ПРИЛОЖЕНИЕ ===== -->
         <!-- ===== БАННЕРЫ 100px ===== -->
         <div class="section-title" style="margin-top:12px;">
-            🌐 Полезные ссылки
+             Полезные ссылки
             <span class="count-badge">сайты</span>
         </div>
         <div class="banners-grid">
             <!-- Официальный сайт -->
             <a href="https://vgptksp.vitebsk.by/" target="_blank" class="banner-card">
                 <img src="/images/banners/official-site.png" alt="Официальный сайт" class="banner-img" onerror="this.style.display='none';this.parentElement.querySelector('.banner-img-placeholder').style.display='flex'">
-                <div class="banner-img-placeholder" style="display:none;">🏛️</div>
+                <div class="banner-img-placeholder" style="display:none;"><i class="fas fa-university"></i></div>
                 <div class="banner-body">
                     <div class="banner-title">Официальный сайт</div>
                     <div class="banner-desc">vgptksp.vitebsk.by</div>
@@ -524,7 +505,7 @@
             <!-- Вторичный сайт -->
             <a href="https://vgatk.schools.by/" target="_blank" class="banner-card">
                 <img src="/images/banners/secondary-site.png" alt="Вторичный сайт" class="banner-img" onerror="this.style.display='none';this.parentElement.querySelector('.banner-img-placeholder').style.display='flex'">
-                <div class="banner-img-placeholder" style="display:none;">📚</div>
+                <div class="banner-img-placeholder" style="display:none;"><i class="fas fa-book"></i></div>
                 <div class="banner-body">
                     <div class="banner-title">Вторичный сайт</div>
                     <div class="banner-desc">vgatk.schools.by</div>
@@ -533,14 +514,14 @@
         </div>
 
         <div class="section-title" style="margin-top:12px;">
-            📱 Мессенджеры
+             Мессенджеры
             <span class="count-badge">Соц.сети</span>
         </div>
         <div class="banners-grid">        
             <!-- Telegram -->
             <a href="https://t.me/vgatk" target="_blank" class="banner-card">
                 <img src="/images/banners/telegram.png" alt="telegram" class="banner-img" onerror="this.style.display='none';this.parentElement.querySelector('.banner-img-placeholder').style.display='flex'">
-                <div class="banner-img-placeholder" style="display:none;">✈️</div>
+                <div class="banner-img-placeholder" style="display:none;">️</div>
                 <div class="banner-body">
                     <div class="banner-title">Telegram</div>
                     <div class="banner-desc">@vgatk</div>
@@ -549,7 +530,7 @@
             <!-- Instagram -->
             <a href="https://www.instagram.com/vgatk_official/" target="_blank" class="banner-card">
                 <img src="/images/banners/instagram.png" alt="instagram" class="banner-img" onerror="this.style.display='none';this.parentElement.querySelector('.banner-img-placeholder').style.display='flex'">
-                <div class="banner-img-placeholder" style="display:none;">📷</div>
+                <div class="banner-img-placeholder" style="display:none;"></div>
                 <div class="banner-body">
                     <div class="banner-title">Instagram</div>
                     <div class="banner-desc">@vgatk_official</div>
@@ -558,7 +539,7 @@
             <!-- VK -->
             <a href="https://vk.ru/vgptk_sp" target="_blank" class="banner-card">
                 <img src="/images/banners/vk.png" alt="vk" class="banner-img" onerror="this.style.display='none';this.parentElement.querySelector('.banner-img-placeholder').style.display='flex'">
-                <div class="banner-img-placeholder" style="display:none;">💬</div>
+                <div class="banner-img-placeholder" style="display:none;">...</div>
                 <div class="banner-body">
                     <div class="banner-title">VKontakte</div>
                     <div class="banner-desc">vgptk_sp</div>
@@ -572,13 +553,13 @@
 <!-- ===== МОДАЛЬНОЕ ОКНО ЗАВЕРШЕНИЯ СЕССИИ ===== -->
 <div class="session-modal-overlay" id="sessionModal">
     <div class="session-modal">
-        <span class="modal-icon">🔒</span>
+        <span class="modal-icon">[X]</span>
         <h2 class="modal-title">Сессия завершена</h2>
         <p class="modal-desc">
             Ваша сессия была завершена, так как вы вошли на другом устройстве<br>
             или был изменён пароль.
         </p>
-        <button class="btn-login" onclick="window.location.href='/'">🔑 Войти заново</button>
+        <button class="btn-login" onclick="window.location.href='/'">K Войти заново</button>
     </div>
 </div>
 
@@ -647,7 +628,7 @@ async function loadEmployeeInfo() {
             }
         }
     } catch (error) {
-        console.error('❌ Ошибка загрузки информации о сотруднике:', error);
+        console.error('✗ Ошибка загрузки информации о сотруднике:', error);
     }
 }
 
@@ -702,7 +683,7 @@ async function loadDormStatistics() {
         document.getElementById('dormRoomB').textContent = roomB;
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки статистики общежития:', error);
+        console.error('✗ Ошибка загрузки статистики общежития:', error);
     }
 }
 
@@ -712,7 +693,7 @@ async function loadDormStatistics() {
 async function loadStats() {
     const sb = window.Session.supabase();
     if (!sb) {
-        console.error('❌ Supabase клиент не доступен');
+        console.error('✗ Supabase клиент не доступен');
         return;
     }
     
@@ -754,7 +735,7 @@ async function loadStats() {
         document.getElementById('graduatesCount').textContent = gradCount || 0;
 
     } catch (error) {
-        console.error('❌ Ошибка загрузки статистики:', error);
+        console.error('✗ Ошибка загрузки статистики:', error);
     }
 }
 
@@ -826,16 +807,16 @@ async function initDashboard() {
     // 5. Загружаем основную статистику
     try {
         await loadStats();
-        console.log('✅ Статистика загружена');
+        console.log('✓ Статистика загружена');
     } catch (error) {
-        console.error('❌ Ошибка загрузки статистики:', error);
+        console.error('✗ Ошибка загрузки статистики:', error);
     }
     
     // 6. Запускаем автообновление
     startAutoRefresh();
     isInitialized = true;
     
-    console.log('✅ Дашборд успешно загружен');
+    console.log('✓ Дашборд успешно загружен');
 }
 
 // Запускаем при загрузке страницы
@@ -849,7 +830,7 @@ if (document.readyState === 'loading') {
 // ОБРАБОТКА ОШИБОК И ЭКСПОРТ ДЛЯ ОТЛАДКИ
 // ============================================================
 window.addEventListener('error', function(e) {
-    console.error('❌ Ошибка на странице:', e.message);
+    console.error('✗ Ошибка на странице:', e.message);
 });
 
 window.__dashboard = {
@@ -860,7 +841,7 @@ window.__dashboard = {
     employee: () => currentEmployee
 };
 
-console.log('✅ Дашборд готов к работе. Используйте window.__dashboard для отладки');
+console.log('✓ Дашборд готов к работе. Используйте window.__dashboard для отладки');
 
 // ============================================================
 // СКРЫТИЕ КНОПКИ СКАЧИВАНИЯ В ELECTRON
@@ -970,7 +951,7 @@ console.log('✅ Дашборд готов к работе. Используйт
         .then(function(r) { return r.json(); })
         .then(function(data) {
             if (data && data.tag_name) {
-                if (info) info.textContent = '✅ Доступна последняя версия';
+                if (info) info.textContent = '✓ Доступна последняя версия';
                 if (ver)  ver.textContent  = 'Версия: ' + data.tag_name + ' (с GitHub)';
             } else {
                 if (info) info.textContent = '';
@@ -984,5 +965,11 @@ console.log('✅ Дашборд готов к работе. Используйт
 })();
 </script>
     <script src="/js/footer.js?v=3"></script>
+
+
+
+
+
+
 </body>
 </html>

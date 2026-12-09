@@ -78,25 +78,6 @@
     </style>
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#1E3A8A">
-    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
-    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        if (typeof twemoji !== 'undefined') {
-          twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
-          // Подмена динамически добавляемых эмодзи
-          if (window.MutationObserver) {
-            new MutationObserver(function(mutations) {
-              mutations.forEach(function(m) {
-                m.addedNodes.forEach(function(node) {
-                  if (node.nodeType === 1) twemoji.parse(node, { folder: 'svg', ext: '.svg' });
-                });
-              });
-            }).observe(document.body, { childList: true, subtree: true });
-          }
-        }
-      });
-    </script>
 </head>
 <body>
 
@@ -111,7 +92,7 @@
     <div class="page-container">
         <div class="page-header">
             <div>
-                <h1 class="page-title">📝 Создание группы <small>новая учебная группа</small></h1>
+                <h1 class="page-title">E Создание группы <small>новая учебная группа</small></h1>
             </div>
             <a href="/students/" class="btn btn-secondary">← Назад к группам</a>
         </div>
@@ -119,7 +100,7 @@
         <div class="form-card">
             <!-- ОСНОВНЫЕ ДАННЫЕ ГРУППЫ -->
             <div class="form-section">
-                <div class="form-section-title">📋 Основные данные</div>
+                <div class="form-section-title">C Основные данные</div>
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Название группы <span class="required">*</span></label>
@@ -128,8 +109,8 @@
                     <div class="form-group">
                         <label class="form-label">Тип <span class="required">*</span></label>
                         <select class="form-control" id="groupType" required>
-                            <option value="pto">🔧 ПТО</option>
-                            <option value="sso">🎓 ССО</option>
+                            <option value="pto"> ПТО</option>
+                            <option value="sso">▸ ССО</option>
                         </select>
                     </div>
                 </div>
@@ -147,27 +128,27 @@
 
             <!-- СПЕЦИАЛЬНОСТИ (ТЕГИ) -->
             <div class="form-section">
-                <div class="form-section-title">🎯 Специальности</div>
+                <div class="form-section-title"><i class="fas fa-bullseye"></i> Специальности</div>
                 <div class="tag-list" id="specialtyList"><span class="empty-tags">Нет добавленных специальностей</span></div>
                 <div class="tag-input-group">
                     <input type="text" id="specialtyInput" placeholder="Введите специальность..." onkeydown="if(event.key==='Enter'){event.preventDefault();addSpecialty();}">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="addSpecialty()">➕ Добавить</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="addSpecialty()"><i class="fas fa-plus"></i> Добавить</button>
                 </div>
             </div>
 
             <!-- КВАЛИФИКАЦИИ (ТЕГИ) -->
             <div class="form-section">
-                <div class="form-section-title">📜 Квалификации</div>
+                <div class="form-section-title"> Квалификации</div>
                 <div class="tag-list" id="qualificationList"><span class="empty-tags">Нет добавленных квалификаций</span></div>
                 <div class="tag-input-group">
                     <input type="text" id="qualificationInput" placeholder="Введите квалификацию..." onkeydown="if(event.key==='Enter'){event.preventDefault();addQualification();}">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="addQualification()">➕ Добавить</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="addQualification()"><i class="fas fa-plus"></i> Добавить</button>
                 </div>
             </div>
 
             <!-- КУРАТОРЫ -->
             <div class="form-section">
-                <div class="form-section-title">👨‍🏫 Кураторы</div>
+                <div class="form-section-title"><i class="fas fa-chalkboard-teacher"></i> Кураторы</div>
                 <div class="form-hint" style="margin-bottom:12px;">Чтобы добавить куратора, перейдите на вкладку «Сотрудники», выберите преподавателя и назначьте ему эту группу.</div>
                 <div id="curatorsContainer" class="staff-list">
                     <div class="empty-staff">Загрузка...</div>
@@ -176,7 +157,7 @@
 
             <!-- МАСТЕРА ПО -->
             <div class="form-section" id="mastersSection">
-                <div class="form-section-title">🔧 Мастера ПО <span style="font-weight:400;font-size:13px;color:var(--text-muted);">(только для ПТО)</span></div>
+                <div class="form-section-title"> Мастера ПО <span style="font-weight:400;font-size:13px;color:var(--text-muted);">(только для ПТО)</span></div>
                 <div class="form-hint" style="margin-bottom:12px;">Чтобы добавить мастера ПО, перейдите на вкладку «Сотрудники», выберите мастера и назначьте ему эту группу.</div>
                 <div id="mastersContainer" class="staff-list">
                     <div class="empty-staff">Загрузка...</div>
@@ -185,7 +166,7 @@
 
             <div class="form-actions">
                 <a href="/students/" class="btn btn-secondary">Отмена</a>
-                <button type="button" class="btn btn-success" id="saveGroupBtn">✅ Создать группу</button>
+                <button type="button" class="btn btn-success" id="saveGroupBtn"> Создать группу</button>
             </div>
         </div>
     </div>
@@ -215,7 +196,7 @@ function waitForHeaderAndSidebar(callback, attempts) {
         return;
     }
     if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
+        console.warn('! Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
         callback();
         return;
     }
@@ -313,9 +294,9 @@ function showToast(message, type, duration) {
     toast.className = 'toast-notification toast-' + type;
     
     var icons = {
-        success: '✅',
-        error: '❌',
-        warning: '⚠️',
+        success: '✓',
+        error: '✗',
+        warning: '!',
         info: 'ℹ️'
     };
     
@@ -509,17 +490,17 @@ async function saveGroup() {
 
         if (result.error) throw result.error;
 
-        showToast('✅ Группа "' + name + '" успешно создана!', 'success', 5000);
+        showToast('✓ Группа "' + name + '" успешно создана!', 'success', 5000);
         
         setTimeout(function() {
             window.location.href = '/students/';
         }, 1500);
 
     } catch (error) {
-        console.error('❌ Ошибка создания группы:', error);
+        console.error('✗ Ошибка создания группы:', error);
         showToast('Ошибка: ' + error.message, 'error');
     } finally {
-        btn.innerHTML = '✅ Создать группу';
+        btn.innerHTML = '✓ Создать группу';
         btn.disabled = false;
     }
 }
@@ -551,14 +532,14 @@ async function init() {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
         } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
+            console.warn('! Session.init() ошибка:', e);
         }
     }
 
     sb = getSupabaseClient();
     if (!sb) {
-        console.error('❌ Не удалось получить клиент Supabase');
-        showToast('❌ Ошибка подключения к базе данных', 'error');
+        console.error('✗ Не удалось получить клиент Supabase');
+        showToast('✗ Ошибка подключения к базе данных', 'error');
         return;
     }
 
