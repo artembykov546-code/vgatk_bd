@@ -207,21 +207,7 @@ a {
 /* ============================================================
    SIDEBAR (БОКОВОЕ МЕНЮ) — ЕДИНЫЙ ДЛЯ ВСЕХ СТРАНИЦ
    ============================================================ */
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: var(--header-height);
-    width: var(--sidebar-width);
-    height: calc(100vh - var(--header-height));
-    background: var(--bg-card);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 20px 0;
-    overflow-y: auto;
-    z-index: 90;
-    border-right: 1px solid var(--border);
-    box-shadow: 4px 0 20px rgba(59, 130, 246, 0.08);
-}
+
 
 .sidebar-nav {
     list-style: none;
@@ -1162,12 +1148,7 @@ a {
         height: 32px;
     }
 
-    .sidebar {
-        transform: translateX(-100%);
-        width: 280px;
-        top: var(--header-height);
-        height: calc(100vh - var(--header-height));
-    }
+    
 
     .sidebar.open {
         transform: translateX(0);
@@ -1405,14 +1386,7 @@ img.emoji {
 .sidebar::-webkit-scrollbar-track { background: transparent; }
 
 /* ===== sidebar-scroll-v2: прокрутка бокового меню ===== */
-.sidebar {
-    max-height: calc(100vh - 70px) !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    padding-bottom: 16px !important;
-    scrollbar-width: thin;
-    scrollbar-color: #CBD5E1 transparent;
-}
+
 .sidebar nav,
 .sidebar .sidebar-inner,
 .sidebar .menu,
