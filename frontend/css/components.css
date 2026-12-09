@@ -1429,3 +1429,43 @@ img.emoji {
     padding-bottom: 24px;
     min-height: calc(100vh - 70px);
 }
+
+/* ===== footer-layout-v3 ===== */
+
+/* боковое меню: скролл внутри своей области */
+.sidebar {
+    height: calc(100vh - 70px);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+    padding-bottom: 24px !important;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* контент: снизу запас, чтобы ничего не упиралось в панель задач */
+.main-content {
+    padding-bottom: 40px !important;
+    min-height: calc(100vh - 70px);
+    box-sizing: border-box;
+}
+
+/* сам футер */
+.site-footer {
+    margin-top: 28px;
+    padding: 18px 16px 26px;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.9;
+    border-top: 1px solid var(--border, #E2E8F0);
+    background: transparent;
+}
+.site-footer a { color: #2563EB; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* страница целиком не должна уходить под панель задач */
+html, body { min-height: 100%; }
