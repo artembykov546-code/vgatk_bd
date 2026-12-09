@@ -575,7 +575,7 @@ function showToast(msg, type) {
     if (existing) existing.remove();
     var toast = document.createElement('div');
     toast.className = 'toast-notification toast-' + type;
-    toast.innerHTML = '<span class="toast-close" onclick="this.parentElement.remove()">×</span>' + msg;
+    toast.innerHTML = '<span class="toast-close" onclick="this.parentElement.remove()">×<\/span>' + msg;
     document.body.appendChild(toast);
     setTimeout(function() { if (toast.parentElement) toast.remove(); }, 5000);
 }
@@ -651,7 +651,7 @@ function getTypeLabel(type) {
 function highlightText(text, query) {
     if (!query || !text) return text;
     var regex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-    return text.replace(regex, '<span class="highlight">$1</span>');
+    return text.replace(regex, '<span class="highlight">$1<\/span>');
 }
 
 // ============================================================
@@ -661,7 +661,7 @@ async function loadGroups() {
     var select = document.getElementById('groupSelect');
     
     if (!sb) {
-        select.innerHTML = '<option value="">— Ошибка подключения —</option>';
+        select.innerHTML = '<option value="">— Ошибка подключения —<\/option>';
         showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
@@ -698,11 +698,11 @@ async function loadGroups() {
             filteredGroups = groups;
         }
 
-        select.innerHTML = '<option value="">— Выберите группу —</option>';
+        select.innerHTML = '<option value="">— Выберите группу —<\/option>';
         if (filteredGroups.length > 0) {
             filteredGroups.forEach(function(g) {
                 var typeLabel = getTypeLabel(g.type || 'pto');
-                select.innerHTML += '<option value="' + g.id + '">' + g.name + ' (' + typeLabel + ')</option>';
+                select.innerHTML += '<option value="' + g.id + '">' + g.name + ' (' + typeLabel + ')<\/option>';
             });
         } else {
             var allGroupsResult = await sb
@@ -715,10 +715,10 @@ async function loadGroups() {
             if (allGroups.length > 0) {
                 allGroups.forEach(function(g) {
                     var typeLabel = getTypeLabel(g.type || 'pto');
-                    select.innerHTML += '<option value="' + g.id + '">' + g.name + ' (' + typeLabel + ')</option>';
+                    select.innerHTML += '<option value="' + g.id + '">' + g.name + ' (' + typeLabel + ')<\/option>';
                 });
             } else {
-                select.innerHTML = '<option value="">— Нет доступных групп —</option>';
+                select.innerHTML = '<option value="">— Нет доступных групп —<\/option>';
             }
         }
 
@@ -736,7 +736,7 @@ async function loadGroups() {
 
     } catch (error) {
         console.error('❌ Ошибка загрузки групп:', error);
-        select.innerHTML = '<option value="">— Ошибка загрузки —</option>';
+        select.innerHTML = '<option value="">— Ошибка загрузки —<\/option>';
         showToast('❌ Ошибка загрузки групп: ' + error.message, 'error');
     }
 }
@@ -756,7 +756,7 @@ async function loadDistribution() {
         document.getElementById('groupInfoCard').style.display = 'none';
         document.getElementById('tableContainer').style.display = 'none';
         document.getElementById('signatureBlock').style.display = 'none';
-        document.getElementById('tableBody').innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><p>Выберите группу для просмотра распределения</p></div></td></tr>';
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>Выберите группу для просмотра распределения<\/p><\/div><\/td><\/tr>';
         return;
     }
 
@@ -883,7 +883,7 @@ function renderTable(distributions) {
     document.getElementById('filteredCount').textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
 
     if (!filtered || filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><p>' + (searchQuery ? 'Ничего не найдено по вашему запросу' : 'Нет данных о распределении') + '</p></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>' + (searchQuery ? 'Ничего не найдено по вашему запросу' : 'Нет данных о распределении') + '<\/p><\/div><\/td><\/tr>';
         return;
     }
 
@@ -895,17 +895,17 @@ function renderTable(distributions) {
 
         html += 
             '<tr>' +
-                '<td>' + (i + 1) + '.</td>' +
-                '<td><span class="student-name">' + fullName + '</span></td>' +
+                '<td>' + (i + 1) + '.<\/td>' +
+                '<td><span class="student-name">' + fullName + '<\/span><\/td>' +
                 '<td>' +
-                    (hasOrg ? '<span class="org-name">' + d.organization_name + '</span>' : '<span class="empty-org">' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>') +
-                '</td>' +
-                '<td>' + (address || '—') + '</td>' +
-                '<td>' + (d.notes || '—') + '</td>' +
+                    (hasOrg ? '<span class="org-name">' + d.organization_name + '<\/span>' : '<span class="empty-org">' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '<\/span>') +
+                '<\/td>' +
+                '<td>' + (address || '—') + '<\/td>' +
+                '<td>' + (d.notes || '—') + '<\/td>' +
                 '<td>' +
-                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '</span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '</span>') +
-                '</td>' +
-            '</tr>';
+                    (hasOrg ? '<span style="color:var(--success-dark);font-weight:600;">✅ ' + (d.gender === 'Женский' ? 'Распределена' : 'Распределён') + '<\/span>' : '<span style="color:var(--text-muted);">⏳ ' + (d.gender === 'Женский' ? 'Не распределена' : 'Не распределён') + '<\/span>') +
+                '<\/td>' +
+            '<\/tr>';
     });
 
     tbody.innerHTML = html;
@@ -917,8 +917,8 @@ async function renderSignatures(group) {
     var html = '';
 
     if (!sb) {
-        html = '<div class="signature-group"><div class="signature-title">Подписи:</div>' +
-            '<div class="signature-row"><span class="name">__________________</span><span class="line"></span><span class="label">подпись</span></div></div>';
+        html = '<div class="signature-group"><div class="signature-title">Подписи:<\/div>' +
+            '<div class="signature-row"><span class="name">__________________<\/span><span class="line"><\/span><span class="label">подпись<\/span><\/div><\/div>';
         block.innerHTML = html;
         return;
     }
@@ -939,14 +939,14 @@ async function renderSignatures(group) {
     }
 
     if (people.length > 0) {
-        html += '<div class="signature-group"><div class="signature-title">' + title + ':</div>';
+        html += '<div class="signature-group"><div class="signature-title">' + title + ':<\/div>';
         people.forEach(function(p) {
-            html += '<div class="signature-row"><span class="name">' + p + '</span><span class="line"></span><span class="label">подпись</span></div>';
+            html += '<div class="signature-row"><span class="name">' + p + '<\/span><span class="line"><\/span><span class="label">подпись<\/span><\/div>';
         });
-        html += '</div>';
+        html += '<\/div>';
     } else {
-        html += '<div class="signature-group"><div class="signature-title">' + title + ':</div>' +
-            '<div class="signature-row"><span class="name">__________________</span><span class="line"></span><span class="label">подпись</span></div></div>';
+        html += '<div class="signature-group"><div class="signature-title">' + title + ':<\/div>' +
+            '<div class="signature-row"><span class="name">__________________<\/span><span class="line"><\/span><span class="label">подпись<\/span><\/div><\/div>';
     }
     block.innerHTML = html;
 }
@@ -995,20 +995,20 @@ function exportToWord() {
         var hasOrg = d.organization_name && d.organization_name.trim() !== '';
         tableRows += 
             '<tr>' +
-                '<td style="border:1px solid #000;padding:4px 8px;text-align:center;">' + (i + 1) + '</td>' +
-                '<td style="border:1px solid #000;padding:4px 8px;">' + d.full_name + '</td>' +
-                '<td style="border:1px solid #000;padding:4px 8px;">' + (hasOrg ? d.organization_name : 'Не распределён') + '</td>' +
-                '<td style="border:1px solid #000;padding:4px 8px;">' + (d.address || '—') + '</td>' +
-                '<td style="border:1px solid #000;padding:4px 8px;">' + (d.notes || '—') + '</td>' +
-                '<td style="border:1px solid #000;padding:4px 8px;text-align:center;">' + (hasOrg ? 'Распределён' : 'Не распределён') + '</td>' +
-            '</tr>';
+                '<td style="border:1px solid #000;padding:4px 8px;text-align:center;">' + (i + 1) + '<\/td>' +
+                '<td style="border:1px solid #000;padding:4px 8px;">' + d.full_name + '<\/td>' +
+                '<td style="border:1px solid #000;padding:4px 8px;">' + (hasOrg ? d.organization_name : 'Не распределён') + '<\/td>' +
+                '<td style="border:1px solid #000;padding:4px 8px;">' + (d.address || '—') + '<\/td>' +
+                '<td style="border:1px solid #000;padding:4px 8px;">' + (d.notes || '—') + '<\/td>' +
+                '<td style="border:1px solid #000;padding:4px 8px;text-align:center;">' + (hasOrg ? 'Распределён' : 'Не распределён') + '<\/td>' +
+            '<\/tr>';
     });
 
     var html = 
         '<html xmlns:o=\'urn:schemas-microsoft-com:office:office\' xmlns:w=\'urn:schemas-microsoft-com:office:word\' xmlns=\'http://www.w3.org/TR/REC-html40\'>' +
         '<head>' +
             '<meta charset="utf-8">' +
-            '<title>Распределение выпускников</title>' +
+            '<title>Распределение выпускников<\/title>' +
             '<style>' +
                 'body { font-family: \'Times New Roman\', Times, serif; font-size: 12pt; margin: 40px; }' +
                 '.header { text-align: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #000; }' +
@@ -1024,7 +1024,7 @@ function exportToWord() {
                 '.signature-row .name { min-width: 150px; }' +
                 '.signature-row .line { flex: 1; border-bottom: 1px solid #000; min-width: 100px; }' +
                 '.signature-row .label { font-size: 10pt; color: #666; }' +
-            '</style>' +
+            '<\/style>' +
         '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
     <script>

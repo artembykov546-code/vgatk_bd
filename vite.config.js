@@ -35,7 +35,6 @@ export default defineConfig({
 
         graduates: path.resolve(__dirname, 'frontend/graduates/index.html'),
         graduatesGroup: path.resolve(__dirname, 'frontend/graduates/group.html'),
-        graduatesDistribution: path.resolve(__dirname, 'frontend/graduates/distribution.html'),
         graduatesExpelled: path.resolve(__dirname, 'frontend/graduates/expelled.html'),
         graduatesAcademic: path.resolve(__dirname, 'frontend/graduates/academic.html'),
 
@@ -83,11 +82,11 @@ export default defineConfig({
       name: 'copy-static-assets',
       closeBundle() {
         const pairs = [
-          { src: 'frontend/_redirects', dest: 'dist/_redirects', kind: 'file' },
           { src: 'frontend/google9a5142c1aeace9c6.html', dest: 'dist/google9a5142c1aeace9c6.html', kind: 'file' },
           { src: 'frontend/js',         dest: 'dist/js',         kind: 'dir'  },
           { src: 'frontend/images',     dest: 'dist/images',     kind: 'dir'  },
-          { src: 'frontend/css',        dest: 'dist/css',        kind: 'dir'  }
+          { src: 'frontend/css',        dest: 'dist/css',        kind: 'dir'  },
+          { src: 'frontend/graduates/distribution.html', dest: 'dist/graduates/distribution.html', kind: 'file' }
         ];
 
         for (const p of pairs) {
