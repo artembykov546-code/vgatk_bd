@@ -14,7 +14,11 @@ const { pathToFileURL } = require('url');
 const isDev = !app.isPackaged;
 const DEV_URL = 'http://localhost:3000';
 
-// Регистрируем схему app:// (ОБЯЗАТЕЛЬНО до app.whenReady)
+// Регистрируем схему app:// (ОБЯЗАТЕЛЬНО до // Отключаем Windows-специфичное отслеживание перекрытия окон (причина фризов)
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+// Отключаем GPU-ускорение для старых видеокарт (Windows 7)
+app.disableHardwareAcceleration();
+app.whenReady)
 protocol.registerSchemesAsPrivileged([
   {
     scheme: 'app',
@@ -201,6 +205,10 @@ function createWindow() {
 // ============================================================
 // ЗАПУСК
 // ============================================================
+// Отключаем Windows-специфичное отслеживание перекрытия окон (причина фризов)
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+// Отключаем GPU-ускорение для старых видеокарт (Windows 7)
+app.disableHardwareAcceleration();
 app.whenReady().then(() => {
   // ------------------------------------------------------------
   // НАТИВНЫЕ УВЕДОМЛЕНИЯ (Windows)
