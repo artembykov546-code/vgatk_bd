@@ -756,7 +756,7 @@ async function loadDistribution() {
         document.getElementById('groupInfoCard').style.display = 'none';
         document.getElementById('tableContainer').style.display = 'none';
         document.getElementById('signatureBlock').style.display = 'none';
-        document.getElementById('tableBody').innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>Выберите группу для просмотра распределения<\/p><\/div><\/td><\/tr>';
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>Выберите группу для просмотра распределения</p><\/div><\/td><\/tr>';
         return;
     }
 
@@ -883,7 +883,7 @@ function renderTable(distributions) {
     document.getElementById('filteredCount').textContent = filtered.length > 0 ? 'Найдено: ' + filtered.length : '';
 
     if (!filtered || filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>' + (searchQuery ? 'Ничего не найдено по вашему запросу' : 'Нет данных о распределении') + '<\/p><\/div><\/td><\/tr>';
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭<\/span><p>' + (searchQuery ? 'Ничего не найдено по вашему запросу' : 'Нет данных о распределении') + '</p><\/div><\/td><\/tr>';
         return;
     }
 
@@ -1008,7 +1008,7 @@ function exportToWord() {
         '<html xmlns:o=\'urn:schemas-microsoft-com:office:office\' xmlns:w=\'urn:schemas-microsoft-com:office:word\' xmlns=\'http://www.w3.org/TR/REC-html40\'>' +
         '<head>' +
             '<meta charset="utf-8">' +
-            '<title>Распределение выпускников<\/title>' +
+            '<title>Распределение выпускников</title>' +
             '<style>' +
                 'body { font-family: \'Times New Roman\', Times, serif; font-size: 12pt; margin: 40px; }' +
                 '.header { text-align: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #000; }' +
@@ -1024,7 +1024,7 @@ function exportToWord() {
                 '.signature-row .name { min-width: 150px; }' +
                 '.signature-row .line { flex: 1; border-bottom: 1px solid #000; min-width: 100px; }' +
                 '.signature-row .label { font-size: 10pt; color: #666; }' +
-            '<\/style>' +
+            '</style>' +
         '    <!-- Twemoji: единый вид эмодзи на всех ОС (Win 7/8/10/11, Linux, macOS) -->
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
     <script>
