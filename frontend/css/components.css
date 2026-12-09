@@ -207,7 +207,21 @@ a {
 /* ============================================================
    SIDEBAR (БОКОВОЕ МЕНЮ) — ЕДИНЫЙ ДЛЯ ВСЕХ СТРАНИЦ
    ============================================================ */
-
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--header-height);
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height));
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px 0;
+    overflow-y: auto;
+    z-index: 90;
+    border-right: 1px solid var(--border);
+    box-shadow: 4px 0 20px rgba(59, 130, 246, 0.08);
+}
 
 .sidebar-nav {
     list-style: none;
@@ -1148,7 +1162,12 @@ a {
         height: 32px;
     }
 
-    
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        top: var(--header-height);
+        height: calc(100vh - var(--header-height));
+    }
 
     .sidebar.open {
         transform: translateX(0);
@@ -1278,158 +1297,42 @@ a {
         padding: 6px 10px;
     }
 }
-
-/* ============================================================
-   TWEMOJI: стили для картинок-эмодзи
-   ============================================================ */
-img.emoji {
-  height: 1.2em;
-  width: 1.2em;
-  margin: 0 0.05em 0 0.1em;
-  vertical-align: -0.2em;
-  display: inline-block;
-}
-
-/* ============================================================
-   ЕДИНЫЙ СТИЛЬ ДЛЯ ВСЕХ СТРАНИЦ (общие карточки)
-   ============================================================ */
-
-/* Все карточки (stat-card, student-card, menu-card и т.д.) */
-.stat-card, .student-card, .menu-card, .info-card, .banner-card {
-  background: var(--bg-card);
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  transition: var(--transition);
-}
-
-.stat-card:hover, .student-card:hover, .menu-card:hover, .banner-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--primary-light);
-}
-
-/* Заголовки страниц — одинаковые везде */
-.page-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--primary);
-}
-.page-title small {
-  font-weight: 400;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-/* Кнопки — одинаковые везде */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--border-radius);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  transition: var(--transition);
-  text-decoration: none;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: scale(0.98); }
-
-.btn-primary { background: var(--primary); color: white; }
-.btn-primary:hover { background: var(--primary-dark); }
-.btn-success { background: var(--success); color: white; }
-.btn-success:hover { background: var(--success-dark); }
-.btn-secondary { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border); }
-.btn-secondary:hover { background: var(--bg-hover); }
-.btn-danger { background: var(--danger); color: white; }
-.btn-info { background: var(--primary-light); color: white; }
-.btn-warning { background: var(--warning); color: white; }
-
-/* Таблицы — одинаковые везде */
-.table-container {
-  border-radius: var(--border-radius-lg);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  overflow: hidden;
-}
-.table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.table thead { background: var(--bg-main); }
-.table th { padding: 10px 12px; text-align: left; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--border); font-size: 12px; }
-.table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
-.table tbody tr:hover { background: var(--bg-hover); }
-/* Картинки в карточках ссылок */
-.banner-img {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    object-fit: cover;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-/* ===== sidebar-scroll-fix: прокрутка бокового меню ===== */
-.sidebar,
-.sidebar nav,
-.sidebar .sidebar-inner,
-.sidebar .menu {
-    max-height: 100vh;
-    overflow-y: auto !important;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: #CBD5E1 transparent;
-}
-.sidebar::-webkit-scrollbar { width: 6px; }
-.sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-
-/* ===== sidebar-scroll-v2: прокрутка бокового меню ===== */
-
-.sidebar nav,
-.sidebar .sidebar-inner,
-.sidebar .menu,
-.sidebar ul {
-    max-height: none !important;
-    overflow: visible !important;
-}
-.sidebar::-webkit-scrollbar { width: 6px; }
-.sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-
-/* контент главной тоже не должен залезать под нижнюю панель */
-.main-content {
-    padding-bottom: 24px;
-    min-height: calc(100vh - 70px);
-}
-
-/* ===== footer-layout-v3 ===== */
-
-/* боковое меню: скролл внутри своей области */
+/* ===== sidebar-scroll-safe: скролл без потери ширины/позиции ===== */
 .sidebar {
-    height: calc(100vh - 70px);
-    max-height: calc(100vh - 70px);
+    height: calc(100vh - 70px) !important;
+    max-height: calc(100vh - 70px) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-width: thin;
     scrollbar-color: #CBD5E1 transparent;
-    padding-bottom: 24px !important;
 }
 .sidebar::-webkit-scrollbar { width: 6px; }
 .sidebar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
 
-/* контент: снизу запас, чтобы ничего не упиралось в панель задач */
+/* ===== footer-layout-safe: футер + отступ снизу ===== */
 .main-content {
     padding-bottom: 40px !important;
-    min-height: calc(100vh - 70px);
     box-sizing: border-box;
 }
-
-/* сам футер */
-
+.site-footer {
+    margin-top: 28px;
+    padding: 18px 16px 26px;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.9;
+    border-top: 1px solid #E2E8F0;
+    background: transparent;
+}
+.site-footer a { color: #2563EB; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 
-/* страница целиком не должна уходить под панель задач */
-html, body { min-height: 100%; }
+/* ===== Twemoji: цветные эмодзи (Windows 7) ===== */
+img.emoji {
+    height: 1em;
+    width: 1em;
+    margin: 0 .08em 0 .1em;
+    vertical-align: -.1em;
+    display: inline-block;
+}
