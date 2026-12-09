@@ -1428,17 +1428,7 @@ img.emoji {
 }
 
 /* сам футер */
-.site-footer {
-    margin-top: 28px;
-    padding: 18px 16px 26px;
-    text-align: center;
-    color: #64748B;
-    font-size: 13px;
-    line-height: 1.9;
-    border-top: 1px solid var(--border, #E2E8F0);
-    background: transparent;
-}
-.site-footer a { color: #2563EB; text-decoration: none; }
+
 .site-footer a:hover { text-decoration: underline; }
 
 /* страница целиком не должна уходить под панель задач */
