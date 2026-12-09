@@ -1,6 +1,14 @@
 const { app, BrowserWindow, Menu, shell, protocol, net, dialog, Notification, ipcMain } = require('electron');
 const { autoUpdater } = require('electron-updater');
+const log = require('electron-log');
 const path = require('path');
+
+// ============================================================
+// ЛОГИРОВАНИЕ (electron-log) — обязательно для updater
+// ============================================================
+log.transports.file.level = 'info';
+log.transports.console.level = 'info';
+autoUpdater.logger = log;
 const { pathToFileURL } = require('url');
 
 const isDev = !app.isPackaged;
@@ -63,7 +71,13 @@ function setupAutoUpdater() {
     }).then((result) => {
       if (result.response === 0) {
         console.log('[updater] Пользователь согласился — начинаю скачивание...');
-        autoUpdater.downloadUpdate();
+        autoUpdater.downloadUpdate().catch((err) => {
+      log.error('[updater] downloadUpdate failed:', err);
+      dialog.showMessageBox(mainWindow, {
+        type: 'error', title: 'Ошибка скачивания',
+        message: 'Не удалось скачать обновление: ' + (err.message || err)
+      }).catch(() => {});
+    });
       } else {
         console.log('[updater] Пользователь отложил обновление.');
       }
@@ -97,12 +111,8 @@ BrowserWindow.getAllWindows().forEach(w => w.close());
 // Небольшая задержка, чтобы окна точно закрылись
 setTimeout(() => {
   // Вызов с параметрами для принудительной установки (если версия electron-updater позволяет)
-  try {
-    autoUpdater.quitAndInstall(false, true);
-  } catch (e) {
-    // Fallback для новых версий
-    autoUpdater.quitAndInstall({ isSilent: false, isForceRunAfter: true });
-  }
+  // Тихая установка (isSilent=true) + перезапуск (isForceRunAfter=true)
+  autoUpdater.quitAndInstall(true, true);
 }, 500);
       }
     });

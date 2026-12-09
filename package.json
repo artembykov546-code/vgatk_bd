@@ -1,6 +1,6 @@
 {
   "name": "vgatk_bd",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/artembykov546-code/vgatk_bd.git"
@@ -20,7 +20,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.112.2",
     "bcryptjs": "^3.0.3",
-    "electron-updater": "^6.8.11"
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.3.9"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
@@ -35,11 +36,9 @@
     "compression": "maximum",
     "asar": true,
     "files": [
-      "**/*",
-      "!**/*.map",
-      "!**/*.md",
-      "!**/test/**",
-      "!**/.git/**"
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
     ],
     "appId": "by.vgatk.bd",
     "productName": "vgatk_bd",
@@ -50,12 +49,8 @@
     "asarUnpack": [
       "dist/**/*"
     ],
-    "files": [
-      "electron/**/*",
-      "dist/**/*",
-      "package.json"
-    ],
     "win": {
+      "publisherName": "Vitebsk State Agrarian Technical College",
       "target": [
         {
           "target": "nsis",
@@ -67,15 +62,15 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
-      "oneClick": false,
-      "installerLanguages": ["ru_RU"],
-      
+      "oneClick": true,
+      "installerLanguages": [
+        "ru_RU"
+      ],
       "language": "1033",
       "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
+      "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
@@ -85,7 +80,8 @@
       {
         "provider": "github",
         "owner": "artembykov546-code",
-        "repo": "vgatk_bd", "private": true
+        "repo": "vgatk_bd",
+        "private": true
       }
     ]
   }
