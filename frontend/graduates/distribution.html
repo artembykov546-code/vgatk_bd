@@ -1071,8 +1071,7 @@ function exportToWord() {
                 'Отчёт сформировал(а): ' + userName + ' | ' + dateStr +
             '</div>' +
 
-'<script src="/js/footer.js?v=3"></script>
-</body>' +
+'</body>' +
         '</html>';
 
     var blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
