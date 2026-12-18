@@ -4,33 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Просмотр группы | vgatk_bd</title>
-    
-    <!-- ===== FAVICON ===== -->
+
     <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-    
-    <!-- ===== ШРИФТЫ ===== -->
     <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
-    
-    <!-- ===== ЕДИНЫЙ ФАЙЛ ДИЗАЙНА ===== -->
     <link rel="stylesheet" href="/css/components.css">
-    
-    <!-- ===== SUPABASE ===== -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- ===== Сессия ===== -->
     <script src="/js/session.js"></script>
-    
-    <!-- ===== Наименование УО (Шапка) ===== -->
     <script src="/js/header.js?v=3"></script>
-    
-    <!-- ===== Боковое меню ===== -->
     <script src="/js/sidebar.js?v=3"></script>
     <script src="/js/notifications.js?v=3"></script>
     <script src="/js/notifications-bind.js?v=3"></script>
-    
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
+
     <style>
         .page-container { max-width: 1400px; margin: 0 auto; }
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
@@ -43,14 +31,7 @@
         .info-card .value { font-size: 16px; font-weight: 600; color: var(--primary); margin-top: 4px; }
         .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
 
-        .info-card .leaders {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+        .info-card .leaders { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 20px; }
         .info-card .leaders .leader-group { font-size: 14px; }
         .info-card .leaders .leader-group .leader-title { font-weight: 600; color: var(--text-secondary); }
         .info-card .leaders .leader-group .leader-name { font-weight: 500; color: var(--primary); }
@@ -96,7 +77,6 @@
         .badge-sso { background: #D6EAF8; color: #1A5276; }
         .badge-pto { background: #FDEBD0; color: #7E5109; }
 
-        /* ===== МОДАЛЬНОЕ ОКНО КАРТОЧКИ ===== */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; }
         .modal-overlay.active { display: flex; }
         .modal { background: var(--bg-card); border-radius: var(--border-radius-xl); padding: 32px; max-width: 800px; width: 95%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-modal); animation: slideUp 0.3s ease; border: 1px solid var(--border); }
@@ -133,7 +113,6 @@
             .page-container { max-width: 100%; padding: 20px; }
             .main-content { margin-left: 0 !important; padding: 0 !important; }
             .info-card { box-shadow: none; border: 1px solid #ccc; }
-            .table-container { border: 1px solid #ccc; }
             #pdfContent { padding: 0; }
         }
 
@@ -166,13 +145,9 @@
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
 <header class="header no-print"></header>
-
-<!-- ===== SIDEBAR ===== -->
 <aside class="sidebar no-print" id="sidebar"></aside>
 
-<!-- ===== MAIN CONTENT ===== -->
 <main class="main-content">
     <div class="page-container">
 
@@ -188,7 +163,6 @@
         </div>
 
         <div id="pdfContent">
-            <!-- Информация о группе -->
             <div class="info-card" id="groupInfoCard" style="border: 1px solid #ddd;">
                 <div class="info-grid" id="groupInfoGrid">
                     <div><div class="label">Группа</div><div class="value" id="groupName">—</div></div>
@@ -210,7 +184,6 @@
                 </div>
             </div>
 
-            <!-- Таблица выпускников -->
             <div class="table-container" style="border: 1px solid #ddd;">
                 <div style="padding:8px 12px;background:var(--bg-main);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-muted);" class="no-print">
                     📋 Список выпускников группы (нажмите на строку для просмотра полной карточки)
@@ -241,7 +214,6 @@
     </div>
 </main>
 
-<!-- ===== МОДАЛЬНОЕ ОКНО КАРТОЧКИ ВЫПУСКНИКА ===== -->
 <div class="modal-overlay" id="graduateModal">
     <div class="modal">
         <div class="modal-header">
@@ -260,15 +232,14 @@
 // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
 // ============================================================
 var sb = null;
-var urlParams = new URLSearchParams(window.location.search);
-var groupId = urlParams.get('id');
+var groupId = new URLSearchParams(window.location.search).get('id');
 var currentUser = null;
 var currentGroup = null;
 var graduatesList = [];
 var distributionsMap = {};
 
 // ============================================================
-// ЖДЁМ ОТРИСОВКИ ШАПКИ (header.js / sidebar.js)
+// ЖДЁМ ОТРИСОВКИ ШАПКИ
 // ============================================================
 function waitForHeaderAndSidebar(callback, attempts) {
     attempts = attempts || 0;
@@ -276,30 +247,20 @@ function waitForHeaderAndSidebar(callback, attempts) {
     var sidebar = document.getElementById('sidebar');
     var hasHeaderContent = header && (header.innerHTML.trim().length > 0 || header.children.length > 0);
     var hasSidebarContent = sidebar && (sidebar.innerHTML.trim().length > 0 || sidebar.children.length > 0);
-
-    if (hasHeaderContent && hasSidebarContent) {
-        callback();
-        return;
-    }
-    if (attempts > 100) {
-        console.warn('⚠️ Шапка/сайдбар так и не отрисовались, продолжаем всё равно');
-        callback();
-        return;
-    }
+    if (hasHeaderContent && hasSidebarContent) { callback(); return; }
+    if (attempts > 100) { callback(); return; }
     setTimeout(function() { waitForHeaderAndSidebar(callback, attempts + 1); }, 100);
 }
 
 // ============================================================
-// ПОЛУЧЕНИЕ КЛИЕНТА SUPABASE
+// SUPABASE
 // ============================================================
 function getSupabaseClient() {
     if (window.Session && typeof window.Session.supabase === 'function') {
         var client = window.Session.supabase();
         if (client) return client;
     }
-    if (typeof window.supabaseClient !== 'undefined' && window.supabaseClient) {
-        return window.supabaseClient;
-    }
+    if (typeof window.supabaseClient !== 'undefined' && window.supabaseClient) return window.supabaseClient;
     if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
         var client = window.supabase.createClient(
             'https://selbolepupendprhixas.supabase.co',
@@ -355,12 +316,8 @@ function bindHeaderButtons() {
     if (logoutBtn && !logoutBtn.__bound) {
         logoutBtn.__bound = true;
         logoutBtn.onclick = function() {
-            if (window.Session && typeof window.Session.logout === 'function') {
-                window.Session.logout();
-            } else {
-                localStorage.removeItem('currentUser');
-                window.location.href = '/';
-            }
+            if (window.Session && typeof window.Session.logout === 'function') window.Session.logout();
+            else { localStorage.removeItem('currentUser'); window.location.href = '/'; }
         };
     }
     var menuToggle = document.getElementById('menuToggle');
@@ -370,85 +327,62 @@ function bindHeaderButtons() {
             var sidebar = document.getElementById('sidebar');
             if (sidebar) sidebar.classList.toggle('open');
         };
-        if (window.innerWidth > 768) {
-            menuToggle.style.display = 'none';
-        } else {
-            menuToggle.style.display = 'inline-block';
-        }
+        if (window.innerWidth > 768) menuToggle.style.display = 'none';
+        else menuToggle.style.display = 'inline-block';
     }
 }
 
 // ============================================================
-// ФУНКЦИИ ФОРМАТИРОВАНИЯ
+// ФОРМАТИРОВАНИЕ
 // ============================================================
 function formatDate(dateStr) {
     if (!dateStr) return '—';
     var d = new Date(dateStr);
     return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
-
 function formatDateFull(dateStr) {
     if (!dateStr) return '—';
     var d = new Date(dateStr);
     return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
-
-function getTypeLabel(type) {
-    return type === 'sso' ? 'ССО' : 'ПТО';
-}
-
-function getTypeBadge(type) {
-    return type === 'sso' ? 'badge-sso' : 'badge-pto';
-}
-
+function getTypeLabel(type) { return type === 'sso' ? 'ССО' : 'ПТО'; }
+function getTypeBadge(type) { return type === 'sso' ? 'badge-sso' : 'badge-pto'; }
 function getStatusLabel(status) {
     if (status === 'graduated') return 'Выпускник';
     if (status === 'expelled') return 'Отчислен';
     if (status === 'academic') return 'Академ. отпуск';
     return status || '—';
 }
-
 function getStatusClass(status) {
     if (status === 'graduated') return 'status-graduated-small';
     if (status === 'expelled') return 'status-expelled-small';
     if (status === 'academic') return 'status-academic-small';
     return '';
 }
-
 function formatGrade(value) {
     if (value === null || value === undefined || value === '') return '—';
     var num = parseFloat(value);
     if (isNaN(num)) return '—';
     return num.toFixed(1).replace('.', ',');
 }
-
-function getMaxCourse(type) {
-    return type === 'sso' ? 4 : 3;
-}
-
+function getMaxCourse(type) { return type === 'sso' ? 4 : 3; }
 function calculateTotalAverage(student) {
     if (!student) return null;
     var type = student.type || 'pto';
     var maxCourse = getMaxCourse(type);
-    
     var grades = [];
     for (var course = 1; course <= maxCourse; course++) {
         var year = student['grade_' + course + '_year'];
         if (year !== null && year !== undefined && year !== '') {
             var num = parseFloat(year);
-            if (!isNaN(num) && num >= 0 && num <= 10) {
-                grades.push(num);
-            }
+            if (!isNaN(num) && num >= 0 && num <= 10) grades.push(num);
         }
     }
-    
     if (grades.length === 0) return null;
     var sum = 0;
     for (var i = 0; i < grades.length; i++) sum += grades[i];
-    var avg = sum / grades.length;
-    return Math.ceil(avg * 10) / 10;
+    return Math.ceil((sum / grades.length) * 10) / 10;
 }
-
 function calculateAge(birthDate) {
     if (!birthDate) return '—';
     var birth = new Date(birthDate);
@@ -458,7 +392,6 @@ function calculateAge(birthDate) {
     if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
     return age;
 }
-
 function getGenderLabel(gender) {
     if (gender === 'male') return 'Мужской';
     if (gender === 'female') return 'Женский';
@@ -468,129 +401,85 @@ function getGenderLabel(gender) {
 // ============================================================
 // ЗАГРУЗКА ДАННЫХ ГРУППЫ
 // ============================================================
-
 async function loadGroupData() {
     if (!groupId) {
         document.getElementById('groupTitle').textContent = 'ID не указан';
-        document.getElementById('tableBody').innerHTML = 
-            '<tr><td colspan="6">' +
-                '<div class="empty-state">' +
-                    '<span class="icon">❌</span>' +
-                    '<h3>ID группы не указан</h3>' +
-                    '<p style="color:var(--text-muted);">Перейдите из списка групп</p>' +
-                    '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
-                '</div>' +
-            '</td></tr>';
+        document.getElementById('tableBody').innerHTML =
+            '<tr><td colspan="6"><div class="empty-state"><span class="icon">❌</span><h3>ID группы не указан</h3><p style="color:var(--text-muted);">Перейдите из списка групп</p><a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a></div></td></tr>';
         return;
     }
 
     try {
-        // 1. Получаем информацию о группе
-        var groupResult = await sb
-            .from('groups')
-            .select('*')
-            .eq('id', groupId)
-            .single();
-
+        var groupResult = await sb.from('groups').select('*').eq('id', groupId).single();
         if (groupResult.error) throw groupResult.error;
-
         var group = groupResult.data;
-
         if (!group) {
             document.getElementById('groupTitle').textContent = 'не найдена';
-            document.getElementById('tableBody').innerHTML = 
-                '<tr><td colspan="6">' +
-                    '<div class="empty-state">' +
-                        '<span class="icon">❌</span>' +
-                        '<h3>Группа не найдена</h3>' +
-                        '<p style="color:var(--text-muted);">Группа с ID ' + groupId + ' не существует</p>' +
-                        '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
-                    '</div>' +
-                '</td></tr>';
+            document.getElementById('tableBody').innerHTML =
+                '<tr><td colspan="6"><div class="empty-state"><span class="icon">❌</span><h3>Группа не найдена</h3><p style="color:var(--text-muted);">Группа с ID ' + groupId + ' не существует</p><a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a></div></td></tr>';
             return;
         }
 
         currentGroup = group;
         document.getElementById('groupTitle').textContent = 'группа ' + group.name;
 
-        // 2. Получаем выпускников этой группы
-        var gradResult = await sb
-            .from('graduates')
-            .select('*')
-            .eq('group_name', group.name)
-            .order('full_name');
-
+        // Выпускники группы — фильтруем по group_name
+        var gradResult = await sb.from('graduates').select('*').eq('group_name', group.name).order('full_name');
         if (gradResult.error) throw gradResult.error;
-
         graduatesList = gradResult.data || [];
 
-        // 3. Получаем распределение для этих выпускников
+        // Распределение — один запрос по student_id
         var studentIds = graduatesList.map(function(g) { return g.id; }).filter(Boolean);
-        var distributionsMapLocal = {};
+        var distMapLocal = {};
         if (studentIds.length > 0) {
             try {
-                var distResult = await sb
-                    .from('graduate_distributions')
-                    .select('*')
-                    .in('student_id', studentIds);
-
+                var distResult = await sb.from('graduate_distributions').select('*').in('student_id', studentIds);
                 if (!distResult.error && distResult.data) {
-                    distResult.data.forEach(function(d) {
-                        distributionsMapLocal[d.student_id] = d;
-                    });
+                    distResult.data.forEach(function(d) { distMapLocal[d.student_id] = d; });
                 }
-            } catch (e) {
-                console.warn('⚠️ Таблица graduate_distributions недоступна');
-            }
+            } catch (e) { console.warn('⚠️ graduate_distributions недоступна'); }
         }
-        distributionsMap = distributionsMapLocal;
+        distributionsMap = distMapLocal;
 
-        // 4. Получаем руководителей группы (кураторов и мастеров)
-        var employeesResult = await sb
-            .from('employees')
-            .select('full_name, category, groups')
-            .eq('is_hidden', false);
-
+        // Руководители: приоритет — поля самой группы, fallback — employees
         var curators = [];
         var masters = [];
-
-        if (employeesResult.data) {
-            curators = employeesResult.data
-                .filter(function(e) { return e.category === 'teachers' && Array.isArray(e.groups) && e.groups.indexOf(groupId) !== -1; })
-                .map(function(e) { return e.full_name; });
-            masters = employeesResult.data
-                .filter(function(e) { return e.category === 'masters' && Array.isArray(e.groups) && e.groups.indexOf(groupId) !== -1; })
-                .map(function(e) { return e.full_name; });
+        if (group.type === 'sso') {
+            if (group.curator_name) curators.push(String(group.curator_name).trim());
+        } else {
+            if (group.master_name) masters.push(String(group.master_name).trim());
         }
 
-        // 5. Рендерим информацию
+        if (curators.length === 0 && masters.length === 0) {
+            var employeesResult = await sb.from('employees').select('full_name, category, groups').eq('is_hidden', false);
+            if (employeesResult.data) {
+                curators = employeesResult.data
+                    .filter(function(e) { return e.category === 'teachers' && Array.isArray(e.groups) && e.groups.indexOf(groupId) !== -1; })
+                    .map(function(e) { return e.full_name; });
+                masters = employeesResult.data
+                    .filter(function(e) { return e.category === 'masters' && Array.isArray(e.groups) && e.groups.indexOf(groupId) !== -1; })
+                    .map(function(e) { return e.full_name; });
+            }
+        }
+
         renderGroupInfo(group, graduatesList, curators, masters);
         renderTable(graduatesList, distributionsMap);
 
-        // 6. Устанавливаем ссылку на распределение
-        document.getElementById('distributionLink').href = '/graduates/distribution?group_id=' + groupId;
+        // Ссылка на распределение — сразу к этой группе
+        document.getElementById('distributionLink').href = '/graduates/distribution.html?group_id=' + encodeURIComponent(groupId);
 
         showToast('✅ Загружено ' + graduatesList.length + ' выпускников', 'success');
-
     } catch (error) {
         console.error('❌ Ошибка загрузки:', error);
-        document.getElementById('tableBody').innerHTML = 
-            '<tr><td colspan="6">' +
-                '<div class="empty-state">' +
-                    '<span class="icon">❌</span>' +
-                    '<h3>Ошибка загрузки</h3>' +
-                    '<p style="color:var(--text-muted);">' + error.message + '</p>' +
-                    '<a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a>' +
-                '</div>' +
-            '</td></tr>';
+        document.getElementById('tableBody').innerHTML =
+            '<tr><td colspan="6"><div class="empty-state"><span class="icon">❌</span><h3>Ошибка загрузки</h3><p style="color:var(--text-muted);">' + error.message + '</p><a href="/graduates/" class="btn btn-primary" style="margin-top:16px;">Вернуться к архиву</a></div></td></tr>';
         showToast('❌ Ошибка загрузки: ' + error.message, 'error');
     }
 }
 
 // ============================================================
-// ОТОБРАЖЕНИЕ ИНФОРМАЦИИ О ГРУППЕ
+// ОТОБРАЖЕНИЕ ИНФОРМАЦИИ
 // ============================================================
-
 function renderGroupInfo(group, graduates, curators, masters) {
     var year = group.date_end ? new Date(group.date_end).getFullYear() : (group.date_start ? new Date(group.date_start).getFullYear() : '—');
     var specialty = group.specialty ? (Array.isArray(group.specialty) ? group.specialty.join(', ') : group.specialty) : '—';
@@ -602,108 +491,61 @@ function renderGroupInfo(group, graduates, curators, masters) {
     document.getElementById('studentCount').textContent = graduates.length;
     document.getElementById('specialtyName').textContent = specialty;
     document.getElementById('qualificationName').textContent = qualification;
-
     document.getElementById('curatorsList').textContent = curators.length > 0 ? curators.join(', ') : '—';
     document.getElementById('mastersList').textContent = masters.length > 0 ? masters.join(', ') : '—';
 }
 
-// ============================================================
-// ОТОБРАЖЕНИЕ ТАБЛИЦЫ
-// ============================================================
-
 function renderTable(graduates, distributionsMap) {
     var tbody = document.getElementById('tableBody');
-
     if (!graduates || graduates.length === 0) {
-        tbody.innerHTML = 
-            '<tr><td colspan="6">' +
-                '<div class="empty-state">' +
-                    '<span class="icon">📭</span>' +
-                    '<h3>Нет выпускников</h3>' +
-                    '<p style="color:var(--text-muted);">В этой группе пока нет выпускников</p>' +
-                '</div>' +
-            '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span class="icon">📭</span><h3>Нет выпускников</h3><p style="color:var(--text-muted);">В этой группе пока нет выпускников</p></div></td></tr>';
         return;
     }
-
     var html = '';
     graduates.forEach(function(s, index) {
         var status = 'graduated';
-        if (s.expulsion_date && !s.restoration_date) {
-            status = 'expelled';
-        }
-        if (s.academic_leave_date && !s.academic_restore_date) {
-            status = 'academic';
-        }
-        if (s.expulsion_date && s.restoration_date) {
-            status = 'graduated';
-        }
-        if (s.academic_leave_date && s.academic_restore_date) {
-            status = 'graduated';
-        }
+        if (s.expulsion_date && !s.restoration_date) status = 'expelled';
+        if (s.academic_leave_date && !s.academic_restore_date) status = 'academic';
+        if (s.expulsion_date && s.restoration_date) status = 'graduated';
+        if (s.academic_leave_date && s.academic_restore_date) status = 'graduated';
 
-        var statusLabel = getStatusLabel(status);
-        var statusClass = getStatusClass(status);
         var totalAvg = calculateTotalAverage(s);
         var avgDisplay = totalAvg !== null ? totalAvg.toFixed(1).replace('.', ',') : '—';
-
         var dist = distributionsMap[s.id];
         var orgName = dist && dist.organization_name ? dist.organization_name : '—';
 
-        html += 
-            '<tr onclick="viewGraduate(\'' + s.id + '\')">' +
-                '<td>' + (index + 1) + '.</td>' +
-                '<td><span class="student-name">' + s.full_name + '</span></td>' +
-                '<td><span class="status-badge-small ' + statusClass + '">' + statusLabel + '</span></td>' +
-                '<td>' + (s.phone || '—') + '</td>' +
-                '<td>' + avgDisplay + '</td>' +
-                '<td>' + orgName + '</td>' +
-            '</tr>';
+        html += '<tr onclick="viewGraduate(\'' + s.id + '\')">' +
+            '<td>' + (index + 1) + '.</td>' +
+            '<td><span class="student-name">' + s.full_name + '</span></td>' +
+            '<td><span class="status-badge-small ' + getStatusClass(status) + '">' + getStatusLabel(status) + '</span></td>' +
+            '<td>' + (s.phone || '—') + '</td>' +
+            '<td>' + avgDisplay + '</td>' +
+            '<td>' + orgName + '</td>' +
+        '</tr>';
     });
-
     tbody.innerHTML = html;
 }
 
 // ============================================================
-// ЗАГРУЗКА РОДИТЕЛЕЙ И БРАТЬЕВ/СЁСТЕР ДЛЯ ВЫПУСКНИКА
+// РОДИТЕЛИ И БРАТЬЯ/СЁСТРЫ
 // ============================================================
-
 async function loadParentsAndSiblings(studentId) {
     try {
-        // Загружаем родителей
-        var parentLinksResult = await sb
-            .from('student_parents')
-            .select('parent_id')
-            .eq('student_id', studentId);
-
+        var parentLinksResult = await sb.from('student_parents').select('parent_id').eq('student_id', studentId);
         var parents = [];
         if (parentLinksResult.data && parentLinksResult.data.length > 0) {
             var parentIds = parentLinksResult.data.map(function(l) { return l.parent_id; });
-            var parentsResult = await sb
-                .from('parents')
-                .select('*')
-                .in('id', parentIds);
+            var parentsResult = await sb.from('parents').select('*').in('id', parentIds);
             if (parentsResult.data) parents = parentsResult.data;
         }
-
-        // Загружаем братьев/сестёр
-        var siblingLinksResult = await sb
-            .from('student_siblings')
-            .select('sibling_id')
-            .eq('student_id', studentId);
-
+        var siblingLinksResult = await sb.from('student_siblings').select('sibling_id').eq('student_id', studentId);
         var siblings = [];
         if (siblingLinksResult.data && siblingLinksResult.data.length > 0) {
             var siblingIds = siblingLinksResult.data.map(function(l) { return l.sibling_id; });
-            var siblingsResult = await sb
-                .from('siblings')
-                .select('*')
-                .in('id', siblingIds);
+            var siblingsResult = await sb.from('siblings').select('*').in('id', siblingIds);
             if (siblingsResult.data) siblings = siblingsResult.data;
         }
-
         return { parents: parents, siblings: siblings };
-
     } catch (error) {
         console.error('❌ Ошибка загрузки родственников:', error);
         return { parents: [], siblings: [] };
@@ -711,132 +553,86 @@ async function loadParentsAndSiblings(studentId) {
 }
 
 // ============================================================
-// ПРОСМОТР КАРТОЧКИ ВЫПУСКНИКА (МОДАЛЬНОЕ ОКНО)
+// КАРТОЧКА ВЫПУСКНИКА
 // ============================================================
-
 async function viewGraduate(id) {
     try {
-        // Ищем выпускника в уже загруженном списке
         var graduate = graduatesList.find(function(g) { return g.id === id; });
-        
         if (!graduate) {
-            var gResult = await sb
-                .from('graduates')
-                .select('*')
-                .eq('id', id)
-                .single();
-
-            if (gResult.error || !gResult.data) {
-                showToast('❌ Запись не найдена', 'error');
-                return;
-            }
+            var gResult = await sb.from('graduates').select('*').eq('id', id).single();
+            if (gResult.error || !gResult.data) { showToast('❌ Запись не найдена', 'error'); return; }
             graduate = gResult.data;
         }
 
-        // Загружаем распределение
         var distributions = [];
         try {
-            var distResult = await sb
-                .from('graduate_distributions')
-                .select('*')
-                .eq('student_id', id);
+            var distResult = await sb.from('graduate_distributions').select('*').eq('student_id', id);
             if (distResult.data) distributions = distResult.data;
-        } catch (e) {
-            console.warn('⚠️ Распределение недоступно');
-        }
+        } catch (e) { console.warn('⚠️ Распределение недоступно'); }
 
-        // Загружаем родителей и братьев/сестёр
         var relatives = await loadParentsAndSiblings(id);
         var parents = relatives.parents;
         var siblings = relatives.siblings;
 
-        // Формируем HTML для родителей
-        var parentsHtml = '';
-        if (parents && parents.length > 0) {
-            parentsHtml = parents.map(function(p) {
-                return '<div class="related-card-small">' +
-                    '<div class="name">' + p.full_name + '</div>' +
-                    '<div class="info">' +
-                        (p.relation ? '<span class="badge-type">' + p.relation + '</span>' : '') +
-                        (p.birth_date ? ' • ' + formatDateFull(p.birth_date) + ' (' + calculateAge(p.birth_date) + ' лет)' : '') +
-                        (p.marital_status ? ' • ' + p.marital_status : '') +
-                        (p.work_place ? ' • 🏢 ' + p.work_place : '') +
-                        (p.phone ? ' • 📱 ' + p.phone : '') +
-                        (p.address ? ' • 📍 ' + p.address : '') +
-                    '</div>' +
-                '</div>';
-            }).join('');
-        } else {
-            parentsHtml = '<span style="color:var(--text-muted);font-size:13px;">Нет данных</span>';
-        }
+        var parentsHtml = parents && parents.length > 0
+            ? parents.map(function(p) {
+                return '<div class="related-card-small"><div class="name">' + p.full_name + '</div><div class="info">' +
+                    (p.relation ? '<span class="badge-type">' + p.relation + '</span>' : '') +
+                    (p.birth_date ? ' • ' + formatDateFull(p.birth_date) + ' (' + calculateAge(p.birth_date) + ' лет)' : '') +
+                    (p.marital_status ? ' • ' + p.marital_status : '') +
+                    (p.work_place ? ' • 🏢 ' + p.work_place : '') +
+                    (p.phone ? ' • 📱 ' + p.phone : '') +
+                    (p.address ? ' • 📍 ' + p.address : '') +
+                '</div></div>';
+            }).join('')
+            : '<span style="color:var(--text-muted);font-size:13px;">Нет данных</span>';
 
-        // Формируем HTML для братьев/сестёр
-        var siblingsHtml = '';
-        if (siblings && siblings.length > 0) {
-            siblingsHtml = siblings.map(function(s) {
-                return '<div class="related-card-small">' +
-                    '<div class="name">' + s.full_name + '</div>' +
-                    '<div class="info">' +
-                        (s.type ? '<span class="badge-type">' + s.type + '</span>' : '') +
-                        (s.birth_date ? ' • ' + formatDateFull(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '') +
-                        (s.study_work ? ' • 📚 ' + s.study_work : '') +
-                        (s.address ? ' • 📍 ' + s.address : '') +
-                    '</div>' +
-                '</div>';
-            }).join('');
-        } else {
-            siblingsHtml = '<span style="color:var(--text-muted);font-size:13px;">Нет данных</span>';
-        }
+        var siblingsHtml = siblings && siblings.length > 0
+            ? siblings.map(function(s) {
+                return '<div class="related-card-small"><div class="name">' + s.full_name + '</div><div class="info">' +
+                    (s.type ? '<span class="badge-type">' + s.type + '</span>' : '') +
+                    (s.birth_date ? ' • ' + formatDateFull(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '') +
+                    (s.study_work ? ' • 📚 ' + s.study_work : '') +
+                    (s.address ? ' • 📍 ' + s.address : '') +
+                '</div></div>';
+            }).join('')
+            : '<span style="color:var(--text-muted);font-size:13px;">Нет данных</span>';
 
         var birthDate = graduate.birth_date ? formatDateFull(graduate.birth_date) : '—';
         var age = graduate.birth_date ? calculateAge(graduate.birth_date) : '—';
         var genderLabel = getGenderLabel(graduate.gender);
 
         var status = 'Выпускник';
-        if (graduate.expulsion_date && !graduate.restoration_date) {
-            status = '❌ Отчислен';
-        }
-        if (graduate.academic_leave_date && !graduate.academic_restore_date) {
-            status = '📚 Академ. отпуск';
-        }
+        if (graduate.expulsion_date && !graduate.restoration_date) status = '❌ Отчислен';
+        if (graduate.academic_leave_date && !graduate.academic_restore_date) status = '📚 Академ. отпуск';
 
-        var type = graduate.type || 'pto';
-        var maxCourse = getMaxCourse(type);
+        var maxCourse = getMaxCourse(graduate.type || 'pto');
         var gradesHtml = '';
         var totalAvg = calculateTotalAverage(graduate);
-        
         for (var course = 1; course <= maxCourse; course++) {
             var sem1 = graduate['grade_' + course + '_sem1'];
             var sem2 = graduate['grade_' + course + '_sem2'];
             var year = graduate['grade_' + course + '_year'];
-            gradesHtml += 
-                '<div class="info-item">' +
-                    '<span class="label">📘 ' + course + ' курс</span>' +
-                    '<span class="value">' +
-                        '1 полугодие: ' + formatGrade(sem1) + ' | 2 полугодие: ' + formatGrade(sem2) + ' | <strong>год: ' + formatGrade(year) + '</strong>' +
-                    '</span>' +
-                '</div>';
+            gradesHtml += '<div class="info-item"><span class="label">📘 ' + course + ' курс</span><span class="value">' +
+                '1 полугодие: ' + formatGrade(sem1) + ' | 2 полугодие: ' + formatGrade(sem2) + ' | <strong>год: ' + formatGrade(year) + '</strong>' +
+            '</span></div>';
         }
 
         var distHtml = '';
         if (distributions && distributions.length > 0) {
-            distHtml = 
-                '<div class="info-item" style="grid-column:1/-1;">' +
-                    '<span class="label">🏢 Распределение</span>' +
-                    '<span class="value">' +
-                        distributions.map(function(d) {
-                            return '<div class="distribution-card">' +
-                                '<div class="org-name">' + (d.organization_name || '—') + '</div>' +
-                                (d.address ? '<div style="font-size:12px;color:var(--text-secondary);">📍 ' + d.address + '</div>' : '') +
-                                (d.notes ? '<div style="font-size:12px;color:var(--text-secondary);">📝 ' + d.notes + '</div>' : '') +
-                            '</div>';
-                        }).join('') +
-                    '</span>' +
-                '</div>';
+            distHtml = '<div class="info-item" style="grid-column:1/-1;"><span class="label">🏢 Распределение</span><span class="value">' +
+                distributions.map(function(d) {
+                    return '<div class="distribution-card">' +
+                        '<div class="org-name">' + (d.organization_name || '—') + '</div>' +
+                        (d.address ? '<div style="font-size:12px;color:var(--text-secondary);">📍 ' + d.address + '</div>' : '') +
+                        (d.notes ? '<div style="font-size:12px;color:var(--text-secondary);">📝 ' + d.notes + '</div>' : '') +
+                    '</div>';
+                }).join('') +
+            '</span></div>';
         }
 
         var modalBody = document.getElementById('modalBody');
-        modalBody.innerHTML = 
+        modalBody.innerHTML =
             '<div class="graduate-card">' +
                 '<div class="name">' + graduate.full_name + '</div>' +
                 '<div class="sub">' +
@@ -857,57 +653,37 @@ async function viewGraduate(id) {
                     '<div class="info-item"><span class="label">📚 Класс</span><span class="value">' + (graduate.school_class || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📍 Адрес регистрации</span><span class="value">' + (graduate.address_reg || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📍 Адрес проживания</span><span class="value">' + (graduate.address_live || '—') + '</span></div>' +
-                    (graduate.lives_in_dorm ? 
-                    '<div class="info-item" style="grid-column:1/-1;background:#F0F9FF;padding:8px 12px;border-radius:var(--border-radius);border:1px solid #7DD3FC;">' +
-                        '<span class="label">🏠 Общежитие</span>' +
-                        '<span class="value">' +
-                            '<strong>Блок:</strong> ' + (graduate.dorm_block || '—') + ' | ' +
-                            '<strong>Комната:</strong> ' + (graduate.dorm_room_type || '—') + ' | ' +
-                            '<strong>Заселён:</strong> ' + (graduate.dorm_check_in ? formatDateFull(graduate.dorm_check_in) : '—') +
-                            (graduate.dorm_check_out ? ' | <strong>Выселен:</strong> ' + formatDateFull(graduate.dorm_check_out) : '') +
-                        '</span>' +
-                    '</div>' : '') +
+                    (graduate.lives_in_dorm ?
+                    '<div class="info-item" style="grid-column:1/-1;background:#F0F9FF;padding:8px 12px;border-radius:var(--border-radius);border:1px solid #7DD3FC;"><span class="label">🏠 Общежитие</span><span class="value">' +
+                        '<strong>Блок:</strong> ' + (graduate.dorm_block || '—') + ' | ' +
+                        '<strong>Комната:</strong> ' + (graduate.dorm_room_type || '—') + ' | ' +
+                        '<strong>Заселён:</strong> ' + (graduate.dorm_check_in ? formatDateFull(graduate.dorm_check_in) : '—') +
+                        (graduate.dorm_check_out ? ' | <strong>Выселен:</strong> ' + formatDateFull(graduate.dorm_check_out) : '') +
+                    '</span></div>' : '') +
                     '<div class="info-item"><span class="label">📌 Область</span><span class="value">' + (graduate.address_region || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📌 Район</span><span class="value">' + (graduate.address_district || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📌 Населённый пункт</span><span class="value">' + (graduate.address_locality || '—') + '</span></div>' +
                     '<div class="info-item"><span class="label">📋 Учёт</span><span class="value">' + (graduate.accounting_type && graduate.accounting_type.length > 0 ? graduate.accounting_type.join(', ') : '—') + '</span></div>' +
-                    (graduate.target_training ? 
-                    '<div class="info-item" style="grid-column:1/-1;background:#F0FDF4;padding:8px 12px;border-radius:var(--border-radius);border:1px solid #86EFAC;">' +
-                        '<span class="label">🎯 Целевое обучение</span>' +
-                        '<span class="value">' +
-                            '<strong>Заказчик:</strong> ' + (graduate.target_customer || '—') + ' | ' +
-                            '<strong>№ договора:</strong> ' + (graduate.target_contract || '—') + ' | ' +
-                            '<strong>Срок:</strong> ' + (graduate.target_years ? graduate.target_years + ' лет' : '—') +
-                        '</span>' +
-                    '</div>' : '') +
+                    (graduate.target_training ?
+                    '<div class="info-item" style="grid-column:1/-1;background:#F0FDF4;padding:8px 12px;border-radius:var(--border-radius);border:1px solid #86EFAC;"><span class="label">🎯 Целевое обучение</span><span class="value">' +
+                        '<strong>Заказчик:</strong> ' + (graduate.target_customer || '—') + ' | ' +
+                        '<strong>№ договора:</strong> ' + (graduate.target_contract || '—') + ' | ' +
+                        '<strong>Срок:</strong> ' + (graduate.target_years ? graduate.target_years + ' лет' : '—') +
+                    '</span></div>' : '') +
                     gradesHtml +
                     distHtml +
-                    '<div class="info-item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;padding:8px 0;border-bottom:1px solid var(--border);">' +
-                        '<span class="label" style="width:100%;margin-bottom:8px;">👨‍👩‍👦 Родители</span>' +
-                        '<span class="value" style="width:100%;">' +
-                            parentsHtml +
-                        '</span>' +
-                    '</div>' +
-                    '<div class="info-item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;padding:8px 0;border-bottom:1px solid var(--border);">' +
-                        '<span class="label" style="width:100%;margin-bottom:8px;">👨‍👧‍👦 Братья и сёстры</span>' +
-                        '<span class="value" style="width:100%;">' +
-                            siblingsHtml +
-                        '</span>' +
-                    '</div>' +
+                    '<div class="info-item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;padding:8px 0;border-bottom:1px solid var(--border);"><span class="label" style="width:100%;margin-bottom:8px;">👨‍👩‍👦 Родители</span><span class="value" style="width:100%;">' + parentsHtml + '</span></div>' +
+                    '<div class="info-item" style="grid-column:1/-1;flex-direction:column;align-items:stretch;padding:8px 0;border-bottom:1px solid var(--border);"><span class="label" style="width:100%;margin-bottom:8px;">👨‍👧‍👦 Братья и сёстры</span><span class="value" style="width:100%;">' + siblingsHtml + '</span></div>' +
                     '<div class="info-item"><span class="label">📅 Дата записи</span><span class="value">' + formatDateFull(graduate.created_at) + '</span></div>' +
                 '</div>' +
             '</div>';
 
         document.getElementById('graduateModal').classList.add('active');
 
-        // Привязка кнопки "Скачать Word"
         var wordBtn = document.getElementById('exportGraduateWordBtn');
         if (wordBtn) {
-            wordBtn.onclick = function() {
-                exportGraduateToWord(graduate, parents, siblings, distributions);
-            };
+            wordBtn.onclick = function() { exportGraduateToWord(graduate, parents, siblings, distributions); };
         }
-
     } catch (error) {
         console.error('❌ Ошибка загрузки карточки:', error);
         showToast('❌ Ошибка загрузки: ' + error.message, 'error');
@@ -915,38 +691,26 @@ async function viewGraduate(id) {
 }
 
 // ============================================================
-// ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
-// ============================================================
-
-// ============================================================
-// ЭКСПОРТ КАРТОЧКИ ВЫПУСКНИКА В WORD
+// ЭКСПОРТ В WORD
 // ============================================================
 function exportGraduateToWord(graduate, parents, siblings, distributions) {
     if (!graduate) return;
-
     var typeLabels = { 'sso': 'ССО', 'pto': 'ПТО' };
     var dateStr = new Date().toLocaleDateString('ru-RU');
     var userName = currentUser ? (currentUser.name || currentUser.login || 'Пользователь') : 'Пользователь';
-    var genderWordLive = graduate.gender === 'Женский' ? 'заселилась' : 'заселился';
-    var genderWordOut = graduate.gender === 'Женский' ? 'выселилась' : 'выселился';
-
     var totalAvg = calculateTotalAverage(graduate);
     var avgDisplay = totalAvg !== null ? totalAvg.toFixed(1).replace('.', ',') : '—';
 
     var accData = (graduate.accounting_data && Array.isArray(graduate.accounting_data)) ? graduate.accounting_data.slice() : [];
     var accTypes = graduate.accounting_type || [];
-    if (accTypes.includes('НГЗ') && !accData.some(function(x) { return x.type === 'НГЗ'; })) {
-        accData.push({ type: 'НГЗ', start: '', end: '' });
-    }
+    if (accTypes.includes('НГЗ') && !accData.some(function(x) { return x.type === 'НГЗ'; })) accData.push({ type: 'НГЗ', start: '', end: '' });
 
     var accHtml = '';
     if (accData.length > 0) {
         accHtml = '<div class="section-title">📋 Учёт</div>';
         accData.forEach(function(a) {
-            var line = a.type;
-            if (a.start) line += ' с ' + formatDateFull(a.start);
-            if (a.end) line += ' по ' + formatDateFull(a.end);
-            accHtml += '<div class="address-line"><span class="address-label">' + a.type + ':</span> ' + (a.start || a.end ? (formatDateFull(a.start) + (a.end ? ' — ' + formatDateFull(a.end) : '')) : 'Активен') + '</div>';
+            accHtml += '<div class="address-line"><span class="address-label">' + a.type + ':</span> ' +
+                (a.start || a.end ? (formatDateFull(a.start) + (a.end ? ' — ' + formatDateFull(a.end) : '')) : 'Активен') + '</div>';
         });
     }
 
@@ -963,23 +727,19 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
 
     var dormHtml = '';
     if (graduate.lives_in_dorm) {
-        dormHtml = '<div class="section-title">🏠 Общежитие</div>' +
-            '<div class="dormitory">' +
-                '<div class="dorm-row"><span class="dorm-label">Блок:</span> ' + (graduate.dorm_block || '—') + '</div>' +
-                '<div class="dorm-row"><span class="dorm-label">Комната:</span> ' + (graduate.dorm_room_type || '—') + '</div>' +
-                (graduate.dorm_check_in ? '<div class="dorm-row"><span class="dorm-label">Заселён:</span> ' + formatDateFull(graduate.dorm_check_in) + '</div>' : '') +
-                (graduate.dorm_check_out ? '<div class="dorm-row"><span class="dorm-label">Выселен:</span> ' + formatDateFull(graduate.dorm_check_out) + '</div>' : '') +
-            '</div>';
+        dormHtml = '<div class="section-title">🏠 Общежитие</div><div class="dormitory">' +
+            '<div class="dorm-row"><span class="dorm-label">Блок:</span> ' + (graduate.dorm_block || '—') + '</div>' +
+            '<div class="dorm-row"><span class="dorm-label">Комната:</span> ' + (graduate.dorm_room_type || '—') + '</div>' +
+            (graduate.dorm_check_in ? '<div class="dorm-row"><span class="dorm-label">Заселён:</span> ' + formatDateFull(graduate.dorm_check_in) + '</div>' : '') +
+            (graduate.dorm_check_out ? '<div class="dorm-row"><span class="dorm-label">Выселен:</span> ' + formatDateFull(graduate.dorm_check_out) + '</div>' : '') +
+        '</div>';
     }
 
     var gradesHtml = '';
-    var type = graduate.type || 'pto';
-    var maxCourse = getMaxCourse(type);
+    var maxCourse = getMaxCourse(graduate.type || 'pto');
     var hasGrades = false;
     for (var course = 1; course <= maxCourse; course++) {
-        if (graduate['grade_' + course + '_sem1'] || graduate['grade_' + course + '_sem2'] || graduate['grade_' + course + '_year']) {
-            hasGrades = true; break;
-        }
+        if (graduate['grade_' + course + '_sem1'] || graduate['grade_' + course + '_sem2'] || graduate['grade_' + course + '_year']) { hasGrades = true; break; }
     }
     if (hasGrades) {
         gradesHtml = '<div class="section-title">📊 Средний балл по курсам</div>';
@@ -988,8 +748,7 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
             var s2 = graduate['grade_' + c + '_sem2'];
             var y = graduate['grade_' + c + '_year'];
             if (s1 || s2 || y) {
-                gradesHtml += '<div class="grade-section">' +
-                    '<div class="grade-title">📘 ' + c + ' курс</div>' +
+                gradesHtml += '<div class="grade-section"><div class="grade-title">📘 ' + c + ' курс</div>' +
                     (s1 ? '<div class="grade-row"><span class="grade-label">1-ое полугодие:</span> <span class="grade-value">' + formatGrade(s1) + '</span></div>' : '') +
                     (s2 ? '<div class="grade-row"><span class="grade-label">2-ое полугодие:</span> <span class="grade-value">' + formatGrade(s2) + '</span></div>' : '') +
                     (y ? '<div class="grade-row"><span class="grade-label">За год:</span> <span class="grade-value"><strong>' + formatGrade(y) + '</strong></span></div>' : '') +
@@ -1002,16 +761,13 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
     if (parents && parents.length > 0) {
         parentsHtml = '<div class="section-title">👨‍👩‍👦 Родители</div>';
         parents.forEach(function(p) {
-            parentsHtml += '<div class="related">' +
-                '<div class="related-name">' + p.full_name + '</div>' +
-                '<div class="related-info">' +
-                    (p.relation || 'Родитель') +
-                    (p.birth_date ? ' • ' + formatDateFull(p.birth_date) + ' (' + calculateAge(p.birth_date) + ' лет)' : '') +
-                    (p.work_place ? '<br>🏢 ' + p.work_place + (p.position ? ' — ' + p.position : '') : '') +
-                    (p.phone ? '<br>📱 ' + p.phone : '') +
-                    (p.address ? '<br>📍 ' + p.address : '') +
-                '</div>' +
-            '</div>';
+            parentsHtml += '<div class="related"><div class="related-name">' + p.full_name + '</div><div class="related-info">' +
+                (p.relation || 'Родитель') +
+                (p.birth_date ? ' • ' + formatDateFull(p.birth_date) + ' (' + calculateAge(p.birth_date) + ' лет)' : '') +
+                (p.work_place ? '<br>🏢 ' + p.work_place + (p.position ? ' — ' + p.position : '') : '') +
+                (p.phone ? '<br>📱 ' + p.phone : '') +
+                (p.address ? '<br>📍 ' + p.address : '') +
+            '</div></div>';
         });
     }
 
@@ -1019,14 +775,11 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
     if (siblings && siblings.length > 0) {
         siblingsHtml = '<div class="section-title">👨‍👧‍👦 Братья и сёстры</div>';
         siblings.forEach(function(s) {
-            siblingsHtml += '<div class="related">' +
-                '<div class="related-name">' + s.full_name + '</div>' +
-                '<div class="related-info">' +
-                    (s.type || 'Брат/сестра') +
-                    (s.birth_date ? ' • ' + formatDateFull(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '') +
-                    (s.study_work ? ' • ' + s.study_work : '') +
-                '</div>' +
-            '</div>';
+            siblingsHtml += '<div class="related"><div class="related-name">' + s.full_name + '</div><div class="related-info">' +
+                (s.type || 'Брат/сестра') +
+                (s.birth_date ? ' • ' + formatDateFull(s.birth_date) + ' (' + calculateAge(s.birth_date) + ' лет)' : '') +
+                (s.study_work ? ' • ' + s.study_work : '') +
+            '</div></div>';
         });
     }
 
@@ -1034,56 +787,44 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
     if (distributions && distributions.length > 0) {
         distHtml = '<div class="section-title">🏢 Распределение</div>';
         distributions.forEach(function(d) {
-            distHtml += '<div class="related">' +
-                '<div class="related-name">' + (d.organization_name || '—') + '</div>' +
-                '<div class="related-info">' +
-                    (d.address ? '📍 ' + d.address : '') +
-                    (d.notes ? '<br>📝 ' + d.notes : '') +
-                '</div>' +
-            '</div>';
+            distHtml += '<div class="related"><div class="related-name">' + (d.organization_name || '—') + '</div><div class="related-info">' +
+                (d.address ? '📍 ' + d.address : '') +
+                (d.notes ? '<br>📝 ' + d.notes : '') +
+            '</div></div>';
         });
     }
 
-    var docHtml = 
+    var docHtml =
         '<html xmlns:o=\'urn:schemas-microsoft-com:office:office\' xmlns:w=\'urn:schemas-microsoft-com:office:word\' xmlns=\'http://www.w3.org/TR/REC-html40\'>' +
-        '<head>' +
-            '<meta charset="utf-8">' +
-            '<title>Карточка выпускника</title>' +
-            '<style>' +
-                'body { font-family: \'Times New Roman\', Times, serif; font-size: 12pt; margin: 40px; }' +
-                '.header { text-align: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #000; }' +
-                '.header .title { font-size: 16pt; font-weight: 700; text-transform: uppercase; }' +
-                '.header .subtitle { font-size: 14pt; font-weight: 600; margin-top: 4px; }' +
-                '.header .info { font-size: 11pt; margin-top: 4px; color: #555; }' +
-                '.section-title { font-size: 13pt; font-weight: 700; margin-top: 12px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc; }' +
-                '.row { display: flex; padding: 3px 0; border-bottom: 1px solid #eee; font-size: 11pt; }' +
-                '.row .label { font-weight: 600; width: 160px; flex-shrink: 0; color: #333; }' +
-                '.row .value { flex: 1; color: #000; }' +
-                '.grade-section { margin-top: 6px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; }' +
-                '.grade-title { font-weight: 600; font-size: 11pt; margin-bottom: 4px; }' +
-                '.grade-row { font-size: 10.5pt; padding: 2px 0; }' +
-                '.grade-label { color: #666; min-width: 100px; display: inline-block; }' +
-                '.related { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 4px; background: #fafafa; }' +
-                '.related-name { font-weight: 600; font-size: 11pt; }' +
-                '.related-info { font-size: 10pt; color: #555; margin-top: 2px; }' +
-                '.dormitory { background: #F0F9FF; padding: 6px 10px; border: 1px solid #7DD3FC; border-radius: 4px; margin-top: 4px; }' +
-                '.dorm-row { font-size: 10.5pt; padding: 2px 0; }' +
-                '.dorm-label { font-weight: 600; display: inline-block; min-width: 100px; }' +
-                '.address-line { padding: 2px 0; font-size: 11pt; }' +
-                '.address-label { font-weight: 600; min-width: 110px; display: inline-block; }' +
-                '.footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #000; text-align: center; font-size: 11pt; }' +
-            '</style>' +
-        '</head>' +
-        '<body>' +
-            '<div class="header">' +
-                '<div class="title">Карточка выпускника</div>' +
-                '<div class="subtitle">' + graduate.full_name + '</div>' +
-                '<div class="info">' +
-                    (graduate.group_name ? 'Группа: ' + graduate.group_name : '') +
-                    (graduate.type ? ' | ' + (typeLabels[graduate.type] || graduate.type) : '') +
-                    (graduate.graduation_year ? ' | Год выпуска: ' + graduate.graduation_year : '') +
-                '</div>' +
-            '</div>' +
+        '<head><meta charset="utf-8"><title>Карточка выпускника</title><style>' +
+            'body { font-family: \'Times New Roman\', Times, serif; font-size: 12pt; margin: 40px; }' +
+            '.header { text-align: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #000; }' +
+            '.header .title { font-size: 16pt; font-weight: 700; text-transform: uppercase; }' +
+            '.header .subtitle { font-size: 14pt; font-weight: 600; margin-top: 4px; }' +
+            '.header .info { font-size: 11pt; margin-top: 4px; color: #555; }' +
+            '.section-title { font-size: 13pt; font-weight: 700; margin-top: 12px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #ccc; }' +
+            '.row { display: flex; padding: 3px 0; border-bottom: 1px solid #eee; font-size: 11pt; }' +
+            '.row .label { font-weight: 600; width: 160px; flex-shrink: 0; color: #333; }' +
+            '.row .value { flex: 1; color: #000; }' +
+            '.grade-section { margin-top: 6px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; }' +
+            '.grade-title { font-weight: 600; font-size: 11pt; margin-bottom: 4px; }' +
+            '.grade-row { font-size: 10.5pt; padding: 2px 0; }' +
+            '.grade-label { color: #666; min-width: 100px; display: inline-block; }' +
+            '.related { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 4px; background: #fafafa; }' +
+            '.related-name { font-weight: 600; font-size: 11pt; }' +
+            '.related-info { font-size: 10pt; color: #555; margin-top: 2px; }' +
+            '.dormitory { background: #F0F9FF; padding: 6px 10px; border: 1px solid #7DD3FC; border-radius: 4px; margin-top: 4px; }' +
+            '.dorm-row { font-size: 10.5pt; padding: 2px 0; }' +
+            '.dorm-label { font-weight: 600; display: inline-block; min-width: 100px; }' +
+            '.address-line { padding: 2px 0; font-size: 11pt; }' +
+            '.address-label { font-weight: 600; min-width: 110px; display: inline-block; }' +
+            '.footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #000; text-align: center; font-size: 11pt; }' +
+        '</style></head><body>' +
+            '<div class="header"><div class="title">Карточка выпускника</div><div class="subtitle">' + graduate.full_name + '</div><div class="info">' +
+                (graduate.group_name ? 'Группа: ' + graduate.group_name : '') +
+                (graduate.type ? ' | ' + (typeLabels[graduate.type] || graduate.type) : '') +
+                (graduate.graduation_year ? ' | Год выпуска: ' + graduate.graduation_year : '') +
+            '</div></div>' +
             '<div class="section-title">📋 Основная информация</div>' +
             '<div class="row"><span class="label">Дата рождения:</span><span class="value">' + (graduate.birth_date ? formatDateFull(graduate.birth_date) + ' (' + calculateAge(graduate.birth_date) + ' лет)' : '—') + '</span></div>' +
             '<div class="row"><span class="label">Телефон:</span><span class="value">' + (graduate.phone || '—') + '</span></div>' +
@@ -1092,19 +833,9 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
             '<div class="row"><span class="label">Школа:</span><span class="value">' + (graduate.school || '—') + ' ' + (graduate.school_year ? '(' + graduate.school_year + ' г.)' : '') + '</span></div>' +
             '<div class="row"><span class="label">Средний балл аттестата:</span><span class="value">' + formatGrade(graduate.avg_grade) + '</span></div>' +
             (totalAvg !== null ? '<div class="row"><span class="label">Средний балл по курсам:</span><span class="value"><strong>' + avgDisplay + '</strong></span></div>' : '') +
-            accHtml +
-            addressesHtml +
-            dormHtml +
-            gradesHtml +
-            parentsHtml +
-            siblingsHtml +
-            distHtml +
-            '<div class="footer">' +
-                'Дата: ' + dateStr + ' | Экспортировал(а): ' + userName +
-            '</div>' +
-
-'</body>' +
-        '</html>';
+            accHtml + addressesHtml + dormHtml + gradesHtml + parentsHtml + siblingsHtml + distHtml +
+            '<div class="footer">Дата: ' + dateStr + ' | Экспортировал(а): ' + userName + '</div>' +
+        '</body></html>';
 
     var blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8' });
     var filename = 'Карточка_выпускника_' + graduate.full_name.replace(/\s/g, '_') + '_' + dateStr.replace(/\./g, '-') + '.doc';
@@ -1116,20 +847,14 @@ function exportGraduateToWord(graduate, parents, siblings, distributions) {
     showToast('✅ Word-карточка создана');
 }
 
-function closeModal() {
-    document.getElementById('graduateModal').classList.remove('active');
-}
+function closeModal() { document.getElementById('graduateModal').classList.remove('active'); }
 
 // ============================================================
 // ЭКСПОРТ В PDF
 // ============================================================
-
 function bindExportPdf() {
     var handler = function() {
-        if (!currentGroup) {
-            showToast('❌ Нет данных для экспорта', 'error');
-            return;
-        }
+        if (!currentGroup) { showToast('❌ Нет данных для экспорта', 'error'); return; }
         var btn = document.getElementById('exportPdfBtn');
         btn.innerHTML = '⏳ ...';
         btn.disabled = true;
@@ -1144,10 +869,10 @@ function bindExportPdf() {
             btn.innerHTML = '📄 Экспорт в PDF';
             btn.disabled = false;
             showToast('✅ PDF готов');
-        }).catch(function(err) { 
+        }).catch(function(err) {
             console.error(err);
-            btn.innerHTML = '📄 Экспорт в PDF'; 
-            btn.disabled = false; 
+            btn.innerHTML = '📄 Экспорт в PDF';
+            btn.disabled = false;
             showToast('❌ Ошибка PDF', 'error');
         });
     };
@@ -1170,28 +895,22 @@ function bindPageHandlers() {
 // ============================================================
 // ИНИЦИАЛИЗАЦИЯ
 // ============================================================
-
 async function init() {
     if (window.Session && typeof window.Session.init === 'function') {
         try {
             var sessionOk = await window.Session.init();
             if (sessionOk === false) return;
-        } catch (e) {
-            console.warn('⚠️ Session.init() ошибка:', e);
-        }
+        } catch (e) { console.warn('⚠️ Session.init() ошибка:', e); }
     }
-
     sb = getSupabaseClient();
     if (!sb) {
         console.error('❌ Не удалось получить клиент Supabase');
         showToast('❌ Ошибка подключения к базе данных', 'error');
         return;
     }
-
     waitForHeaderAndSidebar(function() {
         bindHeaderButtons();
         bindPageHandlers();
-        
         loadUser().then(function(ok) {
             if (ok === false) return;
             loadGroupData();
@@ -1200,15 +919,12 @@ async function init() {
 }
 
 function boot() {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 }
 
 boot();
 </script>
 <script src="/js/footer.js?v=3"></script>
-'</body>
+</body>
 </html>
